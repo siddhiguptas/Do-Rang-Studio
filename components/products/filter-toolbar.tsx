@@ -355,9 +355,9 @@ export function FilterToolbar({
         </div>
       </div>
 
-      {/* Secondary Dynamic Filter Strip (Always smoothly accessible on mobile & desktop) */}
+      {/* Secondary Dynamic Filter Strip */}
       <div className="pt-2 sm:pt-3 border-t border-brand-borderLight">
-        <div className="flex items-center gap-2 sm:gap-2.5 overflow-x-auto no-scrollbar py-1">
+        <div className="flex items-center flex-wrap gap-2 sm:gap-2.5 py-1">
           {/* Studio Category Dropdown */}
           <StudioDropdown
             value={selectedCategoryValue}
@@ -397,10 +397,11 @@ export function FilterToolbar({
           {hasActiveFilters && (
             <button
               onClick={handleClearAll}
-              className="inline-flex items-center gap-1 text-xs text-brand-terracotta hover:underline px-2 py-1 cursor-pointer transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1 px-3 py-2 rounded-full border border-brand-border/60 bg-white/70 hover:bg-white text-xs font-medium text-brand-terracotta hover:text-brand-brown transition-all cursor-pointer shadow-xs whitespace-nowrap active:scale-95"
               aria-label="Reset all filters"
             >
-              <X className="w-3.5 h-3.5" /> Clear all
+              <X className="w-3.5 h-3.5" />
+              <span>Clear all</span>
             </button>
           )}
         </div>

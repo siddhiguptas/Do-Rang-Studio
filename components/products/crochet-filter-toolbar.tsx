@@ -3,7 +3,7 @@
 import React, { useMemo } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Category, ProductAvailability } from "@/types";
-import { Flower2, Clock, ArrowUpDown, X, Tag } from "lucide-react";
+import { Clock, ArrowUpDown, X, Sparkles } from "lucide-react";
 import {
   StudioDropdown,
   StudioDropdownEntry,
@@ -67,26 +67,39 @@ export function CrochetFilterToolbar({
     [categories]
   );
 
-  // Dropdown items hierarchy
-  const categoryEntries: StudioDropdownEntry[] = useMemo(() => {
-    return [
-      { value: "all", label: "All Crochet Works" },
-      ...topCategories.map((c) => ({ value: c.slug, label: c.name })),
-      {
-        group: "🌸 Hair Accessories & Styles",
-        items: [
-          { value: "hair-accessories", label: "All Hair Accessories" },
-          { value: "scrunchies", label: "↳ Scrunchies", isSubItem: true },
-          { value: "headbands", label: "↳ Headbands & Hairbands", isSubItem: true },
-          { value: "hair-clips", label: "↳ Clips & Barrettes", isSubItem: true },
-          { value: "hair-bows", label: "↳ Hair Bows", isSubItem: true },
-          { value: "bun-covers", label: "↳ Bun Covers & Juda Nets", isSubItem: true },
-          { value: "bandanas", label: "↳ Bandanas & Kerchiefs", isSubItem: true },
-          { value: "floral-gajras", label: "↳ Floral Gajras", isSubItem: true },
-        ],
-      },
-    ];
-  }, [topCategories]);
+  // Sub-category / Style options (Only populated when viewing a category with multiple sub-styles)
+  const subCategoryOptions: StudioDropdownEntry[] = useMemo(() => {
+    if (isHairCategoryActive) {
+      return [
+        { value: "hair-accessories", label: "All Hair Styles" },
+        { value: "scrunchies", label: "Scrunchies" },
+        { value: "headbands", label: "Headbands & Hairbands" },
+        { value: "hair-clips", label: "Clips & Barrettes" },
+        { value: "hair-bows", label: "Hair Bows" },
+        { value: "bun-covers", label: "Bun Covers & Juda Nets" },
+        { value: "bandanas", label: "Bandanas & Kerchiefs" },
+        { value: "floral-gajras", label: "Floral Gajras" },
+      ];
+    }
+
+    // Dynamic support for any future parent category with children
+    if (currentCategory) {
+      const parentCat = categories.find((c) => c.slug === currentCategory);
+      if (parentCat) {
+        const childCats = categories.filter((c) => c.parent_id === parentCat.id);
+        if (childCats.length > 0) {
+          return [
+            { value: parentCat.slug, label: `All ${parentCat.name}` },
+            ...childCats.map((c) => ({ value: c.slug, label: c.name })),
+          ];
+        }
+      }
+    }
+
+    return [];
+  }, [isHairCategoryActive, currentCategory, categories]);
+
+  const hasSubOptions = subCategoryOptions.length > 0;
 
   const availabilityEntries: StudioDropdownEntry[] = [
     { value: "all", label: "Any Availability" },
@@ -150,18 +163,22 @@ export function CrochetFilterToolbar({
         </button>
       </div>
 
-      {/* Elegant 3-Dropdown Filter Toolbar matching Image 2 */}
-      <div className="flex items-center justify-start sm:justify-center gap-2 sm:gap-2.5 pt-1 sm:pt-2 pb-1 overflow-x-auto no-scrollbar">
-        {/* Category & Style Dropdown */}
-        <StudioDropdown
-          value={currentCategory || "all"}
-          onChange={(val) => updateParam("category", val)}
-          entries={categoryEntries}
-          placeholder="All Crochet Works"
-          icon={<Tag className="w-3.5 h-3.5" />}
-        />
+      {/* Filter Toolbar (Aligned & Centered) */}
+      <div className="flex items-center justify-center flex-wrap gap-2.5 sm:gap-3 pt-2 pb-1">
+        {/* Sub-styles Dropdown - ONLY VISIBLE when selecting Hair Accessories or a category with sub-options */}
+        {hasSubOptions && (
+          <div className="animate-in fade-in zoom-in-95 duration-200">
+            <StudioDropdown
+              value={currentCategory || "hair-accessories"}
+              onChange={(val) => updateParam("category", val)}
+              entries={subCategoryOptions}
+              placeholder="All Hair Styles"
+              icon={<Sparkles className="w-3.5 h-3.5 text-crochet-primary" />}
+            />
+          </div>
+        )}
 
-        {/* Availability Dropdown */}
+        {/* Availability Dropdown - ALWAYS VISIBLE */}
         <StudioDropdown
           value={currentAvailability || "all"}
           onChange={(val) => updateParam("availability", val)}
@@ -170,7 +187,7 @@ export function CrochetFilterToolbar({
           icon={<Clock className="w-3.5 h-3.5" />}
         />
 
-        {/* Sort Dropdown */}
+        {/* Sort Dropdown - ALWAYS VISIBLE */}
         <StudioDropdown
           value={currentSort || "newest"}
           onChange={(val) => updateParam("sort", val)}
@@ -184,10 +201,11 @@ export function CrochetFilterToolbar({
           <button
             type="button"
             onClick={handleClearAll}
-            className="inline-flex items-center gap-1 text-xs text-brand-terracotta hover:underline px-2 py-1 cursor-pointer transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1 px-3 py-2 rounded-full border border-brand-border/60 bg-white/70 hover:bg-white text-xs font-medium text-brand-terracotta hover:text-brand-brown transition-all cursor-pointer shadow-xs whitespace-nowrap active:scale-95"
             aria-label="Reset all filters"
           >
-            <X className="w-3.5 h-3.5" /> Clear all
+            <X className="w-3.5 h-3.5" />
+            <span>Clear all</span>
           </button>
         )}
       </div>
