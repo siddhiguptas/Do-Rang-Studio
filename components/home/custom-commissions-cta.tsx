@@ -25,24 +25,24 @@ export function CustomCommissionsCta() {
           </h2>
 
           <p className="text-sm sm:text-base text-brand-muted max-w-xl mx-auto leading-relaxed">
-            Whether you desire a custom wedding bouquet stitched in your theme colors, or a lifelike charcoal portrait hand-drawn from an old family photograph, we welcome personal commissions.
+            Whether you desire a custom wedding bouquet in soft yarn or velvety pipe cleaners, a lifelike charcoal portrait from an old family photograph, or a traditional Lippan mirror mural, we welcome personal commissions.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left max-w-lg mx-auto pt-2">
             <div className="p-4 rounded-2xl bg-white/75 border border-brand-border/80">
               <span className="text-xs font-bold text-crochet-primary block mb-0.5">
-                🌸 Crochet Commissions
+                🌸 Crochet & Pipe Cleaner Crafts
               </span>
               <p className="text-[11px] text-brand-muted">
-                Custom color palettes, personalized flower combinations, and monogrammed bags.
+                Custom yarn & pipe cleaner bouquets, fuzzy desk pots, personalized color palettes, and monogrammed bags.
               </p>
             </div>
             <div className="p-4 rounded-2xl bg-white/75 border border-brand-border/80">
               <span className="text-xs font-bold text-brand-terracotta block mb-0.5">
-                🎨 Portrait & Art Commissions
+                🎨 Portrait & Lippan Art Commissions
               </span>
               <p className="text-[11px] text-brand-muted">
-                Single or family faces in charcoal, sacred mandalas, and custom framed sizes.
+                Single or family faces in charcoal & pencil, traditional Kutch Lippan mirror murals, and sacred Pichwai art.
               </p>
             </div>
           </div>

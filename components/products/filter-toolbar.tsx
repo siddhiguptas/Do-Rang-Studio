@@ -54,6 +54,21 @@ export function FilterToolbar({
     currentDepartment || currentCategory || currentAvailability || currentSearch || currentSort !== "newest"
   );
 
+  const setDepartmentOrCraft = (dept: string | null, cat: string | null) => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (dept) params.set("department", dept);
+    else params.delete("department");
+    if (cat) params.set("category", cat);
+    else params.delete("category");
+    params.delete("page");
+    router.push(`/shop?${params.toString()}`);
+  };
+
+  const isPipeCleanerActive = currentCategory === "pipe-cleaner-crafts";
+  const isCrochetActive = currentDepartment === "crochet" && !isPipeCleanerActive;
+  const isArtActive = currentDepartment === "art";
+  const isAllActive = !currentDepartment && !isPipeCleanerActive;
+
   const departmentCategories = currentDepartment
     ? categories.filter((c) => c.department === currentDepartment)
     : categories;
@@ -65,9 +80,9 @@ export function FilterToolbar({
         {/* Department Pills */}
         <div className="inline-flex p-1.5 rounded-full bg-brand-creamDark border border-brand-border self-start md:self-auto overflow-x-auto max-w-full">
           <button
-            onClick={() => updateParam("department", null)}
+            onClick={() => setDepartmentOrCraft(null, null)}
             className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap ${
-              !currentDepartment
+              isAllActive
                 ? "bg-brand-brown text-white shadow-xs"
                 : "text-brand-muted hover:text-brand-brown"
             }`}
@@ -75,9 +90,9 @@ export function FilterToolbar({
             All Works
           </button>
           <button
-            onClick={() => updateParam("department", "crochet")}
+            onClick={() => setDepartmentOrCraft("crochet", null)}
             className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap ${
-              currentDepartment === "crochet"
+              isCrochetActive
                 ? "bg-crochet-primary text-white shadow-xs"
                 : "text-brand-muted hover:text-crochet-primary"
             }`}
@@ -85,14 +100,24 @@ export function FilterToolbar({
             🌸 Crochet Corner
           </button>
           <button
-            onClick={() => updateParam("department", "art")}
+            onClick={() => setDepartmentOrCraft(null, "pipe-cleaner-crafts")}
             className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap ${
-              currentDepartment === "art"
+              isPipeCleanerActive
+                ? "bg-[#D99A45] text-white shadow-xs"
+                : "text-brand-muted hover:text-[#D99A45]"
+            }`}
+          >
+            🌻 Pipe Cleaner Crafts
+          </button>
+          <button
+            onClick={() => setDepartmentOrCraft("art", null)}
+            className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap ${
+              isArtActive
                 ? "bg-art-primary text-white shadow-xs"
                 : "text-brand-muted hover:text-art-primary"
             }`}
           >
-            🎨 Art Studio
+            🎨 Art Studio & Lippan
           </button>
         </div>
 

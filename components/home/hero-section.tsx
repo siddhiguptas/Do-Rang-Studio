@@ -55,7 +55,7 @@ export function HeroSection() {
 
         <p className="text-sm sm:text-lg text-brand-muted max-w-2xl mx-auto leading-relaxed font-normal">
           Welcome to <span className="font-semibold text-brand-brown">{BRAND_CONFIG.defaultBrandName}</span>. 
-          Discover handcrafted everlasting crochet bouquets and charming accessories, alongside fine hand-drawn graphite portraits, sketches, and devotional art.
+          Discover handcrafted everlasting crochet & pipe cleaner bouquets and charming accessories, alongside fine hand-drawn graphite portraits, sketches, and traditional Lippan mirror art.
         </p>
 
         {/* Three Primary Action Buttons with 3D Tactile Feedback */}

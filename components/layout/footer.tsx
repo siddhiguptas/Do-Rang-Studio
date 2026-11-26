@@ -59,8 +59,8 @@ export function Footer() {
               {BRAND_CONFIG.tagline}
             </p>
             <p className="text-xs text-brand-muted mt-3 leading-relaxed">
-              A mother-daughter creative sanctuary. Everlasting crochet & knitting creations crafted by Mummy;
-              fine charcoal portraits and sketches drawn by Beti.
+              A mother-daughter creative sanctuary. Everlasting crochet & pipe cleaner crafts handcrafted by Mummy;
+              fine charcoal portraits, pencil sketches, and Lippan art drawn by Beti.
             </p>
             <div className="mt-5 flex items-center gap-3">
               <a
@@ -94,12 +94,17 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5 text-xs text-brand-muted">
               <li>
                 <Link href="/crochet" className="hover:text-crochet-primary transition-colors">
-                  🌸 Crochet Corner (Bouquets & Accessories)
+                  🌸 Crochet Corner (Bouquets & Pouches)
                 </Link>
               </li>
               <li>
-                <Link href="/art" className="hover:text-brand-brown transition-colors">
-                  🎨 Art Studio (Portraits & Mandalas)
+                <Link href="/pipe-cleaner" className="hover:text-[#B3741E] transition-colors">
+                  🌻 Pipe Cleaner Crafts (Blooms & Pots)
+                </Link>
+              </li>
+              <li>
+                <Link href="/art" className="hover:text-art-primary transition-colors">
+                  🎨 Art Studio & Lippan Art (Portraits & Murals)
                 </Link>
               </li>
               <li>

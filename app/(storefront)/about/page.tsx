@@ -6,7 +6,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Our Story — Two Makers, One Little World | Do Rang Studio",
   description:
-    "Meet the mother-daughter duo behind Do Rang Studio. Everlasting crochet & knitting creations handcrafted by Mummy; charcoal portraits and pencil sketches drawn by Beti.",
+    "Meet the mother-daughter duo behind Do Rang Studio. Everlasting crochet & pipe cleaner crafts handcrafted by Mummy; charcoal portraits, pencil sketches, and Lippan art drawn by Beti.",
 };
 
 export default function AboutPage() {
@@ -19,57 +19,65 @@ export default function AboutPage() {
           The Story of Do Rang Studio
         </Badge>
         <h1 className="font-serif text-3xl sm:text-5xl font-bold text-brand-brown leading-tight">
-          Two Generations. Two Mediums. One Shared Table.
+          Two Generations. Three Mediums. One Shared Table.
         </h1>
         <p className="text-sm sm:text-base text-brand-muted leading-relaxed">
-          &ldquo;Do Rang&rdquo; translates to <em>Two Colors</em>. It represents the quiet harmony between two creative makers sharing the same living room workspace — one working with soft skeins of cotton yarn, and the other working with sticks of graphite and natural pigments.
+          &ldquo;Do Rang&rdquo; translates to <em>Two Colors</em>. It represents the quiet harmony between two creative makers sharing the same workspace — one working with soft skeins of cotton yarn and velvety pipe cleaners, and the other working with sticks of graphite, charcoal, and mirror-relief Lippan art.
         </p>
       </section>
 
       {/* 2. Meet the Two Makers (Side by Side Editorial Presentation) */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {/* Mother (Mummy) — Crochet Corner */}
+        {/* Mother (Mummy) — Crochet & Pipe Cleaner Crafts */}
         <div className="bg-white rounded-3xl p-8 sm:p-10 border border-brand-sand shadow-soft flex flex-col justify-between space-y-6">
           <div className="space-y-4">
             <div className="w-12 h-12 rounded-2xl bg-crochet-light flex items-center justify-center text-crochet-primary">
               <Scissors className="w-6 h-6" />
             </div>
             <span className="text-[10px] font-bold uppercase tracking-wider text-crochet-primary bg-crochet-light px-3 py-1 rounded-full">
-              Mother (Mummy) • Crochet & Knitting Corner
+              Mother (Mummy) • Crochet & Pipe Cleaner Crafts
             </span>
             <h2 className="font-serif text-2xl font-bold text-brand-brown">
               Stitches of Love & Botanical Warmth
             </h2>
             <p className="text-xs sm:text-sm text-brand-muted leading-relaxed">
-              With decades of knitting and crochet mastery, Mummy transforms simple skeins of soft milk cotton yarn into perpetual blossoms that never wilt. From intricate lavender sprigs and velvety sunflowers to cozy pouches and hair accessories, each piece is individually hand-crocheted stitch by stitch with motherly care.
+              With decades of knitting and crochet mastery, Mummy transforms simple skeins of soft milk cotton yarn and vibrant velvety pipe cleaners into perpetual blossoms that never wilt. From intricate lavender sprigs and fuzzy tulip bouquets to cozy pouches and hair accessories, each piece is individually crafted loop by loop with motherly care.
             </p>
           </div>
 
-          <div className="pt-4 border-t border-brand-sand/60">
+          <div className="pt-4 border-t border-brand-sand/60 flex flex-wrap items-center gap-3">
             <Link
               href="/crochet"
               className="inline-flex items-center gap-1.5 text-xs font-bold text-crochet-primary hover:underline"
             >
-              <span>Explore Mummy&apos;s Crochet Creations</span>
+              <span>Crochet Creations</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+            <span className="text-brand-border">•</span>
+            <Link
+              href="/pipe-cleaner"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#B3741E] hover:underline"
+            >
+              <span>Pipe Cleaner Crafts</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
         </div>
 
-        {/* Daughter (Beti) — Art Studio */}
+        {/* Daughter (Beti) — Fine Art & Lippan Studio */}
         <div className="bg-white rounded-3xl p-8 sm:p-10 border border-brand-sand shadow-soft flex flex-col justify-between space-y-6">
           <div className="space-y-4">
             <div className="w-12 h-12 rounded-2xl bg-art-light flex items-center justify-center text-art-primary">
               <Palette className="w-6 h-6" />
             </div>
             <span className="text-[10px] font-bold uppercase tracking-wider text-art-primary bg-art-light px-3 py-1 rounded-full">
-              Daughter (Beti) • Fine Art & Portrait Studio
+              Daughter (Beti) • Fine Art, Portraits & Lippan Art
             </span>
             <h2 className="font-serif text-2xl font-bold text-brand-brown">
-              Strokes of Memory & Soulful Sketches
+              Strokes of Memory & Sacred Mirrors
             </h2>
             <p className="text-xs sm:text-sm text-brand-muted leading-relaxed">
-              With deep artistic passion and an eye for emotion, the daughter brings photographs to life on archival paper. Capturing soulful eyes, gentle smiles, and cherished family moments through graphite, vine charcoal, and pencil sketches, her portraits are born out of hours of quiet dedication.
+              With deep artistic passion and an eye for emotion, the daughter brings photographs and traditional heritage to life. Capturing soulful eyes, gentle smiles, and cherished family moments through graphite and charcoal portraits, alongside handcrafted traditional Kutch Lippan mud-and-mirror relief art murals, her works are born out of hours of quiet dedication.
             </p>
           </div>
 
@@ -78,7 +86,7 @@ export default function AboutPage() {
               href="/art"
               className="inline-flex items-center gap-1.5 text-xs font-bold text-art-primary hover:underline"
             >
-              <span>Explore Beti&apos;s Art Studio</span>
+              <span>Explore Art & Lippan Studio</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>

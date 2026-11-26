@@ -26,7 +26,7 @@ interface ReferenceImage {
 }
 
 export function CustomOrderForm() {
-  const [department, setDepartment] = useState<"crochet" | "art">("crochet");
+  const [department, setDepartment] = useState<"crochet" | "pipecleaner" | "art">("crochet");
   const [creationType, setCreationType] = useState<string>("");
   const [name, setName] = useState<string>("");
   const [phone, setPhone] = useState<string>("");
@@ -109,12 +109,19 @@ export function CustomOrderForm() {
     setIsSubmitting(true);
 
     try {
+      const deptValue: "crochet" | "art" | "other" =
+        department === "pipecleaner" ? "crochet" : department;
+      const craftTypeValue =
+        department === "pipecleaner"
+          ? (creationType ? `Pipe Cleaner Craft: ${creationType}` : "Pipe Cleaner Craft")
+          : creationType.trim();
+
       const res = await submitCommissionRequest({
         customer_name: name.trim(),
         customer_phone: cleanPhone,
         customer_email: email.trim() || undefined,
-        department,
-        creation_type: creationType.trim() || undefined,
+        department: deptValue,
+        creation_type: craftTypeValue || undefined,
         description: description.trim(),
         preferred_colors: preferredColors.trim() || null,
         budget: budget.trim() || null,
@@ -129,12 +136,19 @@ export function CustomOrderForm() {
           commissionId: res.commissionId,
         });
       } else {
+        const deptLabel =
+          department === "crochet"
+            ? "🌸 Crochet Corner"
+            : department === "pipecleaner"
+            ? "🌻 Pipe Cleaner Crafts"
+            : "🎨 Art Studio & Lippan Art";
+
         // Fallback WhatsApp message
         const fallbackMsg = encodeURIComponent(
           `🌸 *CUSTOM COMMISSION INQUIRY — DO RANG STUDIO* 🎨\n\n` +
           `Hello! I'd love to request a custom commission:\n\n` +
-          `• *Department:* ${department === "crochet" ? "Crochet Corner" : "Art Studio"}\n` +
-          (creationType ? `• *Creation Type:* ${creationType}\n` : "") +
+          `• *Department:* ${deptLabel}\n` +
+          (craftTypeValue ? `• *Creation Type:* ${craftTypeValue}\n` : "") +
           `• *My Name:* ${name}\n` +
           `• *WhatsApp:* ${phone}\n` +
           (budget ? `• *Budget:* ${budget}\n` : "") +
@@ -226,7 +240,7 @@ export function CustomOrderForm() {
         <label className="block text-xs font-semibold text-brand-brown uppercase tracking-wider mb-2">
           1. Choose Creative Department *
         </label>
-        <div className="grid grid-cols-2 gap-3.5">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <button
             type="button"
             onClick={() => setDepartment("crochet")}
@@ -240,7 +254,24 @@ export function CustomOrderForm() {
               🌸 Crochet Corner
             </span>
             <span className="text-[11px] text-brand-muted mt-1 block">
-              Bouquets, hair accessories, phone bags, charms
+              Bouquets, hair clips, phone bags, charms
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setDepartment("pipecleaner")}
+            className={`p-4 rounded-2xl text-left border-2 transition-all ${
+              department === "pipecleaner"
+                ? "border-[#D99A45] bg-[#FDF8EE] font-semibold shadow-xs"
+                : "border-brand-sand bg-white hover:border-[#D99A45]/50 text-brand-muted"
+            }`}
+          >
+            <span className="block text-xs font-bold text-[#B3741E]">
+              🌻 Pipe Cleaner Crafts
+            </span>
+            <span className="text-[11px] text-brand-muted mt-1 block">
+              Velvety bouquets, tulip pots, plush charms
             </span>
           </button>
 
@@ -254,10 +285,10 @@ export function CustomOrderForm() {
             }`}
           >
             <span className="block text-xs font-bold text-art-primary">
-              🎨 Art Studio
+              🎨 Art Studio & Lippan
             </span>
             <span className="text-[11px] text-brand-muted mt-1 block">
-              Portraits, sketches, Pichwai, mandalas
+              Charcoal portraits, sketches, Lippan art
             </span>
           </button>
         </div>
@@ -275,7 +306,9 @@ export function CustomOrderForm() {
           placeholder={
             department === "crochet"
               ? "e.g. Wedding Bouquet, Mini Phone Bag, Sunflower Hair Clip"
-              : "e.g. A4 Couple Portrait, Shrinathji Pichwai, Eye Sketch"
+              : department === "pipecleaner"
+              ? "e.g. Fuzzy Pastel Tulip Bouquet, Sunflower Desk Pot, Plush Keychain"
+              : "e.g. A4 Couple Portrait, Traditional Lippan Mirror Mural, Eye Sketch"
           }
           className="w-full px-4 py-3 rounded-xl border border-brand-sand text-sm focus:outline-none focus:ring-2 focus:ring-brand-terracotta"
         />
@@ -338,7 +371,9 @@ export function CustomOrderForm() {
           placeholder={
             department === "crochet"
               ? "Tell us about the colors, specific flowers, size, wrapping paper style, or the special occasion..."
-              : "Tell us about the subject, style (pencil, charcoal, painting), facial expressions, framing, or background..."
+              : department === "pipecleaner"
+              ? "Tell us about the fuzzy bouquet arrangement, tulip/bloom colors, desk pot size, or gift wrapping..."
+              : "Tell us about the subject, style (pencil, charcoal, Lippan mud-mirror mural), size, framing, or background..."
           }
           className="w-full px-4 py-3 rounded-xl border border-brand-sand text-sm focus:outline-none focus:ring-2 focus:ring-brand-terracotta"
         />
