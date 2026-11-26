@@ -120,7 +120,7 @@ export async function submitCommissionRequest(
 
   return {
     success: true,
-    commissionId: commission.id,
+    commissionId,
     whatsappUrl,
   };
 }
