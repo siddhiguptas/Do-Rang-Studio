@@ -6,8 +6,9 @@ export const BRAND_CONFIG = {
   defaultBrandName: process.env.NEXT_PUBLIC_DEFAULT_BRAND_NAME || "Do Rang Studio",
   tagline: "Two makers, one little world of creativity.",
   subTagline: "Handcrafted Crochet & Pipe Cleaner Blooms • Soulful Charcoal Portraits & Lippan Art",
-  whatsappNumber: process.env.NEXT_PUBLIC_DEFAULT_WHATSAPP_NUMBER || "919876543210",
-  instagramUrl: "https://instagram.com/dorangstudio",
+  whatsappNumber: process.env.NEXT_PUBLIC_DEFAULT_WHATSAPP_NUMBER || "91811487002",
+  instagramUrl: "https://www.instagram.com/_artspace_sg_/",
+  instagramHandle: "@_artspace_sg_",
   pinterestUrl: "https://pinterest.com/dorangstudio",
   currencySymbol: "₹",
   departments: {
