@@ -8,6 +8,7 @@ import { TiltCard } from "@/components/ui/tilt-card";
 import { YarnMascot } from "@/components/ui/yarn-mascot";
 import { CraftSticker } from "@/components/ui/floating-stickers";
 import { InteractiveThread } from "@/components/ui/interactive-thread";
+import { AnimatedPencil } from "@/components/ui/animated-pencil";
 
 export function HeroSection() {
   return (
@@ -37,13 +38,20 @@ export function HeroSection() {
           </span>
         </div>
 
-        {/* Major Brand Heading */}
-        <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-brand-brown leading-[1.08]">
-          Two makers, <br />
-          <span className="font-accent font-normal text-3xl sm:text-5xl md:text-6xl text-brand-terracotta inline-block mt-1 animate-wiggle">
-            one little world of creativity.
-          </span>
-        </h1>
+        {/* Major Brand Heading with Animated Pencil Accent */}
+        <div className="relative inline-block">
+          <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-brand-brown leading-[1.08]">
+            Two makers, <br />
+            <span className="font-accent font-normal text-3xl sm:text-5xl md:text-6xl text-brand-terracotta inline-block mt-1 animate-wiggle">
+              one little world of creativity.
+            </span>
+          </h1>
+
+          {/* Beti's Animated Pencil Sketching right beside the title */}
+          <div className="hidden sm:block absolute -right-24 top-6 pointer-events-auto">
+            <AnimatedPencil size="sm" />
+          </div>
+        </div>
 
         <p className="text-sm sm:text-lg text-brand-muted max-w-2xl mx-auto leading-relaxed font-normal">
           Welcome to <span className="font-semibold text-brand-brown">{BRAND_CONFIG.defaultBrandName}</span>. 

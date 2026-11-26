@@ -11,6 +11,7 @@ import { CustomCommissionsCta } from "@/components/home/custom-commissions-cta";
 import { HandmadeProcess } from "@/components/home/handmade-process";
 import { NewArrivals } from "@/components/home/new-arrivals";
 import { InstagramShowcase } from "@/components/home/instagram-showcase";
+import { InteractiveStitchToy } from "@/components/home/interactive-stitch-toy";
 
 export const revalidate = 60; // Revalidate dynamic catalog every 60 seconds
 
@@ -28,7 +29,10 @@ export default async function HomePage() {
       {/* A. Hero Section */}
       <HeroSection />
 
-      {/* B. Meet Our Two Makers */}
+      {/* B. Interactive "Try It" Stitch & Sketch Toy */}
+      <InteractiveStitchToy />
+
+      {/* C. Meet Our Two Makers */}
       <MeetTheMakers />
 
       {/* C. Crochet Corner Showcase */}

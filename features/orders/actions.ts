@@ -155,10 +155,13 @@ export async function placeOrderOnWhatsApp(
   const randomSuffix = Math.random().toString(36).substring(2, 6).toUpperCase();
   const orderReference = `DR-${randomSuffix}`;
 
-  // 5. Insert order intent into database
-  const { data: orderData, error: orderInsertError } = await supabase
+  // 5. Generate ID upfront so RLS doesn't require public SELECT permission
+  const orderIntentId = crypto.randomUUID();
+
+  const { error: orderInsertError } = await supabase
     .from("order_intents")
     .insert({
+      id: orderIntentId,
       reference_number: orderReference,
       customer_name,
       customer_phone,
@@ -168,11 +171,9 @@ export async function placeOrderOnWhatsApp(
       customer_notes: customer_notes || null,
       subtotal: trustedSubtotal,
       status: "awaiting_whatsapp_confirmation",
-    })
-    .select("id")
-    .single();
+    });
 
-  if (orderInsertError || !orderData) {
+  if (orderInsertError) {
     console.error("Order intent insert failed:", orderInsertError);
     return {
       success: false,
@@ -182,7 +183,7 @@ export async function placeOrderOnWhatsApp(
 
   // 6. Insert snapshot items
   const orderItemsToInsert = validatedItems.map((item) => ({
-    order_intent_id: orderData.id,
+    order_intent_id: orderIntentId,
     product_id: item.productId,
     product_name_snapshot: item.name,
     product_slug_snapshot: item.slug,

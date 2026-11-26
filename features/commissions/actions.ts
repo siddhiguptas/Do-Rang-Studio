@@ -54,10 +54,13 @@ export async function submitCommissionRequest(
     .filter(Boolean)
     .join("\n\n");
 
-  // 1. Insert commission request record
-  const { data: commission, error: commissionError } = await supabase
+  // 1. Generate ID upfront so RLS doesn't require public SELECT permission
+  const commissionId = crypto.randomUUID();
+
+  const { error: commissionError } = await supabase
     .from("commission_requests")
     .insert({
+      id: commissionId,
       customer_name,
       customer_phone,
       customer_email: customer_email || null,
@@ -67,11 +70,9 @@ export async function submitCommissionRequest(
       budget: budget || null,
       deadline: deadline ? deadline : null,
       status: "new",
-    })
-    .select("id")
-    .single();
+    });
 
-  if (commissionError || !commission) {
+  if (commissionError) {
     console.error("Commission submission failed:", commissionError);
     return {
       success: false,
@@ -82,7 +83,7 @@ export async function submitCommissionRequest(
   // 2. Insert reference images if uploaded
   if (reference_image_urls && reference_image_urls.length > 0) {
     const imagesToInsert = reference_image_urls.map((url) => ({
-      commission_request_id: commission.id,
+      commission_request_id: commissionId,
       image_url: url,
     }));
 
