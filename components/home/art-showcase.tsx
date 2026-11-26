@@ -9,7 +9,7 @@ export function ArtShowcase() {
       title: "Charcoal & Graphite Portraits",
       subtitle: "Drawn from your photographs",
       description: "Expressive monochrome portraiture capturing the soul and likeness on heavy archival Fabriano paper.",
-      image: "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=700&q=80",
+      image: "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=800&q=80",
       tag: "Fine Hand-Drawn",
     },
     {

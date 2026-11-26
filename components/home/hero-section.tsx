@@ -173,7 +173,7 @@ export function HeroSection() {
           <TiltCard maxTilt={10} className="w-full">
             <div className="group relative rounded-3xl overflow-hidden bg-brand-creamDark border border-brand-border shadow-card aspect-[4/5] transform md:rotate-1 transition-all duration-300 hover:shadow-hover">
               <img
-                src="C:\Users\siddh\OneDrive\Desktop\Maa Beti Makes\virat.png"
+                src="https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=800&q=80"
                 alt="Fine hand-drawn portrait sketch on archival paper"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
