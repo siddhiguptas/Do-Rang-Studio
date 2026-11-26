@@ -61,15 +61,18 @@ export function ArtShowcase() {
               key={item.title}
               className="group rounded-3xl bg-brand-creamLight border border-art-border overflow-hidden shadow-soft hover:shadow-hover transition-all duration-300 flex flex-col"
             >
-              <Link href={`/art?category=${item.slug}`} className="aspect-[4/3] bg-brand-creamDark overflow-hidden relative block">
+              <Link
+                href={`/art?category=${item.slug}`}
+                className="aspect-[4/3] bg-[#F7F4EE] p-3 sm:p-3.5 overflow-hidden relative flex items-center justify-center block"
+              >
                 <img
                   src={item.image}
                   alt={item.title}
                   loading="lazy"
                   referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="w-full h-full object-contain rounded-2xl drop-shadow-xs transition-transform duration-500 group-hover:scale-105"
                 />
-                <span className="absolute top-3 left-3 text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full bg-brand-brown text-white shadow-xs">
+                <span className="absolute top-3 left-3 text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full bg-brand-brown text-white shadow-xs z-10 border border-brand-brown/40">
                   {item.tag}
                 </span>
               </Link>
