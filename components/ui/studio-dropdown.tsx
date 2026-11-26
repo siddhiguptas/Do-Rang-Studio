@@ -126,15 +126,16 @@ export function StudioDropdown({
       {isOpen && (
         <div
           role="listbox"
-          className={`hidden sm:block absolute top-full mt-1.5 py-1.5 bg-white/98 backdrop-blur-md rounded-2xl border border-brand-border shadow-xl z-50 ${minMenuWidth} max-w-xs max-h-80 overflow-y-auto animate-in fade-in-0 zoom-in-95 duration-150 ${
+          className={`hidden sm:block absolute top-full mt-1.5 py-2 bg-white rounded-2xl border border-brand-border shadow-2xl z-[100] ${minMenuWidth} max-w-xs max-h-80 overflow-y-auto animate-in fade-in-0 zoom-in-95 duration-150 ${
             align === "right" ? "right-0" : "left-0"
           }`}
+          style={{ backgroundColor: "#FFFFFF" }}
         >
           {entries.map((entry, idx) => {
             if (isGroup(entry)) {
               return (
                 <div key={entry.group || idx} className="py-1">
-                  <div className="px-3 pt-2 pb-1 text-[10px] font-bold tracking-wider uppercase text-brand-muted/70 flex items-center gap-1.5 border-t border-brand-borderLight first:border-t-0 first:pt-0.5">
+                  <div className="px-3 pt-2 pb-1 text-[10px] font-bold tracking-wider uppercase text-brand-terracotta flex items-center gap-1.5 border-t border-brand-borderLight first:border-t-0 first:pt-0.5">
                     <span>{entry.group}</span>
                   </div>
                   <div className="space-y-0.5 px-1">
@@ -147,22 +148,22 @@ export function StudioDropdown({
                           role="option"
                           aria-selected={isSelected}
                           onClick={() => handleSelect(item.value)}
-                          className={`w-full text-left px-2.5 py-1.5 rounded-xl text-xs transition-colors flex items-center justify-between gap-2 ${
+                          className={`w-full text-left px-2.5 py-1.5 rounded-xl text-xs transition-colors flex items-center justify-between gap-2 cursor-pointer ${
                             item.isSubItem ? "pl-5 text-[11px]" : ""
                           } ${
                             isSelected
-                              ? "bg-brand-creamLight text-brand-brown font-semibold"
-                              : "text-brand-brown/90 hover:bg-brand-creamLight/60 hover:text-brand-brown"
+                              ? "bg-brand-cream text-brand-brown font-bold"
+                              : "text-brand-brown font-medium hover:bg-brand-creamLight hover:text-brand-brown"
                           }`}
                         >
                           <span className="flex items-center gap-1.5 truncate">
                             {item.isSubItem && (
-                              <span className="text-brand-muted/60 text-[10px]">↳</span>
+                              <span className="text-brand-muted text-[10px]">↳</span>
                             )}
                             <span className="truncate">{item.label.replace(/^↳\s*/, "")}</span>
                           </span>
                           {isSelected && (
-                            <Check className="w-3.5 h-3.5 text-crochet-primary shrink-0" />
+                            <Check className="w-3.5 h-3.5 text-crochet-primary shrink-0 stroke-[2.5]" />
                           )}
                         </button>
                       );
@@ -181,14 +182,14 @@ export function StudioDropdown({
                   role="option"
                   aria-selected={isSelected}
                   onClick={() => handleSelect(entry.value)}
-                  className={`w-full text-left px-2.5 py-1.5 rounded-xl text-xs transition-colors flex items-center justify-between gap-2 ${
+                  className={`w-full text-left px-2.5 py-1.5 rounded-xl text-xs transition-colors flex items-center justify-between gap-2 cursor-pointer ${
                     isSelected
-                      ? "bg-brand-creamLight text-brand-brown font-semibold"
-                      : "text-brand-brown/90 hover:bg-brand-creamLight/60 hover:text-brand-brown"
+                      ? "bg-brand-cream text-brand-brown font-bold"
+                      : "text-brand-brown font-medium hover:bg-brand-creamLight hover:text-brand-brown"
                   }`}
                 >
                   <span className="truncate">{entry.label}</span>
-                  {isSelected && <Check className="w-3.5 h-3.5 text-crochet-primary shrink-0" />}
+                  {isSelected && <Check className="w-3.5 h-3.5 text-crochet-primary shrink-0 stroke-[2.5]" />}
                 </button>
               </div>
             );
@@ -239,7 +240,7 @@ export function StudioDropdown({
                 if (isGroup(entry)) {
                   return (
                     <div key={entry.group || idx} className="pt-2 first:pt-0">
-                      <div className="px-2 pt-1 pb-1.5 text-[11px] font-bold tracking-wider uppercase text-brand-muted/80 flex items-center gap-1.5">
+                      <div className="px-2 pt-1 pb-1.5 text-[11px] font-bold tracking-wider uppercase text-brand-terracotta flex items-center gap-1.5">
                         <span>{entry.group}</span>
                       </div>
                       <div className="space-y-1">
@@ -254,8 +255,8 @@ export function StudioDropdown({
                                 item.isSubItem ? "pl-6 text-xs" : ""
                               } ${
                                 isSelected
-                                  ? "bg-brand-creamLight text-brand-brown font-bold"
-                                  : "text-brand-brown/90 hover:bg-brand-creamLight/40 active:bg-brand-creamDark"
+                                  ? "bg-brand-cream text-brand-brown font-bold"
+                                  : "text-brand-brown font-medium hover:bg-brand-creamLight active:bg-brand-creamDark"
                               }`}
                             >
                               <span className="flex items-center gap-2 truncate">
