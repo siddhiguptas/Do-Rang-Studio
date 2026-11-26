@@ -10,7 +10,6 @@ import {
   Flower2,
   Palette,
   ShoppingBag,
-  BookOpen,
 } from "lucide-react";
 
 export function Footer() {
@@ -136,15 +135,6 @@ export function Footer() {
                 >
                   <ShoppingBag className="w-3.5 h-3.5 text-brand-brown flex-shrink-0" />
                   <span>Shop All Handmade Works</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/journal"
-                  className="hover:text-brand-brown transition-colors inline-flex items-center gap-2"
-                >
-                  <BookOpen className="w-3.5 h-3.5 text-brand-brown flex-shrink-0" />
-                  <span>The Creative Journal (Sketches & WIP)</span>
                 </Link>
               </li>
               <li>

@@ -1,5 +1,4 @@
 import { getPublishedProducts } from "@/features/products/queries";
-import { getPublishedJournalPosts } from "@/features/journal/queries";
 import { getSiteSettings } from "@/features/settings/queries";
 import { HeroSection } from "@/components/home/hero-section";
 import { MeetTheMakers } from "@/components/home/meet-the-makers";
@@ -7,7 +6,6 @@ import { CrochetShowcase } from "@/components/home/crochet-showcase";
 import { PipeCleanerShowcase } from "@/components/home/pipecleaner-showcase";
 import { ArtShowcase } from "@/components/home/art-showcase";
 import { FeaturedCreations } from "@/components/home/featured-creations";
-import { CreativeJournalPreview } from "@/components/home/creative-journal-preview";
 import { CustomCommissionsCta } from "@/components/home/custom-commissions-cta";
 import { HandmadeProcess } from "@/components/home/handmade-process";
 import { NewArrivals } from "@/components/home/new-arrivals";
@@ -18,10 +16,9 @@ export const revalidate = 60; // Revalidate dynamic catalog every 60 seconds
 
 export default async function HomePage() {
   // Parallel server-side data fetching from Supabase
-  const [featuredProducts, recentProducts, journalPosts, siteSettings] = await Promise.all([
+  const [featuredProducts, recentProducts, siteSettings] = await Promise.all([
     getPublishedProducts({ isFeatured: true, limit: 8 }),
     getPublishedProducts({ limit: 4 }),
-    getPublishedJournalPosts(),
     getSiteSettings(),
   ]);
 
@@ -45,22 +42,19 @@ export default async function HomePage() {
       {/* F. Art Studio & Lippan Art Showcase */}
       <ArtShowcase />
 
-      {/* E. Featured Creations (Dynamic Supabase Data) */}
+      {/* G. Featured Creations (Dynamic Supabase Data) */}
       <FeaturedCreations products={featuredProducts} />
 
-      {/* F. The Creative Journal (Dynamic Supabase Posts) */}
-      <CreativeJournalPreview posts={journalPosts.slice(0, 3)} />
-
-      {/* G. Custom Commissions */}
+      {/* H. Custom Commissions */}
       <CustomCommissionsCta />
 
-      {/* H. Handmade Process (4-Step Flow) */}
+      {/* I. Handmade Process (4-Step Flow) */}
       <HandmadeProcess />
 
-      {/* I. New Arrivals */}
+      {/* J. New Arrivals */}
       <NewArrivals products={recentProducts} />
 
-      {/* J. Instagram Showcase */}
+      {/* K. Instagram Showcase */}
       <InstagramShowcase instagramUrl={siteSettings?.instagram_url || undefined} />
     </div>
   );

@@ -38,7 +38,6 @@ export function Header() {
     { href: "/pipe-cleaner", label: "Pipe Cleaner Crafts", accent: "yellow" },
     { href: "/art", label: "Art Studio", accent: "art" },
     { href: "/shop", label: "Shop All" },
-    { href: "/journal", label: "Creative Journal" },
     { href: "/custom-orders", label: "Custom Orders" },
     { href: "/about", label: "Our Story" },
   ];
