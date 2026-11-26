@@ -2,7 +2,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "primary" | "secondary" | "outline" | "ghost" | "terracotta" | "crochet" | "art";
+  variant?: "primary" | "secondary" | "outline" | "ghost" | "terracotta" | "crochet" | "art" | "whatsapp";
   size?: "sm" | "md" | "lg" | "icon";
   isLoading?: boolean;
 }
@@ -20,6 +20,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       terracotta: "bg-brand-terracotta text-white hover:bg-brand-terracottaDark focus-visible:ring-brand-terracotta shadow-soft",
       crochet: "bg-crochet-primary text-white hover:bg-[#6C795E] focus-visible:ring-crochet-primary shadow-soft",
       art: "bg-art-primary text-white hover:bg-[#4E3F33] focus-visible:ring-art-primary shadow-soft",
+      whatsapp: "bg-[#25D366] text-white hover:bg-[#20BA5C] focus-visible:ring-[#25D366] shadow-soft font-semibold",
     };
 
     const sizes = {

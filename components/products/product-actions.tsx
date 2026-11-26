@@ -213,9 +213,9 @@ export function ProductActions({ product }: ProductActionsProps) {
               href={whatsappInquiryUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-emerald-700/30 bg-emerald-50 text-emerald-800 text-xs font-semibold hover:bg-emerald-100 transition-colors"
+              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-[#25D366]/40 bg-[#EAF9EE] text-[#136C3D] text-xs font-semibold hover:bg-[#D5F4DE] transition-colors"
             >
-              <MessageCircle className="w-4 h-4 text-emerald-700" />
+              <MessageCircle className="w-4 h-4 text-[#1EBE5D]" />
               Ask a Question about this Piece on WhatsApp
             </a>
           </div>
@@ -245,7 +245,7 @@ export function ProductActions({ product }: ProductActionsProps) {
               href={whatsappInquiryUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-full bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800 transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-full bg-[#25D366] text-white text-xs font-semibold hover:bg-[#20BA5C] transition-colors shadow-soft"
             >
               <MessageCircle className="w-4 h-4" />
               Chat on WhatsApp
@@ -265,7 +265,7 @@ export function ProductActions({ product }: ProductActionsProps) {
             href={whatsappInquiryUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800 underline pt-1"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#136C3D] hover:text-[#0C4728] underline pt-1"
           >
             <MessageCircle className="w-3.5 h-3.5" /> Inquire about remake on WhatsApp
           </a>

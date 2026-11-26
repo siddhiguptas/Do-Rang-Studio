@@ -161,7 +161,7 @@ export function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
         {submittedOrder ? (
           /* Submission Screen */
           <div className="flex-1 p-6 flex flex-col justify-center items-center text-center space-y-4">
-            <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center mx-auto">
+            <div className="w-14 h-14 rounded-full bg-[#EAF9EE] text-[#1EBE5D] flex items-center justify-center mx-auto">
               <Check className="w-7 h-7" />
             </div>
             <h3 className="font-serif text-xl font-bold text-brand-brown">
@@ -180,7 +180,7 @@ export function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                 href={submittedOrder.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800 transition-colors shadow-soft"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#25D366] text-white text-xs font-semibold hover:bg-[#20BA5C] transition-colors shadow-soft"
               >
                 <MessageCircle className="w-4 h-4" />
                 Open WhatsApp Chat

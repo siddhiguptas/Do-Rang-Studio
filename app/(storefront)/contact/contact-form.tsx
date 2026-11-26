@@ -161,9 +161,9 @@ export function ContactForm() {
           href={`https://wa.me/${BRAND_CONFIG.whatsappNumber}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-xs text-emerald-800 font-semibold flex items-center gap-1.5 hover:underline"
+          className="text-xs text-[#136C3D] hover:text-[#0C4728] font-semibold flex items-center gap-1.5 hover:underline"
         >
-          <MessageCircle className="w-4 h-4" />
+          <MessageCircle className="w-4 h-4 text-[#1EBE5D]" />
           <span>Or chat immediately on WhatsApp</span>
         </a>
 

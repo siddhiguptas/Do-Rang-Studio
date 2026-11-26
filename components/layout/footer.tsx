@@ -86,7 +86,7 @@ export function Footer() {
                 href={`https://wa.me/${BRAND_CONFIG.whatsappNumber}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-full bg-brand-cream flex items-center justify-center text-emerald-700 hover:bg-emerald-700 hover:text-white transition-colors"
+                className="w-8 h-8 rounded-full bg-brand-cream flex items-center justify-center text-[#25D366] hover:bg-[#25D366] hover:text-white transition-colors"
                 title="WhatsApp"
                 aria-label="WhatsApp"
               >
@@ -198,7 +198,7 @@ export function Footer() {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-xs font-semibold px-4 py-2.5 bg-emerald-700 text-white rounded-full hover:bg-emerald-800 transition-colors shadow-xs"
+                className="inline-flex items-center gap-2 text-xs font-semibold px-4 py-2.5 bg-[#25D366] text-white rounded-full hover:bg-[#20BA5C] transition-colors shadow-xs"
               >
                 <MessageCircle className="w-4 h-4" />
                 Chat Directly on WhatsApp

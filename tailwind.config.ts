@@ -43,6 +43,15 @@ const config: Config = {
           border: "#E8DDD4",
           charcoal: "#302823",
         },
+        // Official WhatsApp Studio Brand Colors
+        whatsapp: {
+          DEFAULT: "#25D366",
+          hover: "#20BA5C",
+          dark: "#1EBE5D",
+          deep: "#136C3D",
+          surface: "#EAF9EE",
+          border: "#B2E8C2",
+        },
       },
       fontFamily: {
         serif: ["var(--font-serif)", "Cormorant Garamond", "Georgia", "serif"],

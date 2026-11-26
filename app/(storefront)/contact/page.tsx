@@ -38,12 +38,12 @@ export default function ContactPage() {
                 href={`https://wa.me/${BRAND_CONFIG.whatsappNumber}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-start gap-3 p-3 rounded-2xl bg-emerald-50/70 border border-emerald-100 text-emerald-900 hover:bg-emerald-100/70 transition-colors"
+                className="flex items-start gap-3 p-3 rounded-2xl bg-[#EAF9EE] border border-[#B2E8C2] text-[#136C3D] hover:bg-[#D5F4DE] transition-colors"
               >
-                <MessageCircle className="w-5 h-5 text-emerald-700 flex-shrink-0 mt-0.5" />
+                <MessageCircle className="w-5 h-5 text-[#1EBE5D] flex-shrink-0 mt-0.5" />
                 <div>
                   <span className="font-bold block">WhatsApp Studio</span>
-                  <span className="text-[11px] text-emerald-800">Direct creator chat</span>
+                  <span className="text-[11px] text-[#136C3D]">Direct creator chat</span>
                 </div>
               </a>
 

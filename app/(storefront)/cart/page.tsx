@@ -151,7 +151,7 @@ export default function CartPage() {
       ) : submittedOrder ? (
         /* Post-Submission Success / WhatsApp Bridge Screen */
         <div className="rounded-4xl bg-brand-creamLight border border-brand-border p-8 sm:p-12 max-w-2xl mx-auto shadow-card space-y-6 text-center">
-          <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-800 mx-auto flex items-center justify-center">
+          <div className="w-16 h-16 rounded-full bg-[#EAF9EE] text-[#1EBE5D] mx-auto flex items-center justify-center">
             <Check className="w-8 h-8" />
           </div>
 
@@ -176,7 +176,7 @@ export default function CartPage() {
               href={submittedOrder.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800 transition-colors shadow-soft"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#25D366] text-white text-xs font-semibold hover:bg-[#20BA5C] transition-colors shadow-soft"
             >
               <MessageCircle className="w-4 h-4" />
               Re-open WhatsApp Chat
@@ -434,7 +434,7 @@ export default function CartPage() {
             <div className="pt-2">
               <Button
                 onClick={handlePlaceOrder}
-                variant="terracotta"
+                variant="whatsapp"
                 size="lg"
                 className="w-full shadow-md"
                 isLoading={isPending}

@@ -105,7 +105,7 @@ export function CommissionForm() {
   if (successResult) {
     return (
       <div className="bg-white rounded-3xl border border-brand-sand p-8 text-center space-y-6 shadow-soft">
-        <div className="w-16 h-16 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto">
+        <div className="w-16 h-16 rounded-full bg-[#EAF9EE] text-[#1EBE5D] flex items-center justify-center mx-auto">
           <CheckCircle2 className="w-8 h-8" />
         </div>
         <div>
@@ -122,7 +122,7 @@ export function CommissionForm() {
             href={successResult.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 bg-emerald-700 text-white rounded-full font-semibold hover:bg-emerald-800 transition-all text-sm shadow-md"
+            className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 bg-[#25D366] text-white rounded-full font-semibold hover:bg-[#20BA5C] transition-all text-sm shadow-md"
           >
             <MessageCircle className="w-5 h-5" />
             Continue on WhatsApp
@@ -335,7 +335,7 @@ export function CommissionForm() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 bg-emerald-700 text-white rounded-full font-semibold hover:bg-emerald-800 transition-all text-sm shadow-sm disabled:opacity-60"
+          className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 bg-[#25D366] text-white rounded-full font-semibold hover:bg-[#20BA5C] transition-all text-sm shadow-sm disabled:opacity-60"
         >
           {isSubmitting ? (
             <>

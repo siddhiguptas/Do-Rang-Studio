@@ -61,7 +61,7 @@ export function CustomCommissionsCta() {
               )}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-emerald-700 text-white font-medium text-sm hover:bg-emerald-800 transition-colors shadow-soft"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#25D366] text-white font-semibold text-sm hover:bg-[#20BA5C] transition-all shadow-soft"
             >
               <MessageCircle className="w-4 h-4" />
               Discuss on WhatsApp
