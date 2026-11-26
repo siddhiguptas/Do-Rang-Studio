@@ -153,13 +153,13 @@ export function CrochetFilterToolbar({
         <button
           type="button"
           onClick={() => updateParam("category", "hair-accessories")}
-          className={`px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all shadow-xs active:scale-95 cursor-pointer inline-flex items-center gap-1.5 shrink-0 ${
+          className={`px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all shadow-xs active:scale-95 cursor-pointer shrink-0 ${
             isHairCategoryActive
               ? "bg-crochet-primary text-white shadow-soft"
               : "bg-brand-creamLight border border-brand-border text-brand-muted hover:text-brand-brown hover:bg-brand-creamDark"
           }`}
         >
-          <span>🌸 Hair Accessories</span>
+          <span>Hair Accessories</span>
         </button>
       </div>
 

@@ -225,7 +225,7 @@ export function FilterToolbar({
         { value: "all", label: "All Crochet Works" },
         ...topLevelCrochet,
         {
-          group: "🌸 Hair Accessories & Styles",
+          group: "Hair Accessories & Styles",
           items: [
             { value: "hair-accessories", label: "All Hair Accessories" },
             { value: "scrunchies", label: "↳ Scrunchies", isSubItem: true },
