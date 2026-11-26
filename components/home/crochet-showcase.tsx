@@ -8,25 +8,25 @@ export function CrochetShowcase() {
     {
       title: "Everlasting Bouquets",
       description: "Tulips, sunflowers, lavender & roses hand-wrapped with floral wire.",
-      image: "https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=600&q=80",
+      image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZtji2BP1kuMmyM4dPNXEoBObyDBRqvPbx3IfQyV7dEg&s=10",
       count: "Bouquets & Stems",
     },
     {
       title: "Charming Bags & Pouches",
       description: "Daisy granny square sling bags and padded phone pouches.",
-      image: "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=600&q=80",
+      image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQX9rvHw2xgnyFmSfhRzNsaX8LaXdGu7JNfW82Xu147XQ&s=10",
       count: "Wearable Crafts",
     },
     {
       title: "Hair Accessories & Jewellery",
       description: "Handmade floral hair clips, ruffled scrunchies and earrings.",
-      image: "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=600&q=80",
+      image: "https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=3887929239186196388",
       count: "Daily Delights",
     },
     {
       title: "Plush Amigurumi & Charms",
       description: "Handmade miniature companion keychains and keepsakes.",
-      image: "https://images.unsplash.com/photo-1584992236310-6edddc08acff?auto=format&fit=crop&w=600&q=80",
+      image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMsLnqTt0Hly6lpCssj_uZ2Q3FIDoWbvJHqI7YUzM99w&s=10",
       count: "Little Companions",
     },
   ];
@@ -58,6 +58,7 @@ export function CrochetShowcase() {
                 src={cat.image}
                 alt={cat.title}
                 loading="lazy"
+                referrerPolicy="no-referrer"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <span className="absolute bottom-3 left-3 text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full bg-white/90 text-crochet-primary shadow-xs">
