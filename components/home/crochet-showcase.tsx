@@ -20,7 +20,7 @@ export function CrochetShowcase() {
     {
       title: "Hair Accessories & Jewellery",
       description: "Handmade floral hair clips, ruffled scrunchies and earrings.",
-      image: "https://lookaside.instagram.com/seo/google_widget/crawler/?media_id=3887929239186196388",
+      image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQa0MB7gWWxADEQV8cDkCYRRWxk5Gj6kd61_EDJcn7xiA&s=10",
       count: "Daily Delights",
     },
     {
