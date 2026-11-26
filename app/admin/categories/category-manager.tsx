@@ -203,7 +203,7 @@ export function CategoryManager({
               : "bg-white text-brand-muted hover:text-crochet-primary border border-brand-sand"
           }`}
         >
-          🌸 Crochet Corner
+          🌸 Crochet & Crafts
         </button>
         <button
           type="button"
@@ -214,7 +214,7 @@ export function CategoryManager({
               : "bg-white text-brand-muted hover:text-art-primary border border-brand-sand"
           }`}
         >
-          🎨 Art Studio
+          🎨 Art Studio & Lippan
         </button>
       </div>
 
@@ -347,9 +347,9 @@ export function CategoryManager({
                 onChange={(e) => setDepartment(e.target.value as DepartmentType)}
                 className="w-full px-3.5 py-2.5 rounded-xl border border-brand-sand text-sm bg-white"
               >
-                <option value="crochet">🌸 Crochet Corner</option>
-                <option value="art">🎨 Art Studio</option>
-                <option value="other">✨ Other</option>
+                <option value="crochet">🌸 Crochet & Pipe Cleaner Crafts</option>
+                <option value="art">🎨 Art Studio & Lippan Art</option>
+                <option value="other">✨ Other Studio Section</option>
               </select>
             </div>
 

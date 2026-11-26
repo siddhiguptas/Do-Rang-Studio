@@ -288,9 +288,9 @@ export function FaqManager({ initialFaqs }: { initialFaqs: FAQItem[] }) {
                   onChange={(e) => setDepartment(e.target.value as DepartmentType)}
                   className="w-full px-3.5 py-2.5 rounded-xl border border-brand-sand text-sm bg-white"
                 >
-                  <option value="crochet">🌸 Crochet Corner</option>
-                  <option value="art">🎨 Art Studio</option>
-                  <option value="other">📦 Ordering / General</option>
+                  <option value="crochet">🌸 Crochet & Pipe Cleaner Crafts</option>
+                  <option value="art">🎨 Art Studio & Lippan Art</option>
+                  <option value="other">📦 Ordering / General FAQ</option>
                 </select>
               </div>
 

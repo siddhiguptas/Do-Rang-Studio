@@ -7,7 +7,7 @@ export const revalidate = 0;
 export default async function NewProductPage({
   searchParams,
 }: {
-  searchParams: { dept?: string };
+  searchParams: { dept?: string; type?: string };
 }) {
   const categories = await getCategoriesForAdmin();
 
@@ -18,11 +18,21 @@ export default async function NewProductPage({
       ? "crochet"
       : undefined;
 
+  const initialType: "crochet" | "art" | "pipecleaner" | "other" | undefined =
+    searchParams.type === "pipecleaner"
+      ? "pipecleaner"
+      : initialDept === "art"
+      ? "art"
+      : initialDept === "crochet"
+      ? "crochet"
+      : undefined;
+
   return (
     <div className="py-2">
       <AddProductWizard
         categories={categories}
         initialDepartment={initialDept}
+        initialType={initialType}
       />
     </div>
   );

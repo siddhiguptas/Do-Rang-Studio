@@ -126,7 +126,7 @@ export function RequestsView({
               : "bg-white text-brand-muted hover:text-crochet-primary border border-brand-sand"
           }`}
         >
-          🌸 Crochet Corner
+          🌸 Crochet & Crafts
         </button>
         <button
           type="button"
@@ -137,7 +137,7 @@ export function RequestsView({
               : "bg-white text-brand-muted hover:text-art-primary border border-brand-sand"
           }`}
         >
-          🎨 Art Studio
+          🎨 Art Studio & Lippan
         </button>
       </div>
 
@@ -171,12 +171,18 @@ export function RequestsView({
                     <div className="flex items-center gap-2">
                       <span
                         className={`text-xs font-semibold px-2.5 py-1 rounded-full ${
-                          req.department === "crochet"
+                          req.description.toLowerCase().includes("pipe cleaner")
+                            ? "bg-[#FDF8EE] text-[#B3741E] border border-[#D99A45]/30"
+                            : req.department === "crochet"
                             ? "bg-crochet-light text-crochet-primary"
                             : "bg-art-light text-art-primary"
                         }`}
                       >
-                        {req.department === "crochet" ? "🌸 Crochet Corner" : "🎨 Art Studio"}
+                        {req.description.toLowerCase().includes("pipe cleaner")
+                          ? "🌻 Pipe Cleaner Craft"
+                          : req.department === "crochet"
+                          ? "🌸 Crochet Corner"
+                          : "🎨 Art Studio & Lippan"}
                       </span>
                       <span className="text-xs text-brand-muted">
                         {new Date(req.created_at).toLocaleString("en-IN", {

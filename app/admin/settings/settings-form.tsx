@@ -41,11 +41,11 @@ export function SiteSettingsForm({
     initialSettings?.is_announcement_active ?? true
   );
   const [heroTitle, setHeroTitle] = useState(
-    initialSettings?.hero_title || "Handmade Crochet & Fine Art from Two Generations"
+    initialSettings?.hero_title || "Handmade Crochet, Pipe Cleaner Crafts & Fine Art from Two Generations"
   );
   const [heroSubtitle, setHeroSubtitle] = useState(
     initialSettings?.hero_subtitle ||
-      "Everlasting crochet blooms & accessories by daughter. Cherished charcoal portraits & Pichwai paintings by mother."
+      "Everlasting crochet & pipe cleaner blooms by mother. Cherished charcoal portraits, sketches & Lippan art by daughter."
   );
   const [footerText, setFooterText] = useState(
     initialSettings?.footer_text ||

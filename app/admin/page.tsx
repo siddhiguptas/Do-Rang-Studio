@@ -48,7 +48,7 @@ export default async function AdminDashboardPage() {
             Namaste & Welcome! 🌸
           </h2>
           <p className="text-xs sm:text-sm text-brand-muted mt-1 max-w-lg">
-            Manage your handmade crochet bouquets, pencil & charcoal portraits, incoming WhatsApp orders, and customer commissions.
+            Manage your handmade crochet bouquets, pipe cleaner crafts, charcoal portraits, Lippan art, incoming WhatsApp orders, and customer commissions.
           </p>
         </div>
 
@@ -143,12 +143,30 @@ export default async function AdminDashboardPage() {
                 Add a Crochet Product
               </h4>
               <p className="text-xs text-brand-muted mt-1">
-                Bouquets, phone bags, charms, or hair clips.
+                Yarn bouquets, phone bags, charms, or hair clips.
               </p>
             </div>
           </Link>
 
-          {/* Upload New Artwork */}
+          {/* Add Pipe Cleaner Craft */}
+          <Link
+            href="/admin/products/new?type=pipecleaner"
+            className="p-5 rounded-3xl bg-white border-2 border-[#D99A45]/30 hover:border-[#D99A45] transition-all group flex items-start gap-4 shadow-soft"
+          >
+            <div className="w-12 h-12 rounded-2xl bg-[#FDF8EE] flex items-center justify-center text-[#B3741E] flex-shrink-0 text-xl">
+              🌻
+            </div>
+            <div>
+              <h4 className="font-serif text-base font-bold text-brand-brown group-hover:text-[#B3741E] transition-colors">
+                Add Pipe Cleaner Craft
+              </h4>
+              <p className="text-xs text-brand-muted mt-1">
+                Velvety tulip bouquets, desk pots, or charms.
+              </p>
+            </div>
+          </Link>
+
+          {/* Upload New Artwork & Lippan */}
           <Link
             href="/admin/products/new?dept=art"
             className="p-5 rounded-3xl bg-white border-2 border-art-primary/30 hover:border-art-primary transition-all group flex items-start gap-4 shadow-soft"
@@ -158,10 +176,10 @@ export default async function AdminDashboardPage() {
             </div>
             <div>
               <h4 className="font-serif text-base font-bold text-brand-brown group-hover:text-art-primary transition-colors">
-                Upload a New Artwork
+                Artwork & Lippan Murals
               </h4>
               <p className="text-xs text-brand-muted mt-1">
-                Portraits, sketches, Pichwai, or mandalas.
+                Pencil portraits, sketches, or Lippan mirror art.
               </p>
             </div>
           </Link>
@@ -194,10 +212,10 @@ export default async function AdminDashboardPage() {
             </div>
             <div>
               <h4 className="font-serif text-base font-bold text-brand-brown">
-                Check Custom Requests
+                Custom Requests & Quotes
               </h4>
               <p className="text-xs text-brand-muted mt-1">
-                Review bespoke customer inquiries and reference photos.
+                Review customer inquiries and reference photos.
               </p>
             </div>
           </Link>
@@ -220,24 +238,6 @@ export default async function AdminDashboardPage() {
             </div>
           </Link>
 
-          {/* Manage FAQ */}
-          <Link
-            href="/admin/faq"
-            className="p-5 rounded-3xl bg-white border-2 border-brand-sand hover:border-brand-brown transition-all group flex items-start gap-4 shadow-soft"
-          >
-            <div className="w-12 h-12 rounded-2xl bg-brand-creamDark flex items-center justify-center text-brand-brown flex-shrink-0">
-              <Sparkles className="w-6 h-6" />
-            </div>
-            <div>
-              <h4 className="font-serif text-base font-bold text-brand-brown">
-                Manage FAQ
-              </h4>
-              <p className="text-xs text-brand-muted mt-1">
-                Add and edit answers to common customer questions.
-              </p>
-            </div>
-          </Link>
-
           {/* Manage Categories */}
           <Link
             href="/admin/categories"
@@ -251,7 +251,25 @@ export default async function AdminDashboardPage() {
                 Manage Categories
               </h4>
               <p className="text-xs text-brand-muted mt-1">
-                Organize crochet and art departments.
+                Organize crochet, pipe cleaner, and art categories.
+              </p>
+            </div>
+          </Link>
+
+          {/* Manage FAQ */}
+          <Link
+            href="/admin/faq"
+            className="p-5 rounded-3xl bg-white border-2 border-brand-sand hover:border-brand-brown transition-all group flex items-start gap-4 shadow-soft"
+          >
+            <div className="w-12 h-12 rounded-2xl bg-brand-creamDark flex items-center justify-center text-brand-brown flex-shrink-0">
+              <Sparkles className="w-6 h-6" />
+            </div>
+            <div>
+              <h4 className="font-serif text-base font-bold text-brand-brown">
+                Manage FAQ
+              </h4>
+              <p className="text-xs text-brand-muted mt-1">
+                Add and edit answers to customer questions.
               </p>
             </div>
           </Link>

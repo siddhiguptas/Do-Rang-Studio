@@ -43,9 +43,11 @@ interface ImageItem {
 export function AddProductWizard({
   categories,
   initialDepartment,
+  initialType,
 }: {
   categories: CategoryOption[];
   initialDepartment?: DepartmentType;
+  initialType?: "crochet" | "art" | "pipecleaner" | "other";
 }) {
   const router = useRouter();
 
@@ -54,20 +56,21 @@ export function AddProductWizard({
 
   // STEP 1: What are you adding?
   const [creationType, setCreationType] = useState<
-    "crochet" | "art" | "decorative" | "other"
+    "crochet" | "art" | "pipecleaner" | "other"
   >(
-    initialDepartment === "art"
+    initialType ||
+    (initialDepartment === "art"
       ? "art"
       : initialDepartment === "crochet"
       ? "crochet"
-      : "crochet"
+      : "crochet")
   );
 
   // Derived department
   const department: DepartmentType =
     creationType === "art"
       ? "art"
-      : creationType === "crochet"
+      : creationType === "crochet" || creationType === "pipecleaner"
       ? "crochet"
       : "other";
 
@@ -244,10 +247,12 @@ export function AddProductWizard({
         category_id: categoryId || null,
         department,
         creator_label:
-          department === "crochet"
+          creationType === "crochet"
             ? "Mummy's Crochet Corner"
-            : department === "art"
-            ? "Beti's Art Studio"
+            : creationType === "pipecleaner"
+            ? "Mummy's Pipe Cleaner Crafts"
+            : creationType === "art"
+            ? "Beti's Art Studio & Lippan"
             : "Handmade by Do Rang Studio",
         availability,
         stock_quantity: stockQuantity ? Number(stockQuantity) : null,
@@ -347,11 +352,34 @@ export function AddProductWizard({
                   Crochet Creation
                 </h3>
                 <p className="text-xs text-brand-muted mt-1 leading-relaxed">
-                  Bouquets, flowers, phone pouches, bags, jewellery, keychains, hair accessories.
+                  Everlasting yarn bouquets, daisy pouches, bags, jewelry, keychains, hair accessories.
                 </p>
               </div>
               <span className="text-[11px] font-semibold text-crochet-primary mt-3">
                 Mummy&apos;s Crochet Corner →
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setCreationType("pipecleaner")}
+              className={`p-5 rounded-2xl text-left border-2 transition-all flex flex-col justify-between ${
+                creationType === "pipecleaner"
+                  ? "border-[#D99A45] bg-[#FDF8EE] shadow-sm"
+                  : "border-brand-sand hover:border-[#D99A45]/40 bg-white"
+              }`}
+            >
+              <div>
+                <span className="text-2xl block mb-2">🌻</span>
+                <h3 className="font-serif text-base font-bold text-brand-brown">
+                  Pipe Cleaner Craft & Bouquet
+                </h3>
+                <p className="text-xs text-brand-muted mt-1 leading-relaxed">
+                  Fuzzy tulip bouquets, everlasting desk pots, sunflower stems, plush charms.
+                </p>
+              </div>
+              <span className="text-[11px] font-semibold text-[#B3741E] mt-3">
+                Mummy&apos;s Craft Wing →
               </span>
             </button>
 
@@ -367,37 +395,14 @@ export function AddProductWizard({
               <div>
                 <span className="text-2xl block mb-2">🎨</span>
                 <h3 className="font-serif text-base font-bold text-brand-brown">
-                  Artwork & Sketches
+                  Artwork, Portraits & Lippan
                 </h3>
                 <p className="text-xs text-brand-muted mt-1 leading-relaxed">
-                  Charcoal & graphite portraits, sketches, Pichwai, mandalas, illustrations.
+                  Charcoal & pencil portraits, sketches, traditional Lippan mud-and-mirror relief murals.
                 </p>
               </div>
               <span className="text-[11px] font-semibold text-art-primary mt-3">
                 Beti&apos;s Art Studio →
-              </span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setCreationType("decorative")}
-              className={`p-5 rounded-2xl text-left border-2 transition-all flex flex-col justify-between ${
-                creationType === "decorative"
-                  ? "border-amber-700 bg-amber-50 shadow-sm"
-                  : "border-brand-sand hover:border-amber-700/40 bg-white"
-              }`}
-            >
-              <div>
-                <span className="text-2xl block mb-2">🌿</span>
-                <h3 className="font-serif text-base font-bold text-brand-brown">
-                  Festive & Decorative
-                </h3>
-                <p className="text-xs text-brand-muted mt-1 leading-relaxed">
-                  Pipe-cleaner crafts, wall hangings, seasonal decor, miniature art.
-                </p>
-              </div>
-              <span className="text-[11px] font-semibold text-amber-800 mt-3">
-                Handmade Decor →
               </span>
             </button>
 
@@ -416,7 +421,7 @@ export function AddProductWizard({
                   Other Handmade Craft
                 </h3>
                 <p className="text-xs text-brand-muted mt-1 leading-relaxed">
-                  Unique creative pieces, collaborative mother-daughter gifts, custom sets.
+                  Unique creative pieces, collaborative mother-daughter gifts, custom bespoke sets.
                 </p>
               </div>
               <span className="text-[11px] font-semibold text-brand-terracotta mt-3">
@@ -671,9 +676,11 @@ export function AddProductWizard({
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder={
-                  department === "crochet"
-                    ? "Describe the flowers included, how it's wrapped, and why it makes a timeless gift..."
-                    : "Describe the artistic technique, medium used, shading details, and emotion behind the artwork..."
+                  creationType === "crochet"
+                    ? "Describe the crochet flowers included, how it's wrapped, and why it makes a timeless gift..."
+                    : creationType === "pipecleaner"
+                    ? "Describe the fuzzy pipe cleaner bouquet arrangement, tulip colors, desk pot size, or charms..."
+                    : "Describe the artistic technique, medium used (charcoal, pencil, Lippan mud-mirror relief), and emotion..."
                 }
                 className="w-full px-4 py-3 rounded-xl border border-brand-sand text-sm focus:outline-none focus:ring-2 focus:ring-brand-terracotta"
               />
@@ -688,16 +695,22 @@ export function AddProductWizard({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-[11px] font-semibold text-brand-muted mb-1">
-                    {department === "crochet" ? "Yarn & Materials" : "Art Medium & Paper"}
+                    {creationType === "crochet"
+                      ? "Yarn & Materials"
+                      : creationType === "pipecleaner"
+                      ? "Pipe Cleaner & Craft Materials"
+                      : "Art Medium, Paper & Mirrors"}
                   </label>
                   <input
                     type="text"
                     value={materials}
                     onChange={(e) => setMaterials(e.target.value)}
                     placeholder={
-                      department === "crochet"
-                        ? "e.g. Milk cotton yarn, floral wire"
-                        : "e.g. Graphite, 300gsm Fabriano paper"
+                      creationType === "crochet"
+                        ? "e.g. Combed milk cotton yarn, floral wire"
+                        : creationType === "pipecleaner"
+                        ? "e.g. Velvet chenille pipe cleaners, wooden floral stems"
+                        : "e.g. Vine charcoal, Fabriano 300gsm paper, or Lippan clay & mirrors"
                     }
                     className="w-full px-3 py-2 rounded-lg border border-brand-sand text-xs bg-white focus:outline-none focus:ring-1 focus:ring-brand-terracotta"
                   />
@@ -926,7 +939,13 @@ export function AddProductWizard({
 
               {/* Department Badge */}
               <span className="absolute top-3 left-3 bg-white/95 backdrop-blur-xs text-[10px] font-bold px-2.5 py-1 rounded-full text-brand-brown shadow-xs uppercase tracking-wider">
-                {department === "crochet" ? "🌸 Crochet" : "🎨 Fine Art"}
+                {creationType === "crochet"
+                  ? "🌸 Crochet"
+                  : creationType === "pipecleaner"
+                  ? "🌻 Pipe Cleaner"
+                  : creationType === "art"
+                  ? "🎨 Art & Lippan"
+                  : "✨ Studio Special"}
               </span>
 
               {isBestseller && (

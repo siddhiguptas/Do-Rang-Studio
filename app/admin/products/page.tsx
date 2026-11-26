@@ -13,14 +13,29 @@ export default async function AdminProductsPage({
 }) {
   const allProducts = await getAdminProducts();
 
+  const isPipeCleanerProduct = (p: (typeof allProducts)[0]) =>
+    Boolean(
+      p.categories?.name.toLowerCase().includes("pipe cleaner") ||
+      p.name.toLowerCase().includes("pipe cleaner")
+    );
+
+  const pipeCleanerProducts = allProducts.filter(isPipeCleanerProduct);
+  const crochetOnlyProducts = allProducts.filter(
+    (p) => p.department === "crochet" && !isPipeCleanerProduct(p)
+  );
+  const artProducts = allProducts.filter((p) => p.department === "art");
+
   const selectedDept = searchParams.dept || "all";
   const products =
     selectedDept === "all"
       ? allProducts
+      : selectedDept === "pipe-cleaner"
+      ? pipeCleanerProducts
+      : selectedDept === "crochet"
+      ? crochetOnlyProducts
+      : selectedDept === "art"
+      ? artProducts
       : allProducts.filter((p) => p.department === selectedDept);
-
-  const crochetCount = allProducts.filter((p) => p.department === "crochet").length;
-  const artCount = allProducts.filter((p) => p.department === "art").length;
 
   return (
     <div className="space-y-6">
@@ -31,7 +46,7 @@ export default async function AdminProductsPage({
             Handmade Catalog
           </h2>
           <p className="text-xs sm:text-sm text-brand-muted mt-0.5">
-            Manage your crochet bouquets, portraits, stock availability, and prices.
+            Manage your crochet bouquets, pipe cleaner crafts, portraits & Lippan art, stock availability, and prices.
           </p>
         </div>
 
@@ -66,7 +81,17 @@ export default async function AdminProductsPage({
               : "bg-white text-brand-muted hover:text-crochet-primary border border-brand-sand"
           }`}
         >
-          🌸 Crochet Corner ({crochetCount})
+          🌸 Crochet Corner ({crochetOnlyProducts.length})
+        </Link>
+        <Link
+          href="/admin/products?dept=pipe-cleaner"
+          className={`px-4 py-2 rounded-full font-semibold transition-colors ${
+            selectedDept === "pipe-cleaner"
+              ? "bg-[#D99A45] text-white shadow-xs"
+              : "bg-white text-brand-muted hover:text-[#D99A45] border border-brand-sand"
+          }`}
+        >
+          🌻 Pipe Cleaner Crafts ({pipeCleanerProducts.length})
         </Link>
         <Link
           href="/admin/products?dept=art"
@@ -76,7 +101,7 @@ export default async function AdminProductsPage({
               : "bg-white text-brand-muted hover:text-art-primary border border-brand-sand"
           }`}
         >
-          🎨 Art Studio ({artCount})
+          🎨 Art Studio & Lippan ({artProducts.length})
         </Link>
       </div>
 
@@ -137,12 +162,18 @@ export default async function AdminProductsPage({
                     <div className="flex items-center gap-2">
                       <span
                         className={`text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full ${
-                          p.department === "crochet"
+                          isPipeCleanerProduct(p)
+                            ? "bg-[#FDF8EE] text-[#B3741E] border border-[#D99A45]/30"
+                            : p.department === "crochet"
                             ? "bg-crochet-light text-crochet-primary"
                             : "bg-art-light text-art-primary"
                         }`}
                       >
-                        {p.department === "crochet" ? "🌸 Crochet" : "🎨 Art"}
+                        {isPipeCleanerProduct(p)
+                          ? "🌻 Pipe Cleaner"
+                          : p.department === "crochet"
+                          ? "🌸 Crochet"
+                          : "🎨 Art & Lippan"}
                       </span>
                       {p.categories?.name && (
                         <span className="text-xs text-brand-muted truncate">
