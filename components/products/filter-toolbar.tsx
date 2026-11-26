@@ -340,6 +340,24 @@ export function FilterToolbar({
             )}
           </select>
 
+          {/* Hair Accessories Style Dropdown in same toolbar format */}
+          {isHairCategoryActive && (
+            <select
+              value={currentCategory || "hair-accessories"}
+              onChange={(e) => updateParam("category", e.target.value)}
+              className="px-3 py-1.5 rounded-xl border border-brand-border bg-white text-xs text-brand-brown focus:outline-none shadow-xs cursor-pointer hover:border-crochet-primary transition-colors"
+            >
+              <option value="hair-accessories">All Hair Styles</option>
+              <option value="scrunchies">Scrunchies</option>
+              <option value="headbands">Headbands & Hairbands</option>
+              <option value="hair-clips">Clips & Barrettes</option>
+              <option value="hair-bows">Hair Bows</option>
+              <option value="bun-covers">Bun Covers & Juda Nets</option>
+              <option value="bandanas">Bandanas & Kerchiefs</option>
+              <option value="floral-gajras">Floral Gajras</option>
+            </select>
+          )}
+
           {/* Availability Filter */}
           <select
             value={currentAvailability || "all"}
@@ -374,33 +392,6 @@ export function FilterToolbar({
             </button>
           )}
         </div>
-
-        {/* Quick Hair Accessories Sub-section Pills */}
-        {isHairCategoryActive && (
-          <div className="w-full flex flex-wrap items-center gap-1.5 pt-2 pb-1 border-t border-dashed border-brand-sand/60">
-            <span className="text-[11px] font-semibold text-brand-muted uppercase tracking-wider mr-1">
-              Hair Style:
-            </span>
-            {HAIR_ACCESSORIES_SUBSECTIONS.map((sub) => {
-              const isSubActive =
-                (sub.slug === "hair-accessories" && (!currentCategory || currentCategory === "hair-accessories")) ||
-                currentCategory === sub.slug;
-              return (
-                <button
-                  key={sub.slug}
-                  onClick={() => updateParam("category", sub.slug)}
-                  className={`px-3 py-1 rounded-full text-xs font-medium transition-all ${
-                    isSubActive
-                      ? "bg-crochet-primary text-white shadow-xs"
-                      : "bg-brand-creamLight border border-brand-border text-brand-brown hover:bg-brand-cream hover:text-crochet-primary"
-                  }`}
-                >
-                  {sub.label}
-                </button>
-              );
-            })}
-          </div>
-        )}
       </div>
     </div>
   );
