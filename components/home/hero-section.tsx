@@ -135,11 +135,6 @@ export function HeroSection() {
         <div className="md:col-span-4">
           <TiltCard maxTilt={6} className="w-full">
             <div className="rounded-3xl p-6 sm:p-8 bg-brand-creamLight/95 backdrop-blur-xs border-2 border-brand-border shadow-card text-center flex flex-col justify-between items-center aspect-auto md:aspect-[4/5] relative overflow-hidden group">
-              {/* Cute Washi Tape at Top Corner */}
-              <div className="washi-tape absolute -top-1.5 left-1/2 -translate-x-1/2 px-4 py-0.5 rounded-sm text-[10px] font-sans font-bold text-brand-brown/80 tracking-wider">
-                STUDIO PROMISE
-              </div>
-
               {/* The Interactive Yarn Mascot "Woolly" */}
               <div className="my-auto flex flex-col items-center justify-center pt-2">
                 <YarnMascot size="md" showSpeechBubble={true} />
