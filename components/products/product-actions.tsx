@@ -7,7 +7,7 @@ import { CartStorage, generateCartItemId } from "@/features/orders/cart-store";
 import { BRAND_CONFIG } from "@/lib/config/brand";
 import { Button } from "@/components/ui/button";
 import { Badge, formatAvailabilityLabel } from "@/components/ui/badge";
-import { ShoppingBag, Check, MessageCircle, Clock, Heart, ShieldCheck, ArrowRight } from "lucide-react";
+import { ShoppingBag, Check, MessageCircle, Clock, Heart, ShieldCheck, ArrowRight, Palette } from "lucide-react";
 import Link from "next/link";
 
 export interface ProductActionsProps {
@@ -224,8 +224,9 @@ export function ProductActions({ product }: ProductActionsProps) {
         /* Commission Only Notice & Action */
         <div className="p-5 rounded-2xl bg-art-tint border border-art-border space-y-3">
           <div>
-            <span className="text-xs font-bold text-brand-brown block">
-              🎨 Bespoke Commission Portfolio Piece
+            <span className="text-xs font-bold text-brand-brown inline-flex items-center gap-1.5 block">
+              <Palette className="w-3.5 h-3.5 text-art-primary" />
+              <span>Bespoke Commission Portfolio Piece</span>
             </span>
             <p className="text-xs text-brand-muted mt-1 leading-relaxed">
               This artwork is an original portfolio piece created by the mother. You can commission a similar custom portrait or traditional painting crafted from your personal photos.

@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { submitCommissionRequest } from "@/features/commissions/actions";
-import { Sparkles, MessageCircle, Upload, CheckCircle2, AlertCircle, X, Loader2 } from "lucide-react";
+import { Sparkles, MessageCircle, Upload, CheckCircle2, AlertCircle, X, Loader2, Flower2, Palette } from "lucide-react";
 import { BRAND_CONFIG } from "@/lib/config/brand";
 
 export function CommissionForm() {
@@ -110,7 +110,7 @@ export function CommissionForm() {
         </div>
         <div>
           <h2 className="font-serif text-2xl font-bold text-brand-charcoal">
-            Commission Request Created! 🌸
+            Commission Request Created!
           </h2>
           <p className="text-sm text-brand-muted mt-2 max-w-md mx-auto">
             Your custom request has been recorded. Click below to open WhatsApp and share your reference photos directly with our studio!
@@ -168,8 +168,9 @@ export function CommissionForm() {
                 : "border-brand-sand bg-white hover:border-crochet-primary/50 text-brand-muted"
             }`}
           >
-            <span className="block text-xs font-bold text-crochet-primary">
-              🌸 Crochet Corner
+            <span className="flex items-center gap-1.5 text-xs font-bold text-crochet-primary">
+              <Flower2 className="w-3.5 h-3.5 text-crochet-primary" />
+              <span>Crochet Corner</span>
             </span>
             <span className="text-[11px] text-brand-muted mt-1 block">
               Bouquets, mini bags, charms, jewellery
@@ -185,8 +186,9 @@ export function CommissionForm() {
                 : "border-brand-sand bg-white hover:border-art-primary/50 text-brand-muted"
             }`}
           >
-            <span className="block text-xs font-bold text-art-primary">
-              🎨 Art Studio
+            <span className="flex items-center gap-1.5 text-xs font-bold text-art-primary">
+              <Palette className="w-3.5 h-3.5 text-art-primary" />
+              <span>Art Studio</span>
             </span>
             <span className="text-[11px] text-brand-muted mt-1 block">
               Portraits, sketches, Pichwai, mandalas

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { BRAND_CONFIG } from "@/lib/config/brand";
 import { Button } from "@/components/ui/button";
-import { Heart, MessageCircle, Sparkles, Upload, ArrowRight } from "lucide-react";
+import { Heart, MessageCircle, Sparkles, Upload, ArrowRight, Flower2, Palette } from "lucide-react";
 
 export function CustomCommissionsCta() {
   return (
@@ -30,16 +30,18 @@ export function CustomCommissionsCta() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left max-w-lg mx-auto pt-2">
             <div className="p-4 rounded-2xl bg-white/75 border border-brand-border/80">
-              <span className="text-xs font-bold text-crochet-primary block mb-0.5">
-                🌸 Crochet & Pipe Cleaner Crafts
+              <span className="text-xs font-bold text-crochet-primary flex items-center gap-1.5 mb-0.5">
+                <Flower2 className="w-4 h-4 text-crochet-primary flex-shrink-0" />
+                <span>Crochet & Pipe Cleaner Crafts</span>
               </span>
               <p className="text-[11px] text-brand-muted">
                 Custom yarn & pipe cleaner bouquets, fuzzy desk pots, personalized color palettes, and monogrammed bags.
               </p>
             </div>
             <div className="p-4 rounded-2xl bg-white/75 border border-brand-border/80">
-              <span className="text-xs font-bold text-brand-terracotta block mb-0.5">
-                🎨 Portrait & Lippan Art Commissions
+              <span className="text-xs font-bold text-brand-terracotta flex items-center gap-1.5 mb-0.5">
+                <Palette className="w-4 h-4 text-brand-terracotta flex-shrink-0" />
+                <span>Portrait & Lippan Art Commissions</span>
               </span>
               <p className="text-[11px] text-brand-muted">
                 Single or family faces in charcoal & pencil, traditional Kutch Lippan mirror murals, and sacred Pichwai art.

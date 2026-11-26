@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { YarnMascot } from "./yarn-mascot";
-import { X, MessageCircle } from "lucide-react";
+import { X, MessageCircle, Flower2 } from "lucide-react";
 
 export function FloatingCompanion() {
   const [isOpen, setIsOpen] = useState(true);
@@ -12,9 +12,9 @@ export function FloatingCompanion() {
       <button
         onClick={() => setIsOpen(true)}
         title="Open Woolly Companion"
-        className="fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full bg-brand-creamLight border-2 border-brand-sage shadow-card flex items-center justify-center text-brand-brown hover:scale-110 active:scale-95 transition-all group"
+        className="fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full bg-brand-creamLight border-2 border-brand-sage shadow-card flex items-center justify-center text-crochet-primary hover:scale-110 active:scale-95 transition-all group"
       >
-        <span className="text-xl group-hover:rotate-12 transition-transform">🧶</span>
+        <Flower2 className="w-6 h-6 group-hover:rotate-12 transition-transform" />
       </button>
     );
   }

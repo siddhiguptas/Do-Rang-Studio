@@ -1,7 +1,7 @@
 import { getAdminProducts } from "@/features/products/admin-actions";
 import { formatCurrency } from "@/lib/utils";
 import { ProductAvailabilitySelector } from "./availability-selector";
-import { Package, ExternalLink, Plus, Edit2, Sparkles } from "lucide-react";
+import { Package, ExternalLink, Plus, Edit2, Sparkles, Flower2, Palette } from "lucide-react";
 import Link from "next/link";
 
 export const revalidate = 0;
@@ -75,33 +75,36 @@ export default async function AdminProductsPage({
         </Link>
         <Link
           href="/admin/products?dept=crochet"
-          className={`px-4 py-2 rounded-full font-semibold transition-colors ${
+          className={`px-4 py-2 rounded-full font-semibold transition-colors inline-flex items-center gap-1.5 ${
             selectedDept === "crochet"
               ? "bg-crochet-primary text-white shadow-xs"
               : "bg-white text-brand-muted hover:text-crochet-primary border border-brand-sand"
           }`}
         >
-          🌸 Crochet Corner ({crochetOnlyProducts.length})
+          <Flower2 className="w-3.5 h-3.5" />
+          <span>Crochet Corner ({crochetOnlyProducts.length})</span>
         </Link>
         <Link
           href="/admin/products?dept=pipe-cleaner"
-          className={`px-4 py-2 rounded-full font-semibold transition-colors ${
+          className={`px-4 py-2 rounded-full font-semibold transition-colors inline-flex items-center gap-1.5 ${
             selectedDept === "pipe-cleaner"
               ? "bg-[#D99A45] text-white shadow-xs"
               : "bg-white text-brand-muted hover:text-[#D99A45] border border-brand-sand"
           }`}
         >
-          🌻 Pipe Cleaner Crafts ({pipeCleanerProducts.length})
+          <Sparkles className="w-3.5 h-3.5" />
+          <span>Pipe Cleaner Crafts ({pipeCleanerProducts.length})</span>
         </Link>
         <Link
           href="/admin/products?dept=art"
-          className={`px-4 py-2 rounded-full font-semibold transition-colors ${
+          className={`px-4 py-2 rounded-full font-semibold transition-colors inline-flex items-center gap-1.5 ${
             selectedDept === "art"
               ? "bg-art-primary text-white shadow-xs"
               : "bg-white text-brand-muted hover:text-art-primary border border-brand-sand"
           }`}
         >
-          🎨 Art Studio & Lippan ({artProducts.length})
+          <Palette className="w-3.5 h-3.5" />
+          <span>Art Studio & Lippan ({artProducts.length})</span>
         </Link>
       </div>
 
@@ -161,7 +164,7 @@ export default async function AdminProductsPage({
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
                       <span
-                        className={`text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full ${
+                        className={`text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full inline-flex items-center gap-1 ${
                           isPipeCleanerProduct(p)
                             ? "bg-[#FDF8EE] text-[#B3741E] border border-[#D99A45]/30"
                             : p.department === "crochet"
@@ -169,11 +172,22 @@ export default async function AdminProductsPage({
                             : "bg-art-light text-art-primary"
                         }`}
                       >
-                        {isPipeCleanerProduct(p)
-                          ? "🌻 Pipe Cleaner"
-                          : p.department === "crochet"
-                          ? "🌸 Crochet"
-                          : "🎨 Art & Lippan"}
+                        {isPipeCleanerProduct(p) ? (
+                          <>
+                            <Sparkles className="w-2.5 h-2.5" />
+                            <span>Pipe Cleaner</span>
+                          </>
+                        ) : p.department === "crochet" ? (
+                          <>
+                            <Flower2 className="w-2.5 h-2.5" />
+                            <span>Crochet</span>
+                          </>
+                        ) : (
+                          <>
+                            <Palette className="w-2.5 h-2.5" />
+                            <span>Art & Lippan</span>
+                          </>
+                        )}
                       </span>
                       {p.categories?.name && (
                         <span className="text-xs text-brand-muted truncate">

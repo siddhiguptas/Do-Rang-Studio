@@ -98,8 +98,12 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
         <div className="lg:col-span-5 space-y-6">
           {/* Category & Department Tag */}
           <div className="flex items-center gap-2">
-            <Badge variant={isCrochet ? "crochet" : "art"}>
-              {isCrochet ? "🌸 Crochet Corner" : "🎨 Art Studio"}
+            <Badge
+              variant={isCrochet ? "crochet" : "art"}
+              className="inline-flex items-center gap-1.5"
+            >
+              {isCrochet ? <Flower2 className="w-3.5 h-3.5" /> : <Palette className="w-3.5 h-3.5" />}
+              <span>{isCrochet ? "Crochet Corner" : "Art Studio"}</span>
             </Badge>
             {product.category && (
               <span className="text-xs text-brand-muted">

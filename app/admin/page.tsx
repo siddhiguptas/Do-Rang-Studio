@@ -11,6 +11,7 @@ import {
   Clock,
   Layers,
   CheckCircle2,
+  Flower2,
 } from "lucide-react";
 import { getAdminProducts } from "@/features/products/admin-actions";
 import { getOrderIntents } from "@/features/orders/admin-actions";
@@ -45,7 +46,7 @@ export default async function AdminDashboardPage() {
             <span>Studio Desk Online • Mobile Ready</span>
           </div>
           <h2 className="font-serif text-2xl sm:text-3xl font-bold text-brand-brown">
-            Namaste & Welcome! 🌸
+            Namaste & Welcome!
           </h2>
           <p className="text-xs sm:text-sm text-brand-muted mt-1 max-w-lg">
             Manage your handmade crochet bouquets, pipe cleaner crafts, charcoal portraits, Lippan art, incoming WhatsApp orders, and customer commissions.
@@ -135,8 +136,8 @@ export default async function AdminDashboardPage() {
             href="/admin/products/new?dept=crochet"
             className="p-5 rounded-3xl bg-white border-2 border-crochet-primary/30 hover:border-crochet-primary transition-all group flex items-start gap-4 shadow-soft"
           >
-            <div className="w-12 h-12 rounded-2xl bg-crochet-light flex items-center justify-center text-crochet-primary flex-shrink-0 text-xl">
-              🌸
+            <div className="w-12 h-12 rounded-2xl bg-crochet-light flex items-center justify-center text-crochet-primary flex-shrink-0">
+              <Flower2 className="w-6 h-6 text-crochet-primary" />
             </div>
             <div>
               <h4 className="font-serif text-base font-bold text-brand-brown group-hover:text-crochet-primary transition-colors">
@@ -153,8 +154,8 @@ export default async function AdminDashboardPage() {
             href="/admin/products/new?type=pipecleaner"
             className="p-5 rounded-3xl bg-white border-2 border-[#D99A45]/30 hover:border-[#D99A45] transition-all group flex items-start gap-4 shadow-soft"
           >
-            <div className="w-12 h-12 rounded-2xl bg-[#FDF8EE] flex items-center justify-center text-[#B3741E] flex-shrink-0 text-xl">
-              🌻
+            <div className="w-12 h-12 rounded-2xl bg-[#FDF8EE] flex items-center justify-center text-[#B3741E] flex-shrink-0">
+              <Sparkles className="w-6 h-6 text-[#B3741E]" />
             </div>
             <div>
               <h4 className="font-serif text-base font-bold text-brand-brown group-hover:text-[#B3741E] transition-colors">
@@ -171,8 +172,8 @@ export default async function AdminDashboardPage() {
             href="/admin/products/new?dept=art"
             className="p-5 rounded-3xl bg-white border-2 border-art-primary/30 hover:border-art-primary transition-all group flex items-start gap-4 shadow-soft"
           >
-            <div className="w-12 h-12 rounded-2xl bg-art-light flex items-center justify-center text-art-primary flex-shrink-0 text-xl">
-              🎨
+            <div className="w-12 h-12 rounded-2xl bg-art-light flex items-center justify-center text-art-primary flex-shrink-0">
+              <Palette className="w-6 h-6 text-art-primary" />
             </div>
             <div>
               <h4 className="font-serif text-base font-bold text-brand-brown group-hover:text-art-primary transition-colors">
@@ -372,7 +373,7 @@ export default async function AdminDashboardPage() {
                   <div>
                     <span className="font-bold text-brand-brown block">
                       {c.customer_name} (
-                      {c.department === "crochet" ? "🌸 Crochet" : "🎨 Art"})
+                      {c.department === "crochet" ? "Crochet" : "Art"})
                     </span>
                     <span className="text-[11px] text-brand-muted line-clamp-1">
                       {c.description}

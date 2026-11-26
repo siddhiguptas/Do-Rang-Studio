@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Sparkles, Scissors, Palette, Heart } from "lucide-react";
+import { Sparkles, Scissors, Palette, Heart, Flower2, Pencil } from "lucide-react";
 import { StitchedSeam } from "@/components/ui/stitched-seam";
 import { AnimatedPencil } from "@/components/ui/animated-pencil";
 
@@ -95,27 +95,30 @@ export function InteractiveStitchToy() {
         <div className="flex items-center bg-brand-creamDark p-1 rounded-full text-[11px] font-semibold border border-brand-border">
           <button
             onClick={() => setActiveMode("crochet")}
-            className={`px-3 py-1 rounded-full transition-all ${
+            className={`px-3 py-1 rounded-full transition-all inline-flex items-center gap-1.5 ${
               activeMode === "crochet" ? "bg-white text-brand-brown shadow-xs" : "text-brand-muted hover:text-brand-brown"
             }`}
           >
-            Mummy&apos;s Yarn 🧶
+            <Flower2 className="w-3 h-3 text-crochet-primary" />
+            <span>Mummy&apos;s Yarn</span>
           </button>
           <button
             onClick={() => setActiveMode("sketch")}
-            className={`px-3 py-1 rounded-full transition-all ${
+            className={`px-3 py-1 rounded-full transition-all inline-flex items-center gap-1.5 ${
               activeMode === "sketch" ? "bg-white text-brand-brown shadow-xs" : "text-brand-muted hover:text-brand-brown"
             }`}
           >
-            Beti&apos;s Pencil ✏️
+            <Pencil className="w-3 h-3 text-brand-terracotta" />
+            <span>Beti&apos;s Pencil</span>
           </button>
           <button
             onClick={() => setActiveMode("both")}
-            className={`px-3 py-1 rounded-full transition-all ${
+            className={`px-3 py-1 rounded-full transition-all inline-flex items-center gap-1.5 ${
               activeMode === "both" ? "bg-white text-brand-brown shadow-xs" : "text-brand-muted hover:text-brand-brown"
             }`}
           >
-            Both ✨
+            <Sparkles className="w-3 h-3 text-[#D99A45]" />
+            <span>Both</span>
           </button>
         </div>
 
@@ -230,7 +233,7 @@ export function InteractiveStitchToy() {
             className="text-center font-sans uppercase font-bold text-xs sm:text-sm px-4 py-2 rounded-full bg-white/20 backdrop-blur-md text-white placeholder-white/60 border border-white/30 focus:outline-hidden focus:ring-2 focus:ring-white/80 transition-all tracking-wider shadow-inner"
           />
           <span className="text-[10px] text-white/70 font-accent tracking-widest">
-            Click letters to squish or type anything above! ✨
+            Click letters to squish or type anything above!
           </span>
         </div>
 

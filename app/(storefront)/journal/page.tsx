@@ -1,6 +1,6 @@
 import { getPublishedJournalPosts } from "@/features/journal/queries";
 import { SectionHeader } from "@/components/ui/section-header";
-import { BookOpen, Sparkles, ArrowRight, Palette, Scissors, Clock } from "lucide-react";
+import { BookOpen, Sparkles, ArrowRight, Palette, Scissors, Clock, Pencil, Camera, Flower2 } from "lucide-react";
 import Link from "next/link";
 import { JournalPostType } from "@/types";
 
@@ -12,13 +12,13 @@ export const metadata = {
     "Behind-the-scenes sketches, work-in-progress crochet bouquets, charcoal studies, and the meditative making process of Do Rang Studio.",
 };
 
-const POST_TYPE_LABELS: Record<string, { label: string; badge: string; icon: string }> = {
-  sketch: { label: "Pencil & Charcoal Sketch", badge: "bg-stone-100 text-stone-800", icon: "✏️" },
-  work_in_progress: { label: "Work in Progress", badge: "bg-amber-50 text-amber-900 border border-amber-200/60", icon: "⏳" },
-  finished_creation: { label: "Finished Work", badge: "bg-emerald-50 text-emerald-800", icon: "✨" },
-  studio_moments: { label: "Studio Moment", badge: "bg-rose-50 text-rose-800", icon: "🌸" },
-  behind_the_scenes: { label: "Behind the Scenes", badge: "bg-blue-50 text-blue-800", icon: "📸" },
-  creative_experiments: { label: "Experiment", badge: "bg-purple-50 text-purple-800", icon: "🧪" },
+const POST_TYPE_LABELS: Record<string, { label: string; badge: string; icon: React.ComponentType<{ className?: string }> }> = {
+  sketch: { label: "Pencil & Charcoal Sketch", badge: "bg-stone-100 text-stone-800", icon: Pencil },
+  work_in_progress: { label: "Work in Progress", badge: "bg-amber-50 text-amber-900 border border-amber-200/60", icon: Clock },
+  finished_creation: { label: "Finished Work", badge: "bg-emerald-50 text-emerald-800", icon: Sparkles },
+  studio_moments: { label: "Studio Moment", badge: "bg-rose-50 text-rose-800", icon: Flower2 },
+  behind_the_scenes: { label: "Behind the Scenes", badge: "bg-blue-50 text-blue-800", icon: Camera },
+  creative_experiments: { label: "Experiment", badge: "bg-purple-50 text-purple-800", icon: Sparkles },
 };
 
 export default async function JournalPage({
@@ -54,43 +54,47 @@ export default async function JournalPage({
         </Link>
         <Link
           href="/journal?type=sketch"
-          className={`px-4 py-2 rounded-full text-xs font-semibold transition-all ${
+          className={`px-4 py-2 rounded-full text-xs font-semibold transition-all inline-flex items-center gap-1.5 ${
             selectedType === "sketch"
               ? "bg-brand-brown text-white shadow-xs"
               : "bg-white text-brand-muted hover:text-brand-brown border border-brand-sand"
           }`}
         >
-          ✏️ Sketches
+          <Pencil className="w-3.5 h-3.5" />
+          <span>Sketches</span>
         </Link>
         <Link
           href="/journal?type=work_in_progress"
-          className={`px-4 py-2 rounded-full text-xs font-semibold transition-all ${
+          className={`px-4 py-2 rounded-full text-xs font-semibold transition-all inline-flex items-center gap-1.5 ${
             selectedType === "work_in_progress"
               ? "bg-brand-brown text-white shadow-xs"
               : "bg-white text-brand-muted hover:text-brand-brown border border-brand-sand"
           }`}
         >
-          ⏳ In Progress
+          <Clock className="w-3.5 h-3.5" />
+          <span>In Progress</span>
         </Link>
         <Link
           href="/journal?type=finished_creation"
-          className={`px-4 py-2 rounded-full text-xs font-semibold transition-all ${
+          className={`px-4 py-2 rounded-full text-xs font-semibold transition-all inline-flex items-center gap-1.5 ${
             selectedType === "finished_creation"
               ? "bg-brand-brown text-white shadow-xs"
               : "bg-white text-brand-muted hover:text-brand-brown border border-brand-sand"
           }`}
         >
-          ✨ Finished Pieces
+          <Sparkles className="w-3.5 h-3.5" />
+          <span>Finished Pieces</span>
         </Link>
         <Link
           href="/journal?type=behind_the_scenes"
-          className={`px-4 py-2 rounded-full text-xs font-semibold transition-all ${
+          className={`px-4 py-2 rounded-full text-xs font-semibold transition-all inline-flex items-center gap-1.5 ${
             selectedType === "behind_the_scenes"
               ? "bg-brand-brown text-white shadow-xs"
               : "bg-white text-brand-muted hover:text-brand-brown border border-brand-sand"
           }`}
         >
-          📸 Studio Moments
+          <Camera className="w-3.5 h-3.5" />
+          <span>Studio Moments</span>
         </Link>
       </div>
 
@@ -120,7 +124,7 @@ export default async function JournalPage({
             const meta = POST_TYPE_LABELS[post.post_type] || {
               label: "Studio Note",
               badge: "bg-gray-100 text-gray-800",
-              icon: "📝",
+              icon: BookOpen,
             };
 
             return (
@@ -139,8 +143,8 @@ export default async function JournalPage({
                         alt={post.title}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
-                      <span className="absolute top-3 left-3 bg-white/95 backdrop-blur-xs text-[10px] font-bold px-2.5 py-1 rounded-full text-brand-brown shadow-xs flex items-center gap-1">
-                        <span>{meta.icon}</span>
+                      <span className="absolute top-3 left-3 bg-white/95 backdrop-blur-xs text-[10px] font-bold px-2.5 py-1 rounded-full text-brand-brown shadow-xs flex items-center gap-1.5">
+                        <meta.icon className="w-3 h-3 text-brand-terracotta" />
                         <span>{meta.label}</span>
                       </span>
 

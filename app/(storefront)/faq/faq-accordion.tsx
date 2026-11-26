@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { FAQItem, DepartmentType } from "@/types";
-import { ChevronDown, Sparkles, MessageCircle } from "lucide-react";
+import { ChevronDown, Sparkles, MessageCircle, Flower2, Palette, Package } from "lucide-react";
 import { BRAND_CONFIG } from "@/lib/config/brand";
 
 export function FaqAccordion({ items }: { items: FAQItem[] }) {
@@ -36,35 +36,38 @@ export function FaqAccordion({ items }: { items: FAQItem[] }) {
         <button
           type="button"
           onClick={() => setSelectedDept("crochet")}
-          className={`px-4 py-2 rounded-full font-semibold transition-all ${
+          className={`px-4 py-2 rounded-full font-semibold transition-all inline-flex items-center gap-1.5 ${
             selectedDept === "crochet"
               ? "bg-crochet-primary text-white shadow-xs"
               : "bg-white text-brand-muted hover:text-crochet-primary border border-brand-sand"
           }`}
         >
-          🌸 Crochet Corner
+          <Flower2 className="w-3.5 h-3.5" />
+          <span>Crochet Corner</span>
         </button>
         <button
           type="button"
           onClick={() => setSelectedDept("art")}
-          className={`px-4 py-2 rounded-full font-semibold transition-all ${
+          className={`px-4 py-2 rounded-full font-semibold transition-all inline-flex items-center gap-1.5 ${
             selectedDept === "art"
               ? "bg-art-primary text-white shadow-xs"
               : "bg-white text-brand-muted hover:text-art-primary border border-brand-sand"
           }`}
         >
-          🎨 Art Studio
+          <Palette className="w-3.5 h-3.5" />
+          <span>Art Studio</span>
         </button>
         <button
           type="button"
           onClick={() => setSelectedDept("other")}
-          className={`px-4 py-2 rounded-full font-semibold transition-all ${
+          className={`px-4 py-2 rounded-full font-semibold transition-all inline-flex items-center gap-1.5 ${
             selectedDept === "other"
               ? "bg-brand-terracotta text-white shadow-xs"
               : "bg-white text-brand-muted hover:text-brand-terracotta border border-brand-sand"
           }`}
         >
-          📦 Ordering & Delivery
+          <Package className="w-3.5 h-3.5" />
+          <span>Ordering & Delivery</span>
         </button>
       </div>
 

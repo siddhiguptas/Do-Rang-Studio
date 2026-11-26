@@ -83,7 +83,7 @@ export default function NotFound() {
 
           {/* Click hint */}
           <span className="block mt-2 font-accent text-xs text-brand-muted group-hover:text-brand-terracotta">
-            {unwound ? "Thread unspooled! ✨" : "Click the spool to pull the thread 🧶"}
+            {unwound ? "Thread unspooled!" : "Click the spool to pull the thread"}
           </span>
         </div>
 

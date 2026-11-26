@@ -9,10 +9,10 @@ interface ArtMascotProps {
 }
 
 const ART_QUOTES = [
-  "Drawn with archival graphite! ✏️",
-  "Pichwai & portraits with heart! 🎨",
-  "Every line is sketched with care! 🖌️",
-  "Fabriano paper & pure patience! 📜",
+  "Drawn with archival graphite!",
+  "Pichwai & portraits with heart!",
+  "Every line is sketched with care!",
+  "Fabriano paper & pure patience!",
 ];
 
 export function ArtMascot({ size = "md", className = "" }: ArtMascotProps) {
@@ -172,7 +172,7 @@ export function ArtMascot({ size = "md", className = "" }: ArtMascotProps) {
       </div>
 
       <span className="mt-1 text-[10px] font-accent text-brand-muted tracking-wider group-hover:text-brand-terracotta transition-colors">
-        Tap to chat with Paletto! 🎨
+        Tap to chat with Paletto
       </span>
     </div>
   );

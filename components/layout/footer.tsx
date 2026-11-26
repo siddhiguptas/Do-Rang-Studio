@@ -1,7 +1,17 @@
 import Link from "next/link";
 import { BRAND_CONFIG } from "@/lib/config/brand";
 import { BrandLogo } from "@/components/ui/brand-logo";
-import { Heart, MessageCircle, Instagram, Sparkles, ShieldCheck } from "lucide-react";
+import {
+  Heart,
+  MessageCircle,
+  Instagram,
+  Sparkles,
+  ShieldCheck,
+  Flower2,
+  Palette,
+  ShoppingBag,
+  BookOpen,
+} from "lucide-react";
 
 export function Footer() {
   return (
@@ -93,33 +103,57 @@ export function Footer() {
             </h4>
             <ul className="mt-4 space-y-2.5 text-xs text-brand-muted">
               <li>
-                <Link href="/crochet" className="hover:text-crochet-primary transition-colors">
-                  🌸 Crochet Corner (Bouquets & Pouches)
+                <Link
+                  href="/crochet"
+                  className="hover:text-crochet-primary transition-colors inline-flex items-center gap-2"
+                >
+                  <Flower2 className="w-3.5 h-3.5 text-crochet-primary flex-shrink-0" />
+                  <span>Crochet Corner (Bouquets & Pouches)</span>
                 </Link>
               </li>
               <li>
-                <Link href="/pipe-cleaner" className="hover:text-[#B3741E] transition-colors">
-                  🌻 Pipe Cleaner Crafts (Blooms & Pots)
+                <Link
+                  href="/pipe-cleaner"
+                  className="hover:text-[#B3741E] transition-colors inline-flex items-center gap-2"
+                >
+                  <Sparkles className="w-3.5 h-3.5 text-[#B3741E] flex-shrink-0" />
+                  <span>Pipe Cleaner Crafts (Blooms & Pots)</span>
                 </Link>
               </li>
               <li>
-                <Link href="/art" className="hover:text-art-primary transition-colors">
-                  🎨 Art Studio & Lippan Art (Portraits & Murals)
+                <Link
+                  href="/art"
+                  className="hover:text-art-primary transition-colors inline-flex items-center gap-2"
+                >
+                  <Palette className="w-3.5 h-3.5 text-art-primary flex-shrink-0" />
+                  <span>Art Studio & Lippan Art (Portraits & Murals)</span>
                 </Link>
               </li>
               <li>
-                <Link href="/shop" className="hover:text-brand-brown transition-colors">
-                  ✨ Shop All Handmade Works
+                <Link
+                  href="/shop"
+                  className="hover:text-brand-brown transition-colors inline-flex items-center gap-2"
+                >
+                  <ShoppingBag className="w-3.5 h-3.5 text-brand-brown flex-shrink-0" />
+                  <span>Shop All Handmade Works</span>
                 </Link>
               </li>
               <li>
-                <Link href="/journal" className="hover:text-brand-brown transition-colors">
-                  📖 The Creative Journal (Sketches & WIP)
+                <Link
+                  href="/journal"
+                  className="hover:text-brand-brown transition-colors inline-flex items-center gap-2"
+                >
+                  <BookOpen className="w-3.5 h-3.5 text-brand-brown flex-shrink-0" />
+                  <span>The Creative Journal (Sketches & WIP)</span>
                 </Link>
               </li>
               <li>
-                <Link href="/custom-orders" className="hover:text-brand-brown transition-colors">
-                  💌 Custom Commission Inquiries
+                <Link
+                  href="/custom-orders"
+                  className="hover:text-brand-brown transition-colors inline-flex items-center gap-2"
+                >
+                  <MessageCircle className="w-3.5 h-3.5 text-brand-terracotta flex-shrink-0" />
+                  <span>Custom Commission Inquiries</span>
                 </Link>
               </li>
             </ul>

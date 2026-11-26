@@ -16,6 +16,7 @@ import {
   Palette,
   Clock,
   ShieldCheck,
+  Flower2,
 } from "lucide-react";
 import { BRAND_CONFIG } from "@/lib/config/brand";
 
@@ -138,14 +139,14 @@ export function CustomOrderForm() {
       } else {
         const deptLabel =
           department === "crochet"
-            ? "🌸 Crochet Corner"
+            ? "Crochet Corner"
             : department === "pipecleaner"
-            ? "🌻 Pipe Cleaner Crafts"
-            : "🎨 Art Studio & Lippan Art";
+            ? "Pipe Cleaner Crafts"
+            : "Art Studio & Lippan Art";
 
         // Fallback WhatsApp message
         const fallbackMsg = encodeURIComponent(
-          `🌸 *CUSTOM COMMISSION INQUIRY — DO RANG STUDIO* 🎨\n\n` +
+          `*CUSTOM COMMISSION INQUIRY — DO RANG STUDIO*\n\n` +
           `Hello! I'd love to request a custom commission:\n\n` +
           `• *Department:* ${deptLabel}\n` +
           (craftTypeValue ? `• *Creation Type:* ${craftTypeValue}\n` : "") +
@@ -156,7 +157,7 @@ export function CustomOrderForm() {
           (preferredColors ? `• *Colors:* ${preferredColors}\n` : "") +
           `\n*My Idea:*\n"${description}"\n\n` +
           (additionalNotes ? `*Notes:* ${additionalNotes}\n\n` : "") +
-          `Looking forward to collaborating with you! ✨`
+          `Looking forward to collaborating with you!`
         );
         setSubmittedResult({
           whatsappUrl: `https://wa.me/${BRAND_CONFIG.whatsappNumber}?text=${fallbackMsg}`,
@@ -183,7 +184,7 @@ export function CustomOrderForm() {
             Inquiry Recorded Successfully
           </span>
           <h2 className="font-serif text-2xl sm:text-3xl font-bold text-brand-brown mt-3">
-            Thank you, {name}! 🌸
+            Thank you, {name}!
           </h2>
           <p className="text-xs sm:text-sm text-brand-muted mt-2 leading-relaxed">
             Your custom request has been recorded. Click below to open WhatsApp where we can discuss color palettes, yarn choices, or review your photos together!
@@ -191,8 +192,9 @@ export function CustomOrderForm() {
         </div>
 
         {images.length > 0 && (
-          <div className="p-3.5 rounded-2xl bg-brand-cream/50 border border-brand-sand text-xs text-brand-muted">
-            📸 {images.length} reference photo(s) prepared. You can also send high-resolution originals directly in the WhatsApp chat.
+          <div className="p-3.5 rounded-2xl bg-brand-cream/50 border border-brand-sand text-xs text-brand-muted flex items-center justify-center gap-1.5">
+            <Camera className="w-4 h-4 text-brand-terracotta flex-shrink-0" />
+            <span>{images.length} reference photo(s) prepared. You can also send high-resolution originals directly in WhatsApp.</span>
           </div>
         )}
 
@@ -250,8 +252,9 @@ export function CustomOrderForm() {
                 : "border-brand-sand bg-white hover:border-crochet-primary/50 text-brand-muted"
             }`}
           >
-            <span className="block text-xs font-bold text-crochet-primary">
-              🌸 Crochet Corner
+            <span className="flex items-center gap-1.5 text-xs font-bold text-crochet-primary">
+              <Flower2 className="w-4 h-4 text-crochet-primary" />
+              <span>Crochet Corner</span>
             </span>
             <span className="text-[11px] text-brand-muted mt-1 block">
               Bouquets, hair clips, phone bags, charms
@@ -267,8 +270,9 @@ export function CustomOrderForm() {
                 : "border-brand-sand bg-white hover:border-[#D99A45]/50 text-brand-muted"
             }`}
           >
-            <span className="block text-xs font-bold text-[#B3741E]">
-              🌻 Pipe Cleaner Crafts
+            <span className="flex items-center gap-1.5 text-xs font-bold text-[#B3741E]">
+              <Sparkles className="w-4 h-4 text-[#B3741E]" />
+              <span>Pipe Cleaner Crafts</span>
             </span>
             <span className="text-[11px] text-brand-muted mt-1 block">
               Velvety bouquets, tulip pots, plush charms
@@ -284,8 +288,9 @@ export function CustomOrderForm() {
                 : "border-brand-sand bg-white hover:border-art-primary/50 text-brand-muted"
             }`}
           >
-            <span className="block text-xs font-bold text-art-primary">
-              🎨 Art Studio & Lippan
+            <span className="flex items-center gap-1.5 text-xs font-bold text-art-primary">
+              <Palette className="w-4 h-4 text-art-primary" />
+              <span>Art Studio & Lippan</span>
             </span>
             <span className="text-[11px] text-brand-muted mt-1 block">
               Charcoal portraits, sketches, Lippan art

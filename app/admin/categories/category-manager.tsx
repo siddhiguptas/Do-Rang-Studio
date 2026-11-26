@@ -22,6 +22,8 @@ import {
   Layers,
   Sparkles,
   ArrowUpDown,
+  Flower2,
+  Palette,
 } from "lucide-react";
 
 export function CategoryManager({
@@ -197,24 +199,26 @@ export function CategoryManager({
         <button
           type="button"
           onClick={() => setSelectedDept("crochet")}
-          className={`px-4 py-2 rounded-full font-semibold transition-colors ${
+          className={`px-4 py-2 rounded-full font-semibold transition-colors inline-flex items-center gap-1.5 ${
             selectedDept === "crochet"
               ? "bg-crochet-primary text-white shadow-xs"
               : "bg-white text-brand-muted hover:text-crochet-primary border border-brand-sand"
           }`}
         >
-          🌸 Crochet & Crafts
+          <Flower2 className="w-3.5 h-3.5" />
+          <span>Crochet & Crafts</span>
         </button>
         <button
           type="button"
           onClick={() => setSelectedDept("art")}
-          className={`px-4 py-2 rounded-full font-semibold transition-colors ${
+          className={`px-4 py-2 rounded-full font-semibold transition-colors inline-flex items-center gap-1.5 ${
             selectedDept === "art"
               ? "bg-art-primary text-white shadow-xs"
               : "bg-white text-brand-muted hover:text-art-primary border border-brand-sand"
           }`}
         >
-          🎨 Art Studio & Lippan
+          <Palette className="w-3.5 h-3.5" />
+          <span>Art Studio & Lippan</span>
         </button>
       </div>
 
@@ -230,13 +234,23 @@ export function CategoryManager({
             <div>
               <div className="flex items-center justify-between pb-3 border-b border-brand-sand">
                 <span
-                  className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
+                  className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full inline-flex items-center gap-1 ${
                     cat.department === "crochet"
                       ? "bg-crochet-light text-crochet-primary"
                       : "bg-art-light text-art-primary"
                   }`}
                 >
-                  {cat.department === "crochet" ? "🌸 Crochet" : "🎨 Art"}
+                  {cat.department === "crochet" ? (
+                    <>
+                      <Flower2 className="w-3 h-3" />
+                      <span>Crochet</span>
+                    </>
+                  ) : (
+                    <>
+                      <Palette className="w-3 h-3" />
+                      <span>Art</span>
+                    </>
+                  )}
                 </span>
 
                 <div className="flex items-center gap-2">
@@ -347,9 +361,9 @@ export function CategoryManager({
                 onChange={(e) => setDepartment(e.target.value as DepartmentType)}
                 className="w-full px-3.5 py-2.5 rounded-xl border border-brand-sand text-sm bg-white"
               >
-                <option value="crochet">🌸 Crochet & Pipe Cleaner Crafts</option>
-                <option value="art">🎨 Art Studio & Lippan Art</option>
-                <option value="other">✨ Other Studio Section</option>
+                <option value="crochet">Crochet & Pipe Cleaner Crafts</option>
+                <option value="art">Art Studio & Lippan Art</option>
+                <option value="other">Other Studio Section</option>
               </select>
             </div>
 

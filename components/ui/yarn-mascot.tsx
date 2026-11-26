@@ -10,13 +10,13 @@ interface YarnMascotProps {
 }
 
 const QUOTES = [
-  "Knittin' with lots of love! 🧶",
-  "Pinch my cheeks, I'm 100% handmade! ✨",
-  "Mummy crochets, Beti sketches! 🌸",
-  "Every single petal has a story! 💕",
-  "No factory machines here, just warm hands! 🌿",
-  "Did you know cotton flowers never wilt? 🌼",
-  "Need a hug? I'm made of pure combed wool! 🧸",
+  "Knittin' with lots of love!",
+  "Pinch my cheeks, I'm 100% handmade!",
+  "Mummy crochets, Beti sketches!",
+  "Every single petal has a story!",
+  "No factory machines here, just warm hands!",
+  "Did you know cotton flowers never wilt?",
+  "Need a hug? I'm made of pure combed wool!",
 ];
 
 export function YarnMascot({
@@ -303,7 +303,7 @@ export function YarnMascot({
 
       {/* Playful Interactive Footer Hint */}
       <span className="mt-1 text-[10px] font-accent text-brand-muted tracking-wider group-hover:text-brand-terracotta transition-colors">
-        Tap to chat with Woolly! 🧶
+        Tap to chat with Woolly
       </span>
     </div>
   );

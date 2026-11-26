@@ -36,10 +36,10 @@ export function OrderStatusSelector({ orderId, currentStatus }: OrderStatusSelec
         onChange={(e) => handleStatusChange(e.target.value as OrderIntentStatus)}
         className={`px-3 py-1.5 rounded-xl border text-xs font-semibold focus:outline-none transition-colors ${statusColors[status]}`}
       >
-        <option value="awaiting_whatsapp_confirmation">⏳ Contact Pending (WhatsApp)</option>
-        <option value="confirmed">✅ Confirmed (Payment Received)</option>
-        <option value="fulfilled">✨ Completed & Dispatched</option>
-        <option value="cancelled">❌ Cancelled</option>
+        <option value="awaiting_whatsapp_confirmation">Contact Pending (WhatsApp)</option>
+        <option value="confirmed">Confirmed (Payment Received)</option>
+        <option value="fulfilled">Completed & Dispatched</option>
+        <option value="cancelled">Cancelled</option>
       </select>
       {isPending && <Loader2 className="w-3.5 h-3.5 animate-spin text-brand-muted" />}
     </div>

@@ -19,6 +19,8 @@ import {
   CheckCircle2,
   FileText,
   Image as ImageIcon,
+  Flower2,
+  Palette,
 } from "lucide-react";
 
 const STATUS_LABELS: Record<
@@ -120,24 +122,26 @@ export function RequestsView({
         <button
           type="button"
           onClick={() => setSelectedDept("crochet")}
-          className={`px-4 py-2 rounded-full font-semibold transition-colors ${
+          className={`px-4 py-2 rounded-full font-semibold transition-colors inline-flex items-center gap-1.5 ${
             selectedDept === "crochet"
               ? "bg-crochet-primary text-white shadow-xs"
               : "bg-white text-brand-muted hover:text-crochet-primary border border-brand-sand"
           }`}
         >
-          🌸 Crochet & Crafts
+          <Flower2 className="w-3.5 h-3.5" />
+          <span>Crochet & Crafts</span>
         </button>
         <button
           type="button"
           onClick={() => setSelectedDept("art")}
-          className={`px-4 py-2 rounded-full font-semibold transition-colors ${
+          className={`px-4 py-2 rounded-full font-semibold transition-colors inline-flex items-center gap-1.5 ${
             selectedDept === "art"
               ? "bg-art-primary text-white shadow-xs"
               : "bg-white text-brand-muted hover:text-art-primary border border-brand-sand"
           }`}
         >
-          🎨 Art Studio & Lippan
+          <Palette className="w-3.5 h-3.5" />
+          <span>Art Studio & Lippan</span>
         </button>
       </div>
 
@@ -170,7 +174,7 @@ export function RequestsView({
                   <div>
                     <div className="flex items-center gap-2">
                       <span
-                        className={`text-xs font-semibold px-2.5 py-1 rounded-full ${
+                        className={`text-xs font-semibold px-2.5 py-1 rounded-full inline-flex items-center gap-1.5 ${
                           req.description.toLowerCase().includes("pipe cleaner")
                             ? "bg-[#FDF8EE] text-[#B3741E] border border-[#D99A45]/30"
                             : req.department === "crochet"
@@ -178,11 +182,22 @@ export function RequestsView({
                             : "bg-art-light text-art-primary"
                         }`}
                       >
-                        {req.description.toLowerCase().includes("pipe cleaner")
-                          ? "🌻 Pipe Cleaner Craft"
-                          : req.department === "crochet"
-                          ? "🌸 Crochet Corner"
-                          : "🎨 Art Studio & Lippan"}
+                        {req.description.toLowerCase().includes("pipe cleaner") ? (
+                          <>
+                            <Sparkles className="w-3 h-3 text-[#B3741E]" />
+                            <span>Pipe Cleaner Craft</span>
+                          </>
+                        ) : req.department === "crochet" ? (
+                          <>
+                            <Flower2 className="w-3 h-3 text-crochet-primary" />
+                            <span>Crochet Corner</span>
+                          </>
+                        ) : (
+                          <>
+                            <Palette className="w-3 h-3 text-art-primary" />
+                            <span>Art Studio & Lippan</span>
+                          </>
+                        )}
                       </span>
                       <span className="text-xs text-brand-muted">
                         {new Date(req.created_at).toLocaleString("en-IN", {

@@ -11,6 +11,7 @@ import {
   Share2,
   Heart,
   Palette,
+  Flower2,
 } from "lucide-react";
 import Link from "next/link";
 import { Metadata } from "next";
@@ -153,8 +154,18 @@ export default async function JournalPostPage({
 
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-2xl bg-brand-cream/50 border border-brand-sand">
             <div>
-              <span className="text-[10px] uppercase tracking-wider font-semibold text-brand-muted block">
-                {post.product.department === "crochet" ? "🌸 Crochet Corner" : "🎨 Art Studio"}
+              <span className="text-[10px] uppercase tracking-wider font-semibold text-brand-muted inline-flex items-center gap-1 mb-0.5">
+                {post.product.department === "crochet" ? (
+                  <>
+                    <Flower2 className="w-3 h-3 text-crochet-primary" />
+                    <span>Crochet Corner</span>
+                  </>
+                ) : (
+                  <>
+                    <Palette className="w-3 h-3 text-art-primary" />
+                    <span>Art Studio</span>
+                  </>
+                )}
               </span>
               <span className="font-serif text-lg font-bold text-brand-brown">
                 {post.product.name}

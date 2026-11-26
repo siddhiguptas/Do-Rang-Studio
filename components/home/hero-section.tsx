@@ -54,7 +54,7 @@ export function HeroSection() {
         </div>
 
         <p className="text-sm sm:text-lg text-brand-muted max-w-2xl mx-auto leading-relaxed font-normal">
-          Welcome to <span className="font-semibold text-brand-brown">{BRAND_CONFIG.defaultBrandName}</span>. 
+          Welcome to <span className="font-semibold text-brand-brown">{BRAND_CONFIG.defaultBrandName}</span>.
           Discover handcrafted everlasting crochet & pipe cleaner bouquets and charming accessories, alongside fine hand-drawn graphite portraits, sketches, and traditional Lippan mirror art.
         </p>
 
@@ -173,7 +173,7 @@ export function HeroSection() {
           <TiltCard maxTilt={10} className="w-full">
             <div className="group relative rounded-3xl overflow-hidden bg-brand-creamDark border border-brand-border shadow-card aspect-[4/5] transform md:rotate-1 transition-all duration-300 hover:shadow-hover">
               <img
-                src="https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=800&q=80"
+                src="C:\Users\siddh\OneDrive\Desktop\Maa Beti Makes\virat.png"
                 alt="Fine hand-drawn portrait sketch on archival paper"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />

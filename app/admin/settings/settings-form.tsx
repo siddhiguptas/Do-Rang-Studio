@@ -106,7 +106,7 @@ export function SiteSettingsForm({
       {/* Page Header */}
       <div>
         <h2 className="font-serif text-2xl sm:text-3xl font-bold text-brand-brown">
-          Website & Business Settings ⚙️
+          Website & Business Settings
         </h2>
         <p className="text-xs sm:text-sm text-brand-muted mt-0.5">
           Update your store name, business WhatsApp number, announcement banner, and homepage texts.

@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Category, DepartmentType, ProductAvailability } from "@/types";
-import { Search, SlidersHorizontal, X, ArrowUpDown } from "lucide-react";
+import { Search, SlidersHorizontal, X, ArrowUpDown, Flower2, Palette, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export interface FilterToolbarProps {
@@ -91,33 +91,36 @@ export function FilterToolbar({
           </button>
           <button
             onClick={() => setDepartmentOrCraft("crochet", null)}
-            className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap ${
+            className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap inline-flex items-center gap-1.5 ${
               isCrochetActive
                 ? "bg-crochet-primary text-white shadow-xs"
                 : "text-brand-muted hover:text-crochet-primary"
             }`}
           >
-            🌸 Crochet Corner
+            <Flower2 className="w-3.5 h-3.5" />
+            <span>Crochet Corner</span>
           </button>
           <button
             onClick={() => setDepartmentOrCraft(null, "pipe-cleaner-crafts")}
-            className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap ${
+            className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap inline-flex items-center gap-1.5 ${
               isPipeCleanerActive
                 ? "bg-[#D99A45] text-white shadow-xs"
                 : "text-brand-muted hover:text-[#D99A45]"
             }`}
           >
-            🌻 Pipe Cleaner Crafts
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Pipe Cleaner Crafts</span>
           </button>
           <button
             onClick={() => setDepartmentOrCraft("art", null)}
-            className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap ${
+            className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap inline-flex items-center gap-1.5 ${
               isArtActive
                 ? "bg-art-primary text-white shadow-xs"
                 : "text-brand-muted hover:text-art-primary"
             }`}
           >
-            🎨 Art Studio & Lippan
+            <Palette className="w-3.5 h-3.5" />
+            <span>Art Studio & Lippan</span>
           </button>
         </div>
 

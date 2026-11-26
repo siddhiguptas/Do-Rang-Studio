@@ -18,6 +18,7 @@ import {
   Copy,
   Check,
   ExternalLink,
+  Heart,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -391,8 +392,9 @@ export function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
               <ArrowRight className="w-4 h-4 ml-1" />
             </Button>
 
-            <p className="text-[10px] text-center text-brand-muted mt-2.5 leading-tight">
-              🌸 Direct conversation with creators. Delivery & payment confirmed on WhatsApp.
+            <p className="text-[10px] text-center text-brand-muted mt-2.5 leading-tight flex items-center justify-center gap-1">
+              <Heart className="w-3 h-3 text-brand-terracotta inline flex-shrink-0" />
+              <span>Direct conversation with creators. Delivery & payment confirmed on WhatsApp.</span>
             </p>
           </div>
         )}

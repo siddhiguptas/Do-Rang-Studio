@@ -264,7 +264,7 @@ export function ProductEditForm({
       <div className="bg-white rounded-3xl border border-brand-sand p-6 sm:p-8 shadow-soft space-y-6">
         <div>
           <h2 className="font-serif text-2xl font-bold text-brand-brown">
-            Edit Creation Details ✏️
+            Edit Creation Details
           </h2>
           <p className="text-xs text-brand-muted mt-1">
             Update pricing, photos, availability, and description.
@@ -364,9 +364,9 @@ export function ProductEditForm({
                 onChange={(e) => setDepartment(e.target.value as DepartmentType)}
                 className="w-full px-4 py-3 rounded-xl border border-brand-sand text-sm bg-white"
               >
-                <option value="crochet">🌸 Crochet & Pipe Cleaner Crafts</option>
-                <option value="art">🎨 Art Studio & Lippan Art</option>
-                <option value="other">✨ Other Studio Creations</option>
+                <option value="crochet">Crochet & Pipe Cleaner Crafts</option>
+                <option value="art">Art Studio & Lippan Art</option>
+                <option value="other">Other Studio Creations</option>
               </select>
             </div>
 

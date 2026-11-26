@@ -23,6 +23,7 @@ import {
   Palette,
   Clock,
   IndianRupee,
+  Flower2,
 } from "lucide-react";
 import { formatCurrency } from "@/lib/utils";
 
@@ -329,7 +330,7 @@ export function AddProductWizard({
         <div className="bg-white rounded-3xl border border-brand-sand p-6 sm:p-8 shadow-soft space-y-6 animate-fadeIn">
           <div>
             <h2 className="font-serif text-2xl font-bold text-brand-brown">
-              What are you creating today? 🌸
+              What are you creating today?
             </h2>
             <p className="text-xs sm:text-sm text-brand-muted mt-1">
               Select the creative craft so we can prepare the right details for you.
@@ -347,7 +348,9 @@ export function AddProductWizard({
               }`}
             >
               <div>
-                <span className="text-2xl block mb-2">🌸</span>
+                <div className="w-10 h-10 rounded-xl bg-crochet-light flex items-center justify-center text-crochet-primary mb-3">
+                  <Flower2 className="w-5 h-5" />
+                </div>
                 <h3 className="font-serif text-base font-bold text-brand-brown">
                   Crochet Creation
                 </h3>
@@ -370,7 +373,9 @@ export function AddProductWizard({
               }`}
             >
               <div>
-                <span className="text-2xl block mb-2">🌻</span>
+                <div className="w-10 h-10 rounded-xl bg-[#FDF8EE] flex items-center justify-center text-[#B3741E] mb-3">
+                  <Sparkles className="w-5 h-5" />
+                </div>
                 <h3 className="font-serif text-base font-bold text-brand-brown">
                   Pipe Cleaner Craft & Bouquet
                 </h3>
@@ -393,7 +398,9 @@ export function AddProductWizard({
               }`}
             >
               <div>
-                <span className="text-2xl block mb-2">🎨</span>
+                <div className="w-10 h-10 rounded-xl bg-art-light flex items-center justify-center text-art-primary mb-3">
+                  <Palette className="w-5 h-5" />
+                </div>
                 <h3 className="font-serif text-base font-bold text-brand-brown">
                   Artwork, Portraits & Lippan
                 </h3>
@@ -416,7 +423,9 @@ export function AddProductWizard({
               }`}
             >
               <div>
-                <span className="text-2xl block mb-2">✨</span>
+                <div className="w-10 h-10 rounded-xl bg-brand-creamDark flex items-center justify-center text-brand-terracotta mb-3">
+                  <Layers className="w-5 h-5" />
+                </div>
                 <h3 className="font-serif text-base font-bold text-brand-brown">
                   Other Handmade Craft
                 </h3>
@@ -448,7 +457,7 @@ export function AddProductWizard({
         <div className="bg-white rounded-3xl border border-brand-sand p-6 sm:p-8 shadow-soft space-y-6 animate-fadeIn">
           <div>
             <h2 className="font-serif text-2xl font-bold text-brand-brown">
-              Add Photographs 📸
+              Add Photographs
             </h2>
             <p className="text-xs sm:text-sm text-brand-muted mt-1">
               Select clear, natural-light photos from your phone gallery or camera. We automatically optimize them for fast loading.
@@ -598,7 +607,7 @@ export function AddProductWizard({
         <div className="bg-white rounded-3xl border border-brand-sand p-6 sm:p-8 shadow-soft space-y-5 animate-fadeIn">
           <div>
             <h2 className="font-serif text-2xl font-bold text-brand-brown">
-              Tell us about this creation ✍️
+              Tell us about this creation
             </h2>
             <p className="text-xs sm:text-sm text-brand-muted mt-1">
               Provide a name, price, and friendly description that customers will read.
@@ -777,7 +786,7 @@ export function AddProductWizard({
         <div className="bg-white rounded-3xl border border-brand-sand p-6 sm:p-8 shadow-soft space-y-6 animate-fadeIn">
           <div>
             <h2 className="font-serif text-2xl font-bold text-brand-brown">
-              Availability & Orders 📦
+              Availability & Orders
             </h2>
             <p className="text-xs sm:text-sm text-brand-muted mt-1">
               Choose how you will fulfill this item for customers.
@@ -915,7 +924,7 @@ export function AddProductWizard({
               Step 5 • Ready to go live!
             </span>
             <h2 className="font-serif text-2xl font-bold text-brand-brown">
-              Preview Your Creation ✨
+              Preview Your Creation
             </h2>
             <p className="text-xs sm:text-sm text-brand-muted mt-1">
               Here is how your creation will appear to customers on your website.
@@ -938,14 +947,28 @@ export function AddProductWizard({
               )}
 
               {/* Department Badge */}
-              <span className="absolute top-3 left-3 bg-white/95 backdrop-blur-xs text-[10px] font-bold px-2.5 py-1 rounded-full text-brand-brown shadow-xs uppercase tracking-wider">
-                {creationType === "crochet"
-                  ? "🌸 Crochet"
-                  : creationType === "pipecleaner"
-                  ? "🌻 Pipe Cleaner"
-                  : creationType === "art"
-                  ? "🎨 Art & Lippan"
-                  : "✨ Studio Special"}
+              <span className="absolute top-3 left-3 bg-white/95 backdrop-blur-xs text-[10px] font-bold px-2.5 py-1 rounded-full text-brand-brown shadow-xs uppercase tracking-wider inline-flex items-center gap-1">
+                {creationType === "crochet" ? (
+                  <>
+                    <Flower2 className="w-3 h-3 text-crochet-primary" />
+                    <span>Crochet</span>
+                  </>
+                ) : creationType === "pipecleaner" ? (
+                  <>
+                    <Sparkles className="w-3 h-3 text-[#B3741E]" />
+                    <span>Pipe Cleaner</span>
+                  </>
+                ) : creationType === "art" ? (
+                  <>
+                    <Palette className="w-3 h-3 text-art-primary" />
+                    <span>Art & Lippan</span>
+                  </>
+                ) : (
+                  <>
+                    <Layers className="w-3 h-3 text-brand-terracotta" />
+                    <span>Studio Special</span>
+                  </>
+                )}
               </span>
 
               {isBestseller && (

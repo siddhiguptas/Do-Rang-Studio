@@ -6,7 +6,7 @@ import { ProductWithRelations, Product } from "@/types";
 import { Badge, formatAvailabilityLabel } from "@/components/ui/badge";
 import { formatCurrency } from "@/lib/utils";
 import { CartStorage, generateCartItemId } from "@/features/orders/cart-store";
-import { ShoppingBag, Check, MessageSquare, Sparkles } from "lucide-react";
+import { ShoppingBag, Check, MessageSquare, Sparkles, Flower2, Palette } from "lucide-react";
 import { TiltCard } from "@/components/ui/tilt-card";
 
 export interface ProductCardProps {
@@ -102,8 +102,16 @@ export function ProductCard({
           {/* Availability & Department Badges */}
           <div className="absolute top-3 left-3 flex flex-col gap-1.5 z-10 pointer-events-none">
             {showDepartmentBadge && (
-              <Badge variant={isCrochet ? "crochet" : "art"}>
-                {isCrochet ? "🌸 Crochet Corner" : "🎨 Art Studio"}
+              <Badge
+                variant={isCrochet ? "crochet" : "art"}
+                className="inline-flex items-center gap-1"
+              >
+                {isCrochet ? (
+                  <Flower2 className="w-3 h-3" />
+                ) : (
+                  <Palette className="w-3 h-3" />
+                )}
+                <span>{isCrochet ? "Crochet Corner" : "Art Studio"}</span>
               </Badge>
             )}
             <Badge variant={product.availability}>

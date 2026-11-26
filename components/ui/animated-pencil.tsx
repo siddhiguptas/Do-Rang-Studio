@@ -89,7 +89,7 @@ export function AnimatedPencil({ className = "", size = "md" }: AnimatedPencilPr
       </div>
 
       <span className="text-[11px] font-accent text-brand-muted ml-1 group-hover:text-brand-terracotta transition-colors">
-        {isDrawing ? "Sketching! ✏️" : "Beti's Pencil"}
+        {isDrawing ? "Sketching with love..." : "Beti's Pencil"}
       </span>
     </div>
   );
