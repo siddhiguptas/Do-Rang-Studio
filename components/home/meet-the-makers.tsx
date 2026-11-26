@@ -13,14 +13,14 @@ export function MeetTheMakers() {
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 items-stretch">
-          {/* Maker 1: The Daughter */}
+          {/* Maker 1: The Mother (Mummy) */}
           <div className="rounded-3xl bg-brand-creamLight border border-crochet-border p-8 sm:p-10 shadow-soft flex flex-col justify-between relative overflow-hidden group">
             <div className="absolute -top-12 -right-12 w-32 h-32 rounded-full bg-crochet-tint pointer-events-none" />
 
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-crochet-tint text-crochet-primary text-xs font-semibold mb-4 border border-crochet-border">
                 <Flower2 className="w-3.5 h-3.5" />
-                The Daughter • Crochet Artisan
+                The Mother (Mummy) • Knitting & Crochet Artisan
               </div>
 
               <h3 className="font-serif text-2xl sm:text-3xl font-bold text-brand-brown">
@@ -28,21 +28,21 @@ export function MeetTheMakers() {
               </h3>
 
               <p className="font-accent text-xl text-crochet-primary mt-1">
-                &ldquo;Giving yarn a second life as eternal blossoms.&rdquo;
+                &ldquo;Giving yarn a second life as everlasting blossoms & cozy crafts.&rdquo;
               </p>
 
               <p className="mt-4 text-xs sm:text-sm text-brand-muted leading-relaxed">
-                She discovered crochet as a meditative rhythm between busy university days. What began as a single tulip for a friend’s desk turned into an obsession with botanical accuracy, color blending, and tactile yarn crafts. Every petal, stem, and granny square is hand-stitched with combed milk cotton that holds its soft shape forever.
+                With gentle hands and decades of knitting and crochet mastery, Mummy transforms simple skeins of combed milk cotton into perpetual flora that never fade. Every single petal, daisy pouch, and warm knit creation is crafted loop by loop with motherly care, patience, and love.
               </p>
 
               <div className="mt-6 pt-5 border-t border-brand-borderLight grid grid-cols-2 gap-4 text-xs">
                 <div>
                   <span className="font-semibold text-brand-brown block">Signature Medium:</span>
-                  <span className="text-brand-muted">Milk cotton & floral wire</span>
+                  <span className="text-brand-muted">Combed milk cotton & knitting wool</span>
                 </div>
                 <div>
                   <span className="font-semibold text-brand-brown block">Favorite Creations:</span>
-                  <span className="text-brand-muted">Tulip bouquets & daisy bags</span>
+                  <span className="text-brand-muted">Perpetual bouquets & handmade bags</span>
                 </div>
               </div>
             </div>
@@ -63,14 +63,14 @@ export function MeetTheMakers() {
             </div>
           </div>
 
-          {/* Maker 2: The Mother */}
+          {/* Maker 2: The Daughter (Beti) */}
           <div className="rounded-3xl bg-brand-creamLight border border-art-border p-8 sm:p-10 shadow-soft flex flex-col justify-between relative overflow-hidden group">
             <div className="absolute -top-12 -right-12 w-32 h-32 rounded-full bg-art-tint pointer-events-none" />
 
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-art-tint text-brand-terracotta text-xs font-semibold mb-4 border border-art-border">
                 <Palette className="w-3.5 h-3.5" />
-                The Mother • Fine Artist & Portraitist
+                The Daughter (Beti) • Fine Artist & Portraitist
               </div>
 
               <h3 className="font-serif text-2xl sm:text-3xl font-bold text-brand-brown">
@@ -78,21 +78,21 @@ export function MeetTheMakers() {
               </h3>
 
               <p className="font-accent text-xl text-brand-terracotta mt-1">
-                &ldquo;Capturing light, soulful eyes, and ancient devotion.&rdquo;
+                &ldquo;Capturing light, expressive eyes, and heartfelt memories.&rdquo;
               </p>
 
               <p className="mt-4 text-xs sm:text-sm text-brand-muted leading-relaxed">
-                With over two decades of fine art practice, she believes that drawing is an act of listening. Whether layering General&apos;s compressed charcoal to capture the gentle smile in a grandfather&apos;s eyes, or painting traditional Pichwai cows adorned with pure gold foil, her artwork brings meditative stillness and sacred beauty into Indian homes.
+                Blessed with a sensitive artistic eye, the daughter brings photographs to life on paper. Armed with artist-grade graphite and vine charcoal on archival Fabriano sheets, she specializes in custom pencil portraits, detailed sketches, and traditional devotional art that preserve treasured moments forever.
               </p>
 
               <div className="mt-6 pt-5 border-t border-brand-borderLight grid grid-cols-2 gap-4 text-xs">
                 <div>
                   <span className="font-semibold text-brand-brown block">Signature Medium:</span>
-                  <span className="text-brand-muted">Vine charcoal, graphite & gold leaf</span>
+                  <span className="text-brand-muted">Vine charcoal, graphite & Fabriano paper</span>
                 </div>
                 <div>
                   <span className="font-semibold text-brand-brown block">Favorite Creations:</span>
-                  <span className="text-brand-muted">Custom portraits & Pichwai art</span>
+                  <span className="text-brand-muted">Custom portraits & pencil sketches</span>
                 </div>
               </div>
             </div>

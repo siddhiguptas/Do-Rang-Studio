@@ -53,6 +53,43 @@ const config: Config = {
         soft: "0 2px 14px -2px rgba(96, 78, 64, 0.05)",
         card: "0 4px 20px -2px rgba(96, 78, 64, 0.08)",
         hover: "0 14px 30px -4px rgba(96, 78, 64, 0.12)",
+        '3d': "0 20px 40px -15px rgba(96, 78, 64, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.7) inset",
+        'mascot': "0 12px 30px -8px rgba(169, 111, 81, 0.3), 0 4px 10px rgba(96, 78, 64, 0.1)",
+      },
+      keyframes: {
+        'wiggle': {
+          '0%, 100%': { transform: 'rotate(-3deg)' },
+          '50%': { transform: 'rotate(3deg)' },
+        },
+        'bounce-squish': {
+          '0%, 100%': { transform: 'scale(1, 1) translateY(0)' },
+          '30%': { transform: 'scale(1.15, 0.85) translateY(4px)' },
+          '60%': { transform: 'scale(0.9, 1.1) translateY(-10px)' },
+          '80%': { transform: 'scale(1.05, 0.95) translateY(0)' },
+        },
+        'float-slow': {
+          '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+          '50%': { transform: 'translateY(-10px) rotate(2deg)' },
+        },
+        'float-reverse': {
+          '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+          '50%': { transform: 'translateY(8px) rotate(-2deg)' },
+        },
+        'spin-slow': {
+          '0%': { transform: 'rotate(0deg)' },
+          '100%': { transform: 'rotate(360deg)' },
+        },
+        'yarn-unravel': {
+          '0%': { strokeDashoffset: '1000' },
+          '100%': { strokeDashoffset: '0' },
+        },
+      },
+      animation: {
+        'wiggle': 'wiggle 2s ease-in-out infinite',
+        'bounce-squish': 'bounce-squish 0.6s ease-out',
+        'float-slow': 'float-slow 4s ease-in-out infinite',
+        'float-reverse': 'float-reverse 5s ease-in-out infinite',
+        'spin-slow': 'spin-slow 20s linear infinite',
       },
       borderRadius: {
         '2xl': '1rem',

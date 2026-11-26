@@ -59,8 +59,8 @@ export function Footer() {
               {BRAND_CONFIG.tagline}
             </p>
             <p className="text-xs text-brand-muted mt-3 leading-relaxed">
-              A mother-daughter creative sanctuary. Everlasting crochet bouquets and phone bags crafted by daughter;
-              fine charcoal portraits and traditional Pichwai paintings drawn by mother.
+              A mother-daughter creative sanctuary. Everlasting crochet & knitting creations crafted by Mummy;
+              fine charcoal portraits and sketches drawn by Beti.
             </p>
             <div className="mt-5 flex items-center gap-3">
               <a

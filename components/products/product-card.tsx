@@ -7,6 +7,7 @@ import { Badge, formatAvailabilityLabel } from "@/components/ui/badge";
 import { formatCurrency } from "@/lib/utils";
 import { CartStorage, generateCartItemId } from "@/features/orders/cart-store";
 import { ShoppingBag, Check, MessageSquare, Sparkles } from "lucide-react";
+import { TiltCard } from "@/components/ui/tilt-card";
 
 export interface ProductCardProps {
   product: ProductWithRelations | Product;
@@ -56,8 +57,9 @@ export function ProductCard({
   };
 
   return (
-    <div className="group flex flex-col rounded-3xl bg-brand-creamLight border border-brand-border/80 overflow-hidden shadow-soft hover:shadow-hover transition-all duration-300">
-      {/* Image Container with organic soft rounding */}
+    <TiltCard maxTilt={6} className="h-full">
+      <div className="group flex flex-col h-full rounded-3xl bg-brand-creamLight border border-brand-border/80 overflow-hidden shadow-soft hover:shadow-3d transition-all duration-300">
+        {/* Image Container with organic soft rounding */}
       <Link
         href={`/shop/${product.slug}`}
         className="relative block overflow-hidden bg-brand-creamDark"
@@ -180,6 +182,7 @@ export function ProductCard({
           </Link>
         </div>
       </div>
-    </div>
+      </div>
+    </TiltCard>
   );
 }

@@ -6,7 +6,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Our Story — Two Makers, One Little World | Do Rang Studio",
   description:
-    "Meet the mother-daughter duo behind Do Rang Studio. Everlasting crochet bouquets handcrafted by daughter; charcoal portraits and Pichwai artworks drawn by mother.",
+    "Meet the mother-daughter duo behind Do Rang Studio. Everlasting crochet & knitting creations handcrafted by Mummy; charcoal portraits and pencil sketches drawn by Beti.",
 };
 
 export default function AboutPage() {
@@ -28,20 +28,20 @@ export default function AboutPage() {
 
       {/* 2. Meet the Two Makers (Side by Side Editorial Presentation) */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {/* Daughter — Crochet Corner */}
+        {/* Mother (Mummy) — Crochet Corner */}
         <div className="bg-white rounded-3xl p-8 sm:p-10 border border-brand-sand shadow-soft flex flex-col justify-between space-y-6">
           <div className="space-y-4">
             <div className="w-12 h-12 rounded-2xl bg-crochet-light flex items-center justify-center text-crochet-primary">
               <Scissors className="w-6 h-6" />
             </div>
             <span className="text-[10px] font-bold uppercase tracking-wider text-crochet-primary bg-crochet-light px-3 py-1 rounded-full">
-              Daughter • Crochet Corner
+              Mother (Mummy) • Crochet & Knitting Corner
             </span>
             <h2 className="font-serif text-2xl font-bold text-brand-brown">
-              Stitches of Youth & Botanical Warmth
+              Stitches of Love & Botanical Warmth
             </h2>
             <p className="text-xs sm:text-sm text-brand-muted leading-relaxed">
-              What began with a single wooden hook and a skein of butter-yellow yarn turned into an obsession with creating flowers that never wilt. From intricate lavender sprigs and velvety sunflowers to mini phone pouches and hair accessories, each piece is individually crocheted stitch by stitch.
+              With decades of knitting and crochet mastery, Mummy transforms simple skeins of soft milk cotton yarn into perpetual blossoms that never wilt. From intricate lavender sprigs and velvety sunflowers to cozy pouches and hair accessories, each piece is individually hand-crocheted stitch by stitch with motherly care.
             </p>
           </div>
 
@@ -50,26 +50,26 @@ export default function AboutPage() {
               href="/crochet"
               className="inline-flex items-center gap-1.5 text-xs font-bold text-crochet-primary hover:underline"
             >
-              <span>Explore Crochet Creations</span>
+              <span>Explore Mummy&apos;s Crochet Creations</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
         </div>
 
-        {/* Mother — Art Studio */}
+        {/* Daughter (Beti) — Art Studio */}
         <div className="bg-white rounded-3xl p-8 sm:p-10 border border-brand-sand shadow-soft flex flex-col justify-between space-y-6">
           <div className="space-y-4">
             <div className="w-12 h-12 rounded-2xl bg-art-light flex items-center justify-center text-art-primary">
               <Palette className="w-6 h-6" />
             </div>
             <span className="text-[10px] font-bold uppercase tracking-wider text-art-primary bg-art-light px-3 py-1 rounded-full">
-              Mother • Art Studio
+              Daughter (Beti) • Fine Art & Portrait Studio
             </span>
             <h2 className="font-serif text-2xl font-bold text-brand-brown">
-              Masterstrokes of Patience & Fine Lines
+              Strokes of Memory & Soulful Sketches
             </h2>
             <p className="text-xs sm:text-sm text-brand-muted leading-relaxed">
-              With decades of quiet dedication to pencil and paper, the mother captures depth, soulful eyes, and the quiet dignity of traditional Indian art. Her devotional Pichwai artworks, intricate mandalas, and realistic charcoal portraits are born out of hours of meditative patience.
+              With deep artistic passion and an eye for emotion, the daughter brings photographs to life on archival paper. Capturing soulful eyes, gentle smiles, and cherished family moments through graphite, vine charcoal, and pencil sketches, her portraits are born out of hours of quiet dedication.
             </p>
           </div>
 
@@ -78,7 +78,7 @@ export default function AboutPage() {
               href="/art"
               className="inline-flex items-center gap-1.5 text-xs font-bold text-art-primary hover:underline"
             >
-              <span>Explore Art Studio</span>
+              <span>Explore Beti&apos;s Art Studio</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>

@@ -240,7 +240,7 @@ export async function createProduct(payload: ProductFormPayload) {
       original_price: payload.original_price || null,
       category_id: payload.category_id || null,
       department: payload.department,
-      creator_label: payload.creator_label || (payload.department === "crochet" ? "Daughter's Crochet" : "Mother's Art"),
+      creator_label: payload.creator_label || (payload.department === "crochet" ? "Mummy's Crochet" : "Beti's Art"),
       availability: payload.availability,
       stock_quantity: payload.stock_quantity ?? 1,
       is_made_to_order: payload.is_made_to_order ?? true,

@@ -14,9 +14,9 @@ export const BRAND_CONFIG = {
     crochet: {
       id: "crochet",
       name: "Crochet Corner",
-      makerTitle: "Daughter's Crochet Studio",
-      makerRole: "The Daughter — Yarn Artisan & Florist",
-      description: "Everlasting crochet bouquets, whimsical phone bags, floral hair accessories, and plush amigurumi crafted stitch by stitch with soft combed cotton.",
+      makerTitle: "Mother's Crochet & Knitting Studio",
+      makerRole: "The Mother (Mummy) — Yarn Artisan & Knitting Craftsman",
+      description: "Everlasting crochet bouquets, whimsical phone bags, floral hair accessories, and cozy knit creations crafted stitch by stitch with soft combed milk cotton.",
       accentColor: "#C6D0B8",
       darkColor: "#7E8C6E",
       badgeText: "Hand-Stitched",
@@ -24,8 +24,8 @@ export const BRAND_CONFIG = {
     art: {
       id: "art",
       name: "Art Studio",
-      makerTitle: "Mother's Fine Art Studio",
-      makerRole: "The Mother — Portraitist & Traditional Painter",
+      makerTitle: "Daughter's Fine Art Studio",
+      makerRole: "The Daughter (Beti) — Portraitist, Sketch Artist & Illustrator",
       description: "Realistic charcoal & graphite portraits, expressive pencil sketches, Pichwai devotional paintings, and meditative sacred mandalas.",
       accentColor: "#E8BFC1",
       darkColor: "#604E40",

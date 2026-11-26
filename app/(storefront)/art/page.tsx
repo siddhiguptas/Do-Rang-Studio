@@ -33,7 +33,7 @@ export default async function ArtStudioPage({ searchParams }: ArtPageProps) {
       <div className="text-center max-w-3xl mx-auto space-y-4">
         <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-art-tint text-brand-terracotta text-xs font-semibold border border-art-border shadow-xs">
           <Palette className="w-3.5 h-3.5" />
-          <span>The Mother&apos;s Fine Art Wing</span>
+          <span>The Daughter&apos;s (Beti&apos;s) Fine Art Wing</span>
         </div>
 
         <h1 className="font-serif text-4xl sm:text-6xl font-bold text-brand-brown tracking-tight leading-tight">

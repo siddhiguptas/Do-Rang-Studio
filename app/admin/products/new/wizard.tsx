@@ -245,9 +245,9 @@ export function AddProductWizard({
         department,
         creator_label:
           department === "crochet"
-            ? "Daughter's Crochet Corner"
+            ? "Mummy's Crochet Corner"
             : department === "art"
-            ? "Mother's Art Studio"
+            ? "Beti's Art Studio"
             : "Handmade by Do Rang Studio",
         availability,
         stock_quantity: stockQuantity ? Number(stockQuantity) : null,
@@ -351,7 +351,7 @@ export function AddProductWizard({
                 </p>
               </div>
               <span className="text-[11px] font-semibold text-crochet-primary mt-3">
-                Daughter&apos;s Crochet Corner →
+                Mummy&apos;s Crochet Corner →
               </span>
             </button>
 
@@ -374,7 +374,7 @@ export function AddProductWizard({
                 </p>
               </div>
               <span className="text-[11px] font-semibold text-art-primary mt-3">
-                Mother&apos;s Art Studio →
+                Beti&apos;s Art Studio →
               </span>
             </button>
 

@@ -35,8 +35,8 @@ export default function RootLayout({
     telephone: `+${BRAND_CONFIG.whatsappNumber}`,
     priceRange: "₹₹",
     founder: [
-      { "@type": "Person", name: "Mother (Artist & Portrait Specialist)" },
-      { "@type": "Person", name: "Daughter (Crochet Designer & Maker)" },
+      { "@type": "Person", name: "Mother (Knitting & Crochet Artisan)" },
+      { "@type": "Person", name: "Daughter (Sketch & Portrait Artist)" },
     ],
     address: {
       "@type": "PostalAddress",
