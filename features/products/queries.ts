@@ -8,6 +8,7 @@ export interface ProductQueryFilters {
   searchQuery?: string;
   minPrice?: number;
   maxPrice?: number;
+  isFeatured?: boolean;
   sortBy?: "newest" | "price_asc" | "price_desc";
   page?: number;
   pageSize?: number;
@@ -169,6 +170,7 @@ export async function getFilteredProducts(
     searchQuery,
     minPrice,
     maxPrice,
+    isFeatured,
     sortBy = "newest",
     page = 1,
     pageSize = 12,
@@ -308,6 +310,10 @@ export async function getFilteredProducts(
 
   if (availability) {
     query = query.eq("availability", availability);
+  }
+
+  if (isFeatured !== undefined) {
+    query = query.eq("is_featured", isFeatured);
   }
 
   if (minPrice !== undefined && minPrice > 0) {
@@ -496,6 +502,7 @@ export async function getPublishedProducts(options: {
   const result = await getFilteredProducts({
     department: options.department,
     categorySlug: options.categorySlug,
+    isFeatured: options.isFeatured,
     pageSize: options.limit || 8,
   });
 
