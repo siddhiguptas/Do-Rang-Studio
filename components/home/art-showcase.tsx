@@ -9,28 +9,28 @@ export function ArtShowcase() {
       title: "Charcoal & Graphite Portraits",
       subtitle: "Drawn from your photographs",
       description: "Expressive monochrome portraiture capturing the soul and likeness on heavy archival Fabriano paper.",
-      image: "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=800&q=80",
+      image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQmt_FG7YlR7Dnd1UI84BOj_ICNNtLhYakY-ee5hItuNQ&s=10",
       tag: "Fine Hand-Drawn",
     },
     {
       title: "Traditional Lippan Art & Mirrors",
       subtitle: "Kutch mud & mirror relief",
       description: "Authentic mud relief patterns adorned with shimmering diamond glass mirrors that reflect natural ambient light.",
-      image: "https://images.unsplash.com/photo-1582562124811-c09040d0a901?auto=format&fit=crop&w=700&q=80",
+      image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvbAZE3LvyJ8Sjbd8vo7hqJ7o3RFnEcc4agfkbqYChFw&s=10",
       tag: "Mud & Mirror Art",
     },
     {
       title: "Sacred Pichwai & Devotional Art",
       subtitle: "Traditional Indian heritage",
       description: "Intricately detailed devotional paintings of Shrinathji, sacred Kamdhenu cows, and festive lotus motifs.",
-      image: "https://images.unsplash.com/photo-1582562124811-c09040d0a901?auto=format&fit=crop&w=700&q=80",
+      image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREGK0z0K7xZbvtoAr4BuduJHYQWIsFcRwoIee-HCfWlg&s=10",
       tag: "Traditional Art",
     },
     {
       title: "Intricate Sacred Mandalas",
       subtitle: "Meditative geometric patterns",
       description: "Hand-inked symmetry and layered concentric rings drawn with fine technical pigment pens.",
-      image: "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=700&q=80",
+      image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1CnGLItVUU3OfQkTt7j4PSAhd3teAW3No1HZIe4O_yA&s=10",
       tag: "Meditative Ink",
     },
   ];
@@ -62,6 +62,7 @@ export function ArtShowcase() {
                   src={item.image}
                   alt={item.title}
                   loading="lazy"
+                  referrerPolicy="no-referrer"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <span className="absolute top-3 left-3 text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full bg-brand-brown text-white shadow-xs">
