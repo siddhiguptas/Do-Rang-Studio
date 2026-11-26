@@ -51,7 +51,7 @@ export const DEFAULT_PIPE_CLEANER_CATEGORIES: Category[] = [
   {
     id: "pc-cat-3",
     name: "Diyas & Festive Décor",
-    slug: "diyas-festive-decor",
+    slug: "pipe-cleaner-diyas-festive-decor",
     department: "pipecleaner",
     description: "Handcrafted chenille diyas, Diwali floral rangolis, pooja thali decor, and holiday ornaments.",
     parent_id: null,
@@ -64,7 +64,7 @@ export const DEFAULT_PIPE_CLEANER_CATEGORIES: Category[] = [
   {
     id: "pc-cat-4",
     name: "Flower Pots & Planters",
-    slug: "flower-pots-planters",
+    slug: "pipe-cleaner-flower-pots-planters",
     department: "pipecleaner",
     description: "Mini potted desk flowers, tabletop potted daisies, and velvety botanical desk companions.",
     parent_id: null,
@@ -90,7 +90,7 @@ export const DEFAULT_PIPE_CLEANER_CATEGORIES: Category[] = [
   {
     id: "pc-cat-6",
     name: "Wearable Accessories",
-    slug: "wearable-accessories",
+    slug: "pipe-cleaner-wearable-accessories",
     department: "pipecleaner",
     description: "Whimsical fuzzy hair clips, floral headbands, craft brooches, and wearable petal rings.",
     parent_id: null,
@@ -174,16 +174,86 @@ export async function getFilteredProducts(
     pageSize = 12,
   } = filters;
 
-  // If a categorySlug is provided, lookup its ID first
-  let categoryId: string | undefined = undefined;
+  // 1. Cross-department category mapping
+  // When browsing all works, selecting common categories (like keychains, bouquets, decor)
+  // automatically matches products across BOTH crochet and pipe cleaner!
+  let categoryIds: string[] = [];
   if (categorySlug) {
-    const { data: cat } = await supabase
+    const isAllDept = !department;
+    const COMMON_CATEGORY_ALIASES: Record<string, string[]> = {
+      // Keychains & Charms
+      keychains: ["keychains-and-charms", "pipe-cleaner-keychains-charms"],
+      "keychains-and-charms": isAllDept
+        ? ["keychains-and-charms", "pipe-cleaner-keychains-charms"]
+        : ["keychains-and-charms"],
+      "pipe-cleaner-keychains-charms": isAllDept
+        ? ["keychains-and-charms", "pipe-cleaner-keychains-charms"]
+        : ["pipe-cleaner-keychains-charms"],
+
+      // Home Decor
+      "home-decor": isAllDept
+        ? ["home-decor", "pipe-cleaner-home-decor"]
+        : ["home-decor"],
+      "pipe-cleaner-home-decor": isAllDept
+        ? ["home-decor", "pipe-cleaner-home-decor"]
+        : ["pipe-cleaner-home-decor"],
+
+      // Flowers & Bouquets
+      bouquets: ["crochet-flowers-and-bouquets", "pipe-cleaner-flower-bouquets"],
+      flowers: ["crochet-flowers-and-bouquets", "pipe-cleaner-flower-bouquets"],
+      "crochet-flowers-and-bouquets": isAllDept
+        ? ["crochet-flowers-and-bouquets", "pipe-cleaner-flower-bouquets"]
+        : ["crochet-flowers-and-bouquets"],
+      "pipe-cleaner-flower-bouquets": isAllDept
+        ? ["crochet-flowers-and-bouquets", "pipe-cleaner-flower-bouquets"]
+        : ["pipe-cleaner-flower-bouquets"],
+
+      // Festive & Traditional Decor
+      "festive-decor": [
+        "pipe-cleaner-diyas-festive-decor",
+        "festive-and-decorative-art",
+        "devotional-and-traditional-art",
+      ],
+      "diyas-festive-decor": isAllDept
+        ? ["pipe-cleaner-diyas-festive-decor", "festive-and-decorative-art"]
+        : ["pipe-cleaner-diyas-festive-decor"],
+      "pipe-cleaner-diyas-festive-decor": isAllDept
+        ? ["pipe-cleaner-diyas-festive-decor", "festive-and-decorative-art"]
+        : ["pipe-cleaner-diyas-festive-decor"],
+      "festive-and-decorative-art": isAllDept
+        ? ["pipe-cleaner-diyas-festive-decor", "festive-and-decorative-art"]
+        : ["festive-and-decorative-art"],
+
+      // Wearables / Accessories
+      wearables: [
+        "hair-accessories",
+        "crochet-jewellery",
+        "pipe-cleaner-wearable-accessories",
+      ],
+      "wearable-accessories": isAllDept
+        ? [
+            "hair-accessories",
+            "crochet-jewellery",
+            "pipe-cleaner-wearable-accessories",
+          ]
+        : ["pipe-cleaner-wearable-accessories"],
+      "pipe-cleaner-wearable-accessories": isAllDept
+        ? [
+            "hair-accessories",
+            "crochet-jewellery",
+            "pipe-cleaner-wearable-accessories",
+          ]
+        : ["pipe-cleaner-wearable-accessories"],
+    };
+
+    const slugsToLookup = COMMON_CATEGORY_ALIASES[categorySlug] || [categorySlug];
+    const { data: matchedCats } = await supabase
       .from("categories")
       .select("id")
-      .eq("slug", categorySlug)
-      .single();
-    if (cat) {
-      categoryId = cat.id;
+      .in("slug", slugsToLookup);
+
+    if (matchedCats && matchedCats.length > 0) {
+      categoryIds = matchedCats.map((c) => c.id);
     }
   }
 
@@ -211,8 +281,11 @@ export async function getFilteredProducts(
     }
   }
 
-  if (categoryId) {
-    query = query.eq("category_id", categoryId);
+  // Apply mapped category filter
+  if (categoryIds.length === 1) {
+    query = query.eq("category_id", categoryIds[0]);
+  } else if (categoryIds.length > 1) {
+    query = query.in("category_id", categoryIds);
   }
 
   if (availability) {
@@ -227,11 +300,126 @@ export async function getFilteredProducts(
     query = query.lte("price", maxPrice);
   }
 
+  // Enhanced intelligent multi-field search:
+  // Matches product names, descriptions, materials, department names, AND related category names/slugs
   if (searchQuery && searchQuery.trim().length > 0) {
-    const sanitized = searchQuery.trim();
-    query = query.or(
-      `name.ilike.%${sanitized}%,description.ilike.%${sanitized}%,materials.ilike.%${sanitized}%`
-    );
+    const raw = searchQuery.trim();
+    const lower = raw.toLowerCase();
+
+    // 1. Check if the search term matches any category name, slug or description
+    const { data: catMatches } = await supabase
+      .from("categories")
+      .select("id, slug")
+      .or(`name.ilike.%${raw}%,slug.ilike.%${raw}%,description.ilike.%${raw}%`);
+
+    const matchedCatIds: string[] = catMatches ? catMatches.map((c) => c.id) : [];
+
+    // 2. Base text match conditions
+    const orConditions: string[] = [
+      `name.ilike.%${raw}%`,
+      `description.ilike.%${raw}%`,
+      `materials.ilike.%${raw}%`,
+      `creator_label.ilike.%${raw}%`,
+    ];
+
+    // 3. Synonym / concept expansion:
+    // Keychains / charms
+    if (lower.includes("keychain") || lower.includes("charm")) {
+      const { data: kc } = await supabase
+        .from("categories")
+        .select("id")
+        .in("slug", ["keychains-and-charms", "pipe-cleaner-keychains-charms"]);
+      if (kc) kc.forEach((k) => matchedCatIds.push(k.id));
+    }
+
+    // Flowers / bouquets / tulips / flora
+    if (
+      lower.includes("flower") ||
+      lower.includes("bouquet") ||
+      lower.includes("tulip") ||
+      lower.includes("rose") ||
+      lower.includes("flora")
+    ) {
+      const { data: fl } = await supabase
+        .from("categories")
+        .select("id")
+        .in("slug", [
+          "crochet-flowers-and-bouquets",
+          "pipe-cleaner-flower-bouquets",
+          "flower-pots-planters",
+          "pipe-cleaner-flower-pots-planters",
+        ]);
+      if (fl) fl.forEach((f) => matchedCatIds.push(f.id));
+    }
+
+    // Planters / flower pots
+    if (lower.includes("pot") || lower.includes("planter") || lower.includes("desk")) {
+      const { data: pots } = await supabase
+        .from("categories")
+        .select("id")
+        .in("slug", ["pipe-cleaner-flower-pots-planters", "flower-pots-planters"]);
+      if (pots) pots.forEach((p) => matchedCatIds.push(p.id));
+    }
+
+    // Diyas / Festive / Rangoli / Sacred
+    if (
+      lower.includes("diya") ||
+      lower.includes("festive") ||
+      lower.includes("rangoli") ||
+      lower.includes("diwali") ||
+      lower.includes("pooja")
+    ) {
+      const { data: fest } = await supabase
+        .from("categories")
+        .select("id")
+        .in("slug", [
+          "pipe-cleaner-diyas-festive-decor",
+          "festive-and-decorative-art",
+          "devotional-and-traditional-art",
+        ]);
+      if (fest) fest.forEach((f) => matchedCatIds.push(f.id));
+    }
+
+    // Bags & pouches
+    if (lower.includes("bag") || lower.includes("pouch") || lower.includes("sling")) {
+      const { data: bg } = await supabase
+        .from("categories")
+        .select("id")
+        .in("slug", ["mini-bags-and-phone-pouches"]);
+      if (bg) bg.forEach((b) => matchedCatIds.push(b.id));
+    }
+
+    // Pipe cleaner crafts
+    if (lower.includes("pipe") || lower.includes("cleaner") || lower.includes("chenille")) {
+      orConditions.push("department.eq.pipecleaner");
+      orConditions.push("name.ilike.%pipe cleaner%");
+    }
+
+    // Crochet creations
+    if (lower.includes("crochet") || lower.includes("yarn") || lower.includes("knit") || lower.includes("wool")) {
+      orConditions.push("department.eq.crochet");
+    }
+
+    // Art studio / portraits / lippan / sketches / mandalas
+    if (
+      lower.includes("art") ||
+      lower.includes("sketch") ||
+      lower.includes("portrait") ||
+      lower.includes("lippan") ||
+      lower.includes("mandala") ||
+      lower.includes("charcoal") ||
+      lower.includes("pencil")
+    ) {
+      orConditions.push("department.eq.art");
+    }
+
+    // Append matched category IDs
+    const uniqueCatIds = Array.from(new Set(matchedCatIds));
+    for (const cid of uniqueCatIds) {
+      orConditions.push(`category_id.eq.${cid}`);
+    }
+
+    query = query.or(orConditions.join(","));
   }
 
   // Sorting

@@ -69,9 +69,57 @@ export function FilterToolbar({
   const isArtActive = currentDepartment === "art";
   const isAllActive = !currentDepartment && !isPipeCleanerActive;
 
-  const departmentCategories = currentDepartment
-    ? categories.filter((c) => c.department === currentDepartment)
-    : categories;
+  // Selected value resolver for shared categories on "All Works"
+  const selectedCategoryValue = React.useMemo(() => {
+    if (!currentCategory || currentCategory === "all") return "all";
+    if (isAllActive) {
+      if (["keychains", "keychains-and-charms", "pipe-cleaner-keychains-charms"].includes(currentCategory)) {
+        return "keychains";
+      }
+      if (
+        ["bouquets", "flowers", "crochet-flowers-and-bouquets", "pipe-cleaner-flower-bouquets"].includes(
+          currentCategory
+        )
+      ) {
+        return "bouquets";
+      }
+      if (["home-decor", "pipe-cleaner-home-decor"].includes(currentCategory)) {
+        return "home-decor";
+      }
+      if (
+        [
+          "festive-decor",
+          "pipe-cleaner-diyas-festive-decor",
+          "diyas-festive-decor",
+          "festive-and-decorative-art",
+        ].includes(currentCategory)
+      ) {
+        return "festive-decor";
+      }
+      if (
+        ["wearables", "wearable-accessories", "pipe-cleaner-wearable-accessories"].includes(currentCategory)
+      ) {
+        return "wearables";
+      }
+    }
+    return currentCategory;
+  }, [currentCategory, isAllActive]);
+
+  // Clean categorized lists per department without duplication
+  const crochetCategories = React.useMemo(
+    () => categories.filter((c) => c.department === "crochet" && c.slug !== "pipe-cleaner-crafts"),
+    [categories]
+  );
+
+  const pipeCleanerCategories = React.useMemo(
+    () => categories.filter((c) => c.department === "pipecleaner"),
+    [categories]
+  );
+
+  const artCategories = React.useMemo(
+    () => categories.filter((c) => c.department === "art"),
+    [categories]
+  );
 
   return (
     <div className="space-y-4 mb-10">
@@ -156,16 +204,96 @@ export function FilterToolbar({
         <div className="flex flex-wrap items-center gap-2.5">
           {/* Dynamic Categories Dropdown */}
           <select
-            value={currentCategory || "all"}
+            value={selectedCategoryValue}
             onChange={(e) => updateParam("category", e.target.value)}
             className="px-3 py-1.5 rounded-xl border border-brand-border bg-white text-xs text-brand-brown focus:outline-none"
           >
-            <option value="all">All Categories</option>
-            {departmentCategories.map((cat) => (
-              <option key={cat.id} value={cat.slug}>
-                {cat.name}
-              </option>
-            ))}
+            {isAllActive && (
+              <>
+                <option value="all">All Categories</option>
+
+                {/* Common Categories Across Crafts */}
+                <optgroup label="✨ Shared Across Crafts">
+                  <option value="keychains">Keychains & Charms (All Crafts)</option>
+                  <option value="bouquets">Flower Bouquets (Crochet & Pipe Cleaner)</option>
+                  <option value="home-decor">Home Décor (Crochet & Pipe Cleaner)</option>
+                  <option value="festive-decor">Festive & Sacred Décor</option>
+                  <option value="wearables">Wearable Accessories & Jewellery</option>
+                </optgroup>
+
+                {/* Crochet Corner */}
+                <optgroup label="🧶 Crochet Corner">
+                  <option value="mini-bags-and-phone-pouches">Mini Bags and Phone Pouches</option>
+                  <option value="hair-accessories">Hair Accessories</option>
+                  <option value="crochet-jewellery">Crochet Jewellery</option>
+                  <option value="mini-creations">Mini Creations</option>
+                  <option value="other-crochet-creations">Other Crochet Creations</option>
+                </optgroup>
+
+                {/* Pipe Cleaner Crafts */}
+                <optgroup label="✨ Pipe Cleaner Crafts">
+                  <option value="pipe-cleaner-flower-pots-planters">Flower Pots & Planters</option>
+                  <option value="pipe-cleaner-diyas-festive-decor">Diyas & Festive Décor</option>
+                  <option value="pipe-cleaner-wearable-accessories">Wearable Accessories</option>
+                </optgroup>
+
+                {/* Art Studio & Lippan */}
+                <optgroup label="🎨 Art Studio & Lippan">
+                  <option value="pencil-and-charcoal-portraits">Pencil and Charcoal Portraits</option>
+                  <option value="detailed-eye-sketches">Detailed Eye Sketches</option>
+                  <option value="paintings-and-illustrations">Paintings and Illustrations</option>
+                  <option value="mandala-art">Mandala Art</option>
+                  <option value="lippan-art">Lippan Art & Mirror Work</option>
+                  <option value="devotional-and-traditional-art">Devotional and Traditional Art</option>
+                  <option value="customized-portraits">Customized Portraits</option>
+                  <option value="other-art-forms">Other Art Forms</option>
+                </optgroup>
+              </>
+            )}
+
+            {isCrochetActive && (
+              <>
+                <option value="all">All Crochet Works</option>
+                {crochetCategories.map((cat) => (
+                  <option key={cat.id} value={cat.slug}>
+                    {cat.name}
+                  </option>
+                ))}
+              </>
+            )}
+
+            {isPipeCleanerActive && (
+              <>
+                <option value="all">All Pipe Cleaner Works</option>
+                {pipeCleanerCategories.length > 0 ? (
+                  pipeCleanerCategories.map((cat) => (
+                    <option key={cat.id} value={cat.slug}>
+                      {cat.name}
+                    </option>
+                  ))
+                ) : (
+                  <>
+                    <option value="pipe-cleaner-flower-bouquets">Flower Bouquets</option>
+                    <option value="pipe-cleaner-keychains-charms">Keychains & Charms</option>
+                    <option value="pipe-cleaner-diyas-festive-decor">Diyas & Festive Décor</option>
+                    <option value="pipe-cleaner-flower-pots-planters">Flower Pots & Planters</option>
+                    <option value="pipe-cleaner-home-decor">Home Décor</option>
+                    <option value="pipe-cleaner-wearable-accessories">Wearable Accessories</option>
+                  </>
+                )}
+              </>
+            )}
+
+            {isArtActive && (
+              <>
+                <option value="all">All Art Studio Works</option>
+                {artCategories.map((cat) => (
+                  <option key={cat.id} value={cat.slug}>
+                    {cat.name}
+                  </option>
+                ))}
+              </>
+            )}
           </select>
 
           {/* Availability Filter */}

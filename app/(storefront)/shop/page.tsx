@@ -26,9 +26,9 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
   const minPriceNum = searchParams.minPrice ? parseFloat(searchParams.minPrice) : undefined;
   const maxPriceNum = searchParams.maxPrice ? parseFloat(searchParams.maxPrice) : undefined;
 
-  // Fetch categories and paginated products concurrently
+  // Fetch categories (all, for rich client filtering) and paginated products concurrently
   const [categories, result] = await Promise.all([
-    getCategories(searchParams.department),
+    getCategories(),
     getFilteredProducts({
       department: searchParams.department,
       categorySlug: searchParams.category,
