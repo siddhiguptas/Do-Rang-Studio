@@ -103,13 +103,13 @@ export function CrochetFilterToolbar({
   ];
 
   return (
-    <div className="space-y-4 pt-2">
-      {/* Category Pills Strip */}
-      <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 py-1">
+    <nav aria-label="Crochet categories and filters" className="space-y-3 sm:space-y-4 pt-1 sm:pt-2">
+      {/* Category Pills Strip - Smooth horizontal scroll on mobile */}
+      <div className="flex items-center sm:justify-center gap-1.5 sm:gap-2.5 overflow-x-auto no-scrollbar py-1">
         <button
           type="button"
           onClick={() => updateParam("category", null)}
-          className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all shadow-xs hover:scale-105 active:scale-95 cursor-pointer ${
+          className={`px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all shadow-xs active:scale-95 cursor-pointer shrink-0 ${
             !currentCategory
               ? "bg-crochet-primary text-white shadow-soft"
               : "bg-brand-creamLight border border-brand-border text-brand-muted hover:text-brand-brown hover:bg-brand-creamDark"
@@ -125,7 +125,7 @@ export function CrochetFilterToolbar({
               key={cat.id}
               type="button"
               onClick={() => updateParam("category", cat.slug)}
-              className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all shadow-xs hover:scale-105 active:scale-95 cursor-pointer ${
+              className={`px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all shadow-xs active:scale-95 cursor-pointer shrink-0 ${
                 isSelected
                   ? "bg-crochet-primary text-white shadow-soft"
                   : "bg-brand-creamLight border border-brand-border text-brand-muted hover:text-brand-brown hover:bg-brand-creamDark"
@@ -140,7 +140,7 @@ export function CrochetFilterToolbar({
         <button
           type="button"
           onClick={() => updateParam("category", "hair-accessories")}
-          className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all shadow-xs hover:scale-105 active:scale-95 cursor-pointer inline-flex items-center gap-1.5 ${
+          className={`px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all shadow-xs active:scale-95 cursor-pointer inline-flex items-center gap-1.5 shrink-0 ${
             isHairCategoryActive
               ? "bg-crochet-primary text-white shadow-soft"
               : "bg-brand-creamLight border border-brand-border text-brand-muted hover:text-brand-brown hover:bg-brand-creamDark"
@@ -151,7 +151,7 @@ export function CrochetFilterToolbar({
       </div>
 
       {/* Elegant 3-Dropdown Filter Toolbar matching Image 2 */}
-      <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2 pb-1">
+      <div className="flex items-center justify-start sm:justify-center gap-2 sm:gap-2.5 pt-1 sm:pt-2 pb-1 overflow-x-auto no-scrollbar">
         {/* Category & Style Dropdown */}
         <StudioDropdown
           value={currentCategory || "all"}
@@ -184,12 +184,13 @@ export function CrochetFilterToolbar({
           <button
             type="button"
             onClick={handleClearAll}
-            className="inline-flex items-center gap-1 text-xs text-brand-terracotta hover:underline px-2 py-1 cursor-pointer transition-colors"
+            className="inline-flex items-center gap-1 text-xs text-brand-terracotta hover:underline px-2 py-1 cursor-pointer transition-colors whitespace-nowrap shrink-0"
+            aria-label="Reset all filters"
           >
             <X className="w-3.5 h-3.5" /> Clear all
           </button>
         )}
       </div>
-    </div>
+    </nav>
   );
 }

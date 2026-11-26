@@ -51,7 +51,6 @@ export function FilterToolbar({
   const searchParams = useSearchParams();
 
   const [search, setSearch] = useState(currentSearch);
-  const [isMobileFiltersOpen, setIsMobileFiltersOpen] = useState(false);
 
   const updateParam = (key: string, value: string | null) => {
     const params = new URLSearchParams(searchParams.toString());
@@ -79,7 +78,7 @@ export function FilterToolbar({
       currentCategory ||
       currentAvailability ||
       currentSearch ||
-      currentSort !== "newest"
+      (currentSort && currentSort !== "newest")
   );
 
   const setDepartmentOrCraft = (dept: string | null, cat: string | null) => {
@@ -290,14 +289,14 @@ export function FilterToolbar({
   ];
 
   return (
-    <div className="space-y-4 mb-10">
+    <nav aria-label="Product filters and departments" className="space-y-4 mb-8 sm:mb-10">
       {/* Top Search & Primary Department Tabs */}
-      <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
-        {/* Department Pills */}
-        <div className="inline-flex p-1.5 rounded-full bg-brand-creamDark border border-brand-border self-start md:self-auto overflow-x-auto max-w-full">
+      <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 sm:gap-4">
+        {/* Department Pills - Smooth horizontal swipe on smartphones */}
+        <div className="inline-flex p-1 sm:p-1.5 rounded-full bg-brand-creamDark border border-brand-border self-start md:self-auto overflow-x-auto no-scrollbar max-w-full">
           <button
             onClick={() => setDepartmentOrCraft(null, null)}
-            className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${
+            className={`px-3 sm:px-4 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap cursor-pointer active:scale-95 ${
               isAllActive
                 ? "bg-brand-brown text-white shadow-xs"
                 : "text-brand-muted hover:text-brand-brown"
@@ -307,7 +306,7 @@ export function FilterToolbar({
           </button>
           <button
             onClick={() => setDepartmentOrCraft("crochet", null)}
-            className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer ${
+            className={`px-3 sm:px-4 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer active:scale-95 ${
               isCrochetActive
                 ? "bg-crochet-primary text-white shadow-xs"
                 : "text-brand-muted hover:text-crochet-primary"
@@ -318,58 +317,47 @@ export function FilterToolbar({
           </button>
           <button
             onClick={() => setDepartmentOrCraft("pipecleaner", null)}
-            className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer ${
+            className={`px-3 sm:px-4 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer active:scale-95 ${
               isPipeCleanerActive
                 ? "bg-[#D99A45] text-white shadow-xs"
                 : "text-brand-muted hover:text-[#D99A45]"
             }`}
           >
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Pipe Cleaner Crafts</span>
+            <span>Pipe Cleaner</span>
           </button>
           <button
             onClick={() => setDepartmentOrCraft("art", null)}
-            className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer ${
+            className={`px-3 sm:px-4 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer active:scale-95 ${
               isArtActive
                 ? "bg-art-primary text-white shadow-xs"
                 : "text-brand-muted hover:text-art-primary"
             }`}
           >
             <Palette className="w-3.5 h-3.5" />
-            <span>Art Studio & Lippan</span>
+            <span>Art Studio</span>
           </button>
         </div>
 
-        {/* Search Bar & Mobile Filter Trigger */}
+        {/* Search Bar */}
         <div className="flex items-center gap-2">
           <form onSubmit={handleSearchSubmit} className="relative flex-1 sm:w-64">
             <input
               type="text"
-              placeholder="Search flowers, portraits, bags..."
+              placeholder="Search bouquets, clips, bags..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="w-full pl-9 pr-4 py-2 rounded-full border border-brand-border bg-white text-xs text-brand-brown placeholder:text-brand-muted/70 focus:outline-none focus:ring-1 focus:ring-brand-brown shadow-xs"
+              aria-label="Search handmade products"
             />
             <Search className="w-3.5 h-3.5 text-brand-muted absolute left-3 top-1/2 -translate-y-1/2" />
           </form>
-
-          <button
-            onClick={() => setIsMobileFiltersOpen(!isMobileFiltersOpen)}
-            className="md:hidden p-2 rounded-full bg-brand-creamDark border border-brand-border text-brand-brown"
-            aria-label="Toggle filters"
-          >
-            <SlidersHorizontal className="w-4 h-4" />
-          </button>
         </div>
       </div>
 
-      {/* Secondary Dynamic Filter Strip (Desktop & Mobile Drawer) */}
-      <div
-        className={`${
-          isMobileFiltersOpen ? "block" : "hidden"
-        } md:flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-brand-borderLight`}
-      >
-        <div className="flex flex-wrap items-center gap-2.5">
+      {/* Secondary Dynamic Filter Strip (Always smoothly accessible on mobile & desktop) */}
+      <div className="pt-2 sm:pt-3 border-t border-brand-borderLight">
+        <div className="flex items-center gap-2 sm:gap-2.5 overflow-x-auto no-scrollbar py-1">
           {/* Studio Category Dropdown */}
           <StudioDropdown
             value={selectedCategoryValue}
@@ -409,13 +397,14 @@ export function FilterToolbar({
           {hasActiveFilters && (
             <button
               onClick={handleClearAll}
-              className="inline-flex items-center gap-1 text-xs text-brand-terracotta hover:underline px-2 py-1 cursor-pointer transition-colors"
+              className="inline-flex items-center gap-1 text-xs text-brand-terracotta hover:underline px-2 py-1 cursor-pointer transition-colors whitespace-nowrap shrink-0"
+              aria-label="Reset all filters"
             >
               <X className="w-3.5 h-3.5" /> Clear all
             </button>
           )}
         </div>
       </div>
-    </div>
+    </nav>
   );
 }
