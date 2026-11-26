@@ -202,7 +202,7 @@ export async function getCategoriesForAdmin() {
 
   const { data, error } = await supabase
     .from("categories")
-    .select("id, name, slug, department, is_active, sort_order")
+    .select("id, name, slug, department, is_active, sort_order, parent_id")
     .order("department", { ascending: true })
     .order("sort_order", { ascending: true });
 

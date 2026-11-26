@@ -15,6 +15,17 @@ export interface FilterToolbarProps {
   currentSearch?: string;
 }
 
+export const HAIR_ACCESSORIES_SUBSECTIONS = [
+  { label: "All Hair Accessories", slug: "hair-accessories" },
+  { label: "Scrunchies", slug: "scrunchies" },
+  { label: "Headbands & Hairbands", slug: "headbands" },
+  { label: "Clips & Barrettes", slug: "hair-clips" },
+  { label: "Hair Bows", slug: "hair-bows" },
+  { label: "Bun Covers & Juda Nets", slug: "bun-covers" },
+  { label: "Bandanas & Kerchiefs", slug: "bandanas" },
+  { label: "Floral Gajras", slug: "floral-gajras" },
+];
+
 export function FilterToolbar({
   categories,
   currentDepartment,
@@ -64,6 +75,19 @@ export function FilterToolbar({
     router.push(`/shop?${params.toString()}`);
   };
 
+  const isHairCategoryActive = [
+    "hair-accessories",
+    "scrunchies",
+    "headbands",
+    "hairbands",
+    "hair-clips",
+    "clips",
+    "cliffs",
+    "hair-bows",
+    "bun-covers",
+    "bandanas",
+    "floral-gajras",
+  ].includes(currentCategory || "");
   const isPipeCleanerActive = currentDepartment === "pipecleaner" || currentCategory === "pipe-cleaner-crafts";
   const isCrochetActive = currentDepartment === "crochet" && !isPipeCleanerActive;
   const isArtActive = currentDepartment === "art";
@@ -224,7 +248,14 @@ export function FilterToolbar({
                 {/* Crochet Corner */}
                 <optgroup label="🧶 Crochet Corner">
                   <option value="mini-bags-and-phone-pouches">Mini Bags and Phone Pouches</option>
-                  <option value="hair-accessories">Hair Accessories</option>
+                  <option value="hair-accessories">Hair Accessories (All Styles)</option>
+                  <option value="scrunchies">&nbsp;&nbsp;↳ Scrunchies</option>
+                  <option value="headbands">&nbsp;&nbsp;↳ Headbands & Hairbands</option>
+                  <option value="hair-clips">&nbsp;&nbsp;↳ Clips & Barrettes</option>
+                  <option value="hair-bows">&nbsp;&nbsp;↳ Hair Bows</option>
+                  <option value="bun-covers">&nbsp;&nbsp;↳ Bun Covers & Juda Nets</option>
+                  <option value="bandanas">&nbsp;&nbsp;↳ Bandanas & Kerchiefs</option>
+                  <option value="floral-gajras">&nbsp;&nbsp;↳ Floral Gajras</option>
                   <option value="crochet-jewellery">Crochet Jewellery</option>
                   <option value="mini-creations">Mini Creations</option>
                   <option value="other-crochet-creations">Other Crochet Creations</option>
@@ -254,11 +285,24 @@ export function FilterToolbar({
             {isCrochetActive && (
               <>
                 <option value="all">All Crochet Works</option>
-                {crochetCategories.map((cat) => (
-                  <option key={cat.id} value={cat.slug}>
-                    {cat.name}
-                  </option>
-                ))}
+                {crochetCategories
+                  .filter((cat) => !cat.parent_id && cat.slug !== "hair-accessories")
+                  .map((cat) => (
+                    <option key={cat.id} value={cat.slug}>
+                      {cat.name}
+                    </option>
+                  ))}
+
+                <optgroup label="🌸 Hair Accessories & Styles">
+                  <option value="hair-accessories">Hair Accessories (All Styles)</option>
+                  <option value="scrunchies">&nbsp;&nbsp;↳ Scrunchies</option>
+                  <option value="headbands">&nbsp;&nbsp;↳ Headbands & Hairbands</option>
+                  <option value="hair-clips">&nbsp;&nbsp;↳ Clips & Barrettes</option>
+                  <option value="hair-bows">&nbsp;&nbsp;↳ Hair Bows</option>
+                  <option value="bun-covers">&nbsp;&nbsp;↳ Bun Covers & Juda Nets</option>
+                  <option value="bandanas">&nbsp;&nbsp;↳ Bandanas & Kerchiefs</option>
+                  <option value="floral-gajras">&nbsp;&nbsp;↳ Floral Gajras</option>
+                </optgroup>
               </>
             )}
 
@@ -330,6 +374,33 @@ export function FilterToolbar({
             </button>
           )}
         </div>
+
+        {/* Quick Hair Accessories Sub-section Pills */}
+        {isHairCategoryActive && (
+          <div className="w-full flex flex-wrap items-center gap-1.5 pt-2 pb-1 border-t border-dashed border-brand-sand/60">
+            <span className="text-[11px] font-semibold text-brand-muted uppercase tracking-wider mr-1">
+              Hair Style:
+            </span>
+            {HAIR_ACCESSORIES_SUBSECTIONS.map((sub) => {
+              const isSubActive =
+                (sub.slug === "hair-accessories" && (!currentCategory || currentCategory === "hair-accessories")) ||
+                currentCategory === sub.slug;
+              return (
+                <button
+                  key={sub.slug}
+                  onClick={() => updateParam("category", sub.slug)}
+                  className={`px-3 py-1 rounded-full text-xs font-medium transition-all ${
+                    isSubActive
+                      ? "bg-crochet-primary text-white shadow-xs"
+                      : "bg-brand-creamLight border border-brand-border text-brand-brown hover:bg-brand-cream hover:text-crochet-primary"
+                  }`}
+                >
+                  {sub.label}
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
     </div>
   );

@@ -27,6 +27,7 @@ interface CategoryOption {
   name: string;
   slug: string;
   department: DepartmentType;
+  parent_id?: string | null;
 }
 
 interface ImageItem {
@@ -383,7 +384,7 @@ export function ProductEditForm({
                 <option value="">None / General</option>
                 {filteredCategories.map((c) => (
                   <option key={c.id} value={c.id}>
-                    {c.name}
+                    {c.parent_id ? `  ↳ ${c.name}` : c.name}
                   </option>
                 ))}
               </select>

@@ -32,6 +32,7 @@ interface CategoryOption {
   name: string;
   slug: string;
   department: DepartmentType;
+  parent_id?: string | null;
 }
 
 interface ImageItem {
@@ -649,7 +650,7 @@ export function AddProductWizard({
                   <option value="">Select a category</option>
                   {departmentCategories.map((c) => (
                     <option key={c.id} value={c.id}>
-                      {c.name}
+                      {c.parent_id ? `  ↳ ${c.name}` : c.name}
                     </option>
                   ))}
                 </select>

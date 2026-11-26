@@ -28,6 +28,31 @@ export default async function CrochetCornerPage({ searchParams }: CrochetPagePro
 
   const { products, totalCount } = result;
 
+  const isHairCategoryActive = [
+    "hair-accessories",
+    "scrunchies",
+    "headbands",
+    "hairbands",
+    "hair-clips",
+    "clips",
+    "cliffs",
+    "hair-bows",
+    "bun-covers",
+    "bandanas",
+    "floral-gajras",
+  ].includes(selectedCategorySlug || "");
+
+  const hairSubsections = [
+    { label: "All Hair Accessories", slug: "hair-accessories" },
+    { label: "Scrunchies", slug: "scrunchies" },
+    { label: "Headbands & Hairbands", slug: "headbands" },
+    { label: "Clips & Barrettes", slug: "hair-clips" },
+    { label: "Hair Bows", slug: "hair-bows" },
+    { label: "Bun Covers & Juda Nets", slug: "bun-covers" },
+    { label: "Bandanas & Kerchiefs", slug: "bandanas" },
+    { label: "Floral Gajras", slug: "floral-gajras" },
+  ];
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">
       {/* Editorial Header */}
@@ -65,9 +90,11 @@ export default async function CrochetCornerPage({ searchParams }: CrochetPagePro
           </Link>
 
           {categories
-            .filter((cat) => !cat.slug.includes("pipe-cleaner"))
+            .filter((cat) => !cat.slug.includes("pipe-cleaner") && !cat.parent_id)
             .map((cat) => {
-              const isSelected = selectedCategorySlug === cat.slug;
+              const isSelected =
+                selectedCategorySlug === cat.slug ||
+                (cat.slug === "hair-accessories" && isHairCategoryActive);
             return (
               <Link
                 key={cat.id}
@@ -83,6 +110,33 @@ export default async function CrochetCornerPage({ searchParams }: CrochetPagePro
             );
           })}
         </div>
+
+        {/* Dedicated Hair Accessories Sub-sections Filter */}
+        {isHairCategoryActive && (
+          <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 pt-3 max-w-4xl mx-auto animate-in fade-in duration-300">
+            <span className="text-[11px] font-semibold text-brand-muted uppercase tracking-wider mr-1">
+              Styles:
+            </span>
+            {hairSubsections.map((sub) => {
+              const isSubSelected =
+                (sub.slug === "hair-accessories" && selectedCategorySlug === "hair-accessories") ||
+                selectedCategorySlug === sub.slug;
+              return (
+                <Link
+                  key={sub.slug}
+                  href={`/crochet?category=${sub.slug}`}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all shadow-2xs hover:scale-105 active:scale-95 ${
+                    isSubSelected
+                      ? "bg-crochet-primary text-white shadow-xs font-semibold"
+                      : "bg-white/90 border border-crochet-border text-brand-brown hover:bg-crochet-tint"
+                  }`}
+                >
+                  {sub.label}
+                </Link>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {/* Products Grid */}

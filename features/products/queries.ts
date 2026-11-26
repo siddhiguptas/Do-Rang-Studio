@@ -230,15 +230,53 @@ export async function getFilteredProducts(
         ? ["pipe-cleaner-diyas-festive-decor", "festive-and-decorative-art"]
         : ["festive-and-decorative-art"],
 
-      // Wearables / Accessories
+      // Wearables / Hair Accessories & Sub-sections
+      "hair-accessories": [
+        "hair-accessories",
+        "scrunchies",
+        "headbands",
+        "hair-clips",
+        "hair-bows",
+        "bun-covers",
+        "bandanas",
+        "floral-gajras",
+      ],
+      scrunchies: ["scrunchies"],
+      headbands: ["headbands"],
+      hairbands: ["headbands"],
+      clips: ["hair-clips"],
+      cliffs: ["hair-clips"],
+      "hair-clips": ["hair-clips"],
+      "hair-bows": ["hair-bows"],
+      bows: ["hair-bows"],
+      "bun-covers": ["bun-covers"],
+      "juda-covers": ["bun-covers"],
+      bandanas: ["bandanas"],
+      "floral-gajras": ["floral-gajras"],
+      gajras: ["floral-gajras"],
+
       wearables: [
         "hair-accessories",
+        "scrunchies",
+        "headbands",
+        "hair-clips",
+        "hair-bows",
+        "bun-covers",
+        "bandanas",
+        "floral-gajras",
         "crochet-jewellery",
         "pipe-cleaner-wearable-accessories",
       ],
       "wearable-accessories": isAllDept
         ? [
             "hair-accessories",
+            "scrunchies",
+            "headbands",
+            "hair-clips",
+            "hair-bows",
+            "bun-covers",
+            "bandanas",
+            "floral-gajras",
             "crochet-jewellery",
             "pipe-cleaner-wearable-accessories",
           ]
@@ -246,6 +284,13 @@ export async function getFilteredProducts(
       "pipe-cleaner-wearable-accessories": isAllDept
         ? [
             "hair-accessories",
+            "scrunchies",
+            "headbands",
+            "hair-clips",
+            "hair-bows",
+            "bun-covers",
+            "bandanas",
+            "floral-gajras",
             "crochet-jewellery",
             "pipe-cleaner-wearable-accessories",
           ]
