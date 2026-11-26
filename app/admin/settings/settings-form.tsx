@@ -27,7 +27,7 @@ export function SiteSettingsForm({
     initialSettings?.tagline || "Two makers, one little world of creativity"
   );
   const [whatsappNumber, setWhatsappNumber] = useState(
-    initialSettings?.whatsapp_number || "91811487002"
+    initialSettings?.whatsapp_number || "918115487002"
   );
   const [emailAddress, setEmailAddress] = useState(initialSettings?.email_address || "");
   const [instagramUrl, setInstagramUrl] = useState(
@@ -181,12 +181,12 @@ export function SiteSettingsForm({
                   required
                   value={whatsappNumber}
                   onChange={(e) => setWhatsappNumber(e.target.value)}
-                  placeholder="91811487002"
+                  placeholder="918115487002"
                   className="w-full pl-10 pr-4 py-3 rounded-xl border border-brand-sand text-sm focus:outline-none focus:ring-2 focus:ring-brand-terracotta font-mono"
                 />
               </div>
               <span className="text-[11px] text-brand-muted mt-1 block">
-                Include country code (e.g. 91811487002). Used for all customer WhatsApp orders.
+                Include country code (e.g. 918115487002). Used for all customer WhatsApp orders.
               </span>
             </div>
 
