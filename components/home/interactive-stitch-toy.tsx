@@ -48,51 +48,77 @@ export function InteractiveStitchToy() {
       </div>
 
       {/* Control Bar (Inspired directly by Image 2) */}
-      <div className="mt-10 max-w-3xl mx-auto bg-brand-creamLight p-4 sm:p-5 rounded-3xl border-2 border-brand-border/80 shadow-card flex flex-wrap items-center justify-between gap-4">
-        {/* Patch Color Picker */}
-        <div className="flex items-center gap-2">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-brand-muted">
-            Patch
-          </span>
-          <div className="flex items-center gap-1.5">
-            {PATCH_COLORS.map((p) => (
-              <button
-                key={p.id}
-                onClick={() => setSelectedPatch(p)}
-                style={{ backgroundColor: p.color }}
-                title={p.label}
-                aria-label={p.label}
-                className={`w-6 h-6 rounded-full transition-transform ${
-                  selectedPatch.id === p.id ? "scale-125 ring-2 ring-brand-brown ring-offset-1" : "hover:scale-110"
-                }`}
-              />
-            ))}
+      <div className="mt-10 max-w-4xl mx-auto bg-brand-creamLight p-3.5 sm:p-4 rounded-3xl sm:rounded-full border-2 border-brand-border/80 shadow-card flex flex-wrap items-center justify-center lg:justify-between gap-3 sm:gap-4 lg:gap-6">
+        {/* Colors Group (Patch & Thread) */}
+        <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 shrink-0">
+          {/* Patch Color Picker */}
+          <div className="flex items-center gap-2 shrink-0">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-brand-muted shrink-0 mr-1">
+              Patch
+            </span>
+            <div className="flex items-center gap-2 shrink-0 px-0.5">
+              {PATCH_COLORS.map((p) => (
+                <button
+                  key={p.id}
+                  onClick={() => setSelectedPatch(p)}
+                  style={{ backgroundColor: p.color }}
+                  title={p.label}
+                  aria-label={p.label}
+                  className={`w-6 h-6 rounded-full shrink-0 border border-black/10 transition-all ${
+                    selectedPatch.id === p.id
+                      ? "ring-2 ring-brand-brown ring-offset-2 scale-105 shadow-xs"
+                      : "opacity-80 hover:opacity-100 hover:scale-110"
+                  }`}
+                />
+              ))}
+            </div>
+          </div>
+
+          {/* Vertical divider between Patch and Thread */}
+          <div className="h-4 w-px bg-brand-border/80 hidden sm:block shrink-0" />
+
+          {/* Thread Color Picker */}
+          <div className="flex items-center gap-2 shrink-0">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-brand-muted shrink-0 mr-1">
+              Thread
+            </span>
+            <div className="flex items-center gap-2 shrink-0 px-0.5">
+              {THREAD_COLORS.map((t) => (
+                <button
+                  key={t.id}
+                  onClick={() => setSelectedThread(t)}
+                  style={{ backgroundColor: t.color }}
+                  title={t.label}
+                  aria-label={t.label}
+                  className={`w-6 h-6 rounded-full shrink-0 border border-black/10 transition-all ${
+                    selectedThread.id === t.id
+                      ? "ring-2 ring-brand-terracotta ring-offset-2 scale-105 shadow-xs"
+                      : "opacity-80 hover:opacity-100 hover:scale-110"
+                  }`}
+                />
+              ))}
+            </div>
           </div>
         </div>
 
-        {/* Thread Color Picker */}
-        <div className="flex items-center gap-2">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-brand-muted">
-            Thread
+        {/* Stitch Thickness Slider (Centered in Middle) */}
+        <div className="flex items-center justify-center gap-2.5 shrink-0 px-2">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-brand-muted shrink-0">
+            Size
           </span>
-          <div className="flex items-center gap-1.5">
-            {THREAD_COLORS.map((t) => (
-              <button
-                key={t.id}
-                onClick={() => setSelectedThread(t)}
-                style={{ backgroundColor: t.color }}
-                title={t.label}
-                aria-label={t.label}
-                className={`w-6 h-6 rounded-full border border-black/10 transition-transform ${
-                  selectedThread.id === t.id ? "scale-125 ring-2 ring-brand-terracotta ring-offset-1" : "hover:scale-110"
-                }`}
-              />
-            ))}
-          </div>
+          <input
+            type="range"
+            min="2"
+            max="8"
+            value={stitchScale}
+            onChange={(e) => setStitchScale(Number(e.target.value))}
+            className="w-20 sm:w-24 accent-brand-terracotta cursor-pointer"
+            aria-label="Stitch size"
+          />
         </div>
 
         {/* Mode Toggles */}
-        <div className="flex items-center bg-brand-creamDark p-1 rounded-full text-[11px] font-semibold border border-brand-border">
+        <div className="flex items-center bg-brand-creamDark p-1 rounded-full text-[11px] font-semibold border border-brand-border shrink-0">
           <button
             onClick={() => setActiveMode("crochet")}
             className={`px-3 py-1 rounded-full transition-all inline-flex items-center gap-1.5 ${
@@ -120,21 +146,6 @@ export function InteractiveStitchToy() {
             <Sparkles className="w-3 h-3 text-[#D99A45]" />
             <span>Both</span>
           </button>
-        </div>
-
-        {/* Stitch Thickness Slider */}
-        <div className="flex items-center gap-2">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-brand-muted">
-            Size
-          </span>
-          <input
-            type="range"
-            min="2"
-            max="8"
-            value={stitchScale}
-            onChange={(e) => setStitchScale(Number(e.target.value))}
-            className="w-20 accent-brand-terracotta cursor-pointer"
-          />
         </div>
       </div>
 
