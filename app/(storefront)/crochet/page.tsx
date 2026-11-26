@@ -1,16 +1,17 @@
 import { getCategories, getFilteredProducts } from "@/features/products/queries";
 import { ProductCard } from "@/components/products/product-card";
-import { SectionHeader } from "@/components/ui/section-header";
-import { HairStyleDropdown } from "@/components/products/hair-style-dropdown";
-import { Badge } from "@/components/ui/badge";
-import { Flower2, Sparkles, ArrowRight, Heart } from "lucide-react";
+import { CrochetFilterToolbar } from "@/components/products/crochet-filter-toolbar";
+import { Flower2 } from "lucide-react";
 import Link from "next/link";
+import { ProductAvailability } from "@/types";
 
 export const revalidate = 60;
 
 export interface CrochetPageProps {
   searchParams: {
     category?: string;
+    availability?: ProductAvailability;
+    sort?: "newest" | "price_asc" | "price_desc";
   };
 }
 
@@ -23,28 +24,16 @@ export default async function CrochetCornerPage({ searchParams }: CrochetPagePro
     getFilteredProducts({
       department: "crochet",
       categorySlug: selectedCategorySlug,
+      availability: searchParams.availability,
+      sortBy: searchParams.sort || "newest",
       pageSize: 24,
     }),
   ]);
 
   const { products, totalCount } = result;
 
-  const isHairCategoryActive = [
-    "hair-accessories",
-    "scrunchies",
-    "headbands",
-    "hairbands",
-    "hair-clips",
-    "clips",
-    "cliffs",
-    "hair-bows",
-    "bun-covers",
-    "bandanas",
-    "floral-gajras",
-  ].includes(selectedCategorySlug || "");
-
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10">
       {/* Editorial Header */}
       <div className="text-center max-w-3xl mx-auto space-y-4">
         <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-crochet-tint text-crochet-primary text-xs font-semibold border border-crochet-border shadow-xs">
@@ -65,47 +54,13 @@ export default async function CrochetCornerPage({ searchParams }: CrochetPagePro
         </p>
       </div>
 
-      {/* Dynamic Category Navigation Strip (Database-Driven) */}
-      <div className="pt-2">
-        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 py-1">
-          <Link
-            href="/crochet"
-            className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all shadow-xs hover:scale-105 active:scale-95 ${
-              !selectedCategorySlug
-                ? "bg-crochet-primary text-white shadow-soft"
-                : "bg-brand-creamLight border border-brand-border text-brand-muted hover:text-brand-brown hover:bg-brand-creamDark"
-            }`}
-          >
-            All Crochet Works
-          </Link>
-
-          {categories
-            .filter((cat) => !cat.slug.includes("pipe-cleaner") && !cat.parent_id)
-            .map((cat) => {
-              const isSelected =
-                selectedCategorySlug === cat.slug ||
-                (cat.slug === "hair-accessories" && isHairCategoryActive);
-            return (
-              <Link
-                key={cat.id}
-                href={`/crochet?category=${cat.slug}`}
-                className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all shadow-xs hover:scale-105 active:scale-95 ${
-                  isSelected
-                    ? "bg-crochet-primary text-white shadow-soft"
-                    : "bg-brand-creamLight border border-brand-border text-brand-muted hover:text-brand-brown hover:bg-brand-creamDark"
-                }`}
-              >
-                {cat.name}
-              </Link>
-            );
-          })}
-        </div>
-
-        {/* Dedicated Hair Accessories Sub-styles Dropdown */}
-        {isHairCategoryActive && (
-          <HairStyleDropdown selectedCategory={selectedCategorySlug} />
-        )}
-      </div>
+      {/* Database-Driven Dynamic Category & Filter Toolbar */}
+      <CrochetFilterToolbar
+        categories={categories}
+        currentCategory={selectedCategorySlug}
+        currentAvailability={searchParams.availability}
+        currentSort={searchParams.sort}
+      />
 
       {/* Products Grid */}
       {products.length === 0 ? (
@@ -152,27 +107,6 @@ export default async function CrochetCornerPage({ searchParams }: CrochetPagePro
           </div>
         </div>
       )}
-
-      {/* Custom Crochet Commissions Banner */}
-      <div className="mt-16 rounded-3xl bg-crochet-tint border border-crochet-border p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
-        <div>
-          <span className="font-accent text-xl text-crochet-primary block">
-            Custom Yarn Creations
-          </span>
-          <h3 className="font-serif text-2xl font-bold text-brand-brown mt-0.5">
-            Planning a Wedding Bouquet or Unique Bag?
-          </h3>
-          <p className="text-xs sm:text-sm text-brand-muted mt-1 max-w-xl">
-            Choose your flower types, wrap style, and exact color palette. We stitch each stem with patience.
-          </p>
-        </div>
-        <Link
-          href="/commissions?dept=crochet"
-          className="px-6 py-3 rounded-full bg-crochet-primary text-white text-xs font-semibold hover:bg-[#68765A] transition-colors shadow-soft whitespace-nowrap inline-flex items-center gap-1.5"
-        >
-          Request Custom Bouquet <ArrowRight className="w-4 h-4" />
-        </Link>
-      </div>
     </div>
   );
 }

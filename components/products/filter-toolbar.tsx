@@ -1,10 +1,23 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Category, DepartmentType, ProductAvailability } from "@/types";
-import { Search, SlidersHorizontal, X, ArrowUpDown, Flower2, Palette, Sparkles } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import {
+  Search,
+  SlidersHorizontal,
+  X,
+  ArrowUpDown,
+  Flower2,
+  Palette,
+  Sparkles,
+  Tag,
+  Clock,
+} from "lucide-react";
+import {
+  StudioDropdown,
+  StudioDropdownEntry,
+} from "@/components/ui/studio-dropdown";
 
 export interface FilterToolbarProps {
   categories: Category[];
@@ -62,7 +75,11 @@ export function FilterToolbar({
   };
 
   const hasActiveFilters = Boolean(
-    currentDepartment || currentCategory || currentAvailability || currentSearch || currentSort !== "newest"
+    currentDepartment ||
+      currentCategory ||
+      currentAvailability ||
+      currentSearch ||
+      currentSort !== "newest"
   );
 
   const setDepartmentOrCraft = (dept: string | null, cat: string | null) => {
@@ -75,35 +92,30 @@ export function FilterToolbar({
     router.push(`/shop?${params.toString()}`);
   };
 
-  const isHairCategoryActive = [
-    "hair-accessories",
-    "scrunchies",
-    "headbands",
-    "hairbands",
-    "hair-clips",
-    "clips",
-    "cliffs",
-    "hair-bows",
-    "bun-covers",
-    "bandanas",
-    "floral-gajras",
-  ].includes(currentCategory || "");
-  const isPipeCleanerActive = currentDepartment === "pipecleaner" || currentCategory === "pipe-cleaner-crafts";
+  const isPipeCleanerActive =
+    currentDepartment === "pipecleaner" || currentCategory === "pipe-cleaner-crafts";
   const isCrochetActive = currentDepartment === "crochet" && !isPipeCleanerActive;
   const isArtActive = currentDepartment === "art";
   const isAllActive = !currentDepartment && !isPipeCleanerActive;
 
   // Selected value resolver for shared categories on "All Works"
-  const selectedCategoryValue = React.useMemo(() => {
+  const selectedCategoryValue = useMemo(() => {
     if (!currentCategory || currentCategory === "all") return "all";
     if (isAllActive) {
-      if (["keychains", "keychains-and-charms", "pipe-cleaner-keychains-charms"].includes(currentCategory)) {
+      if (
+        ["keychains", "keychains-and-charms", "pipe-cleaner-keychains-charms"].includes(
+          currentCategory
+        )
+      ) {
         return "keychains";
       }
       if (
-        ["bouquets", "flowers", "crochet-flowers-and-bouquets", "pipe-cleaner-flower-bouquets"].includes(
-          currentCategory
-        )
+        [
+          "bouquets",
+          "flowers",
+          "crochet-flowers-and-bouquets",
+          "pipe-cleaner-flower-bouquets",
+        ].includes(currentCategory)
       ) {
         return "bouquets";
       }
@@ -121,7 +133,11 @@ export function FilterToolbar({
         return "festive-decor";
       }
       if (
-        ["wearables", "wearable-accessories", "pipe-cleaner-wearable-accessories"].includes(currentCategory)
+        [
+          "wearables",
+          "wearable-accessories",
+          "pipe-cleaner-wearable-accessories",
+        ].includes(currentCategory)
       ) {
         return "wearables";
       }
@@ -130,20 +146,148 @@ export function FilterToolbar({
   }, [currentCategory, isAllActive]);
 
   // Clean categorized lists per department without duplication
-  const crochetCategories = React.useMemo(
+  const crochetCategories = useMemo(
     () => categories.filter((c) => c.department === "crochet" && c.slug !== "pipe-cleaner-crafts"),
     [categories]
   );
 
-  const pipeCleanerCategories = React.useMemo(
+  const pipeCleanerCategories = useMemo(
     () => categories.filter((c) => c.department === "pipecleaner"),
     [categories]
   );
 
-  const artCategories = React.useMemo(
+  const artCategories = useMemo(
     () => categories.filter((c) => c.department === "art"),
     [categories]
   );
+
+  // Build entries for the Category StudioDropdown
+  const categoryEntries: StudioDropdownEntry[] = useMemo(() => {
+    if (isAllActive) {
+      return [
+        { value: "all", label: "All Categories" },
+        {
+          group: "✨ Shared Across Crafts",
+          items: [
+            { value: "keychains", label: "Keychains & Charms" },
+            { value: "bouquets", label: "Flower Bouquets" },
+            { value: "home-decor", label: "Home Décor" },
+            { value: "festive-decor", label: "Festive & Sacred Décor" },
+            { value: "wearables", label: "Wearable Accessories & Jewellery" },
+          ],
+        },
+        {
+          group: "🧶 Crochet Corner",
+          items: [
+            { value: "mini-bags-and-phone-pouches", label: "Mini Bags and Phone Pouches" },
+            { value: "hair-accessories", label: "Hair Accessories (All Styles)" },
+            { value: "scrunchies", label: "↳ Scrunchies", isSubItem: true },
+            { value: "headbands", label: "↳ Headbands & Hairbands", isSubItem: true },
+            { value: "hair-clips", label: "↳ Clips & Barrettes", isSubItem: true },
+            { value: "hair-bows", label: "↳ Hair Bows", isSubItem: true },
+            { value: "bun-covers", label: "↳ Bun Covers & Juda Nets", isSubItem: true },
+            { value: "bandanas", label: "↳ Bandanas & Kerchiefs", isSubItem: true },
+            { value: "floral-gajras", label: "↳ Floral Gajras", isSubItem: true },
+            { value: "crochet-jewellery", label: "Crochet Jewellery" },
+            { value: "mini-creations", label: "Mini Creations" },
+            { value: "other-crochet-creations", label: "Other Crochet Creations" },
+          ],
+        },
+        {
+          group: "✨ Pipe Cleaner Crafts",
+          items: [
+            { value: "pipe-cleaner-flower-pots-planters", label: "Flower Pots & Planters" },
+            { value: "pipe-cleaner-diyas-festive-decor", label: "Diyas & Festive Décor" },
+            { value: "pipe-cleaner-wearable-accessories", label: "Wearable Accessories" },
+          ],
+        },
+        {
+          group: "🎨 Art Studio & Lippan",
+          items: [
+            { value: "pencil-and-charcoal-portraits", label: "Pencil & Charcoal Portraits" },
+            { value: "detailed-eye-sketches", label: "Detailed Eye Sketches" },
+            { value: "paintings-and-illustrations", label: "Paintings & Illustrations" },
+            { value: "mandala-art", label: "Mandala Art" },
+            { value: "lippan-art", label: "Lippan Art & Mirror Work" },
+            { value: "devotional-and-traditional-art", label: "Devotional & Traditional Art" },
+            { value: "customized-portraits", label: "Customized Portraits" },
+            { value: "other-art-forms", label: "Other Art Forms" },
+          ],
+        },
+      ];
+    }
+
+    if (isCrochetActive) {
+      const topLevelCrochet = crochetCategories
+        .filter((cat) => !cat.parent_id && cat.slug !== "hair-accessories")
+        .map((cat) => ({ value: cat.slug, label: cat.name }));
+
+      return [
+        { value: "all", label: "All Crochet Works" },
+        ...topLevelCrochet,
+        {
+          group: "🌸 Hair Accessories & Styles",
+          items: [
+            { value: "hair-accessories", label: "All Hair Accessories" },
+            { value: "scrunchies", label: "↳ Scrunchies", isSubItem: true },
+            { value: "headbands", label: "↳ Headbands & Hairbands", isSubItem: true },
+            { value: "hair-clips", label: "↳ Clips & Barrettes", isSubItem: true },
+            { value: "hair-bows", label: "↳ Hair Bows", isSubItem: true },
+            { value: "bun-covers", label: "↳ Bun Covers & Juda Nets", isSubItem: true },
+            { value: "bandanas", label: "↳ Bandanas & Kerchiefs", isSubItem: true },
+            { value: "floral-gajras", label: "↳ Floral Gajras", isSubItem: true },
+          ],
+        },
+      ];
+    }
+
+    if (isPipeCleanerActive) {
+      return [
+        { value: "all", label: "All Pipe Cleaner Works" },
+        ...(pipeCleanerCategories.length > 0
+          ? pipeCleanerCategories.map((cat) => ({ value: cat.slug, label: cat.name }))
+          : [
+              { value: "pipe-cleaner-flower-bouquets", label: "Flower Bouquets" },
+              { value: "pipe-cleaner-keychains-charms", label: "Keychains & Charms" },
+              { value: "pipe-cleaner-diyas-festive-decor", label: "Diyas & Festive Décor" },
+              { value: "pipe-cleaner-flower-pots-planters", label: "Flower Pots & Planters" },
+              { value: "pipe-cleaner-home-decor", label: "Home Décor" },
+              { value: "pipe-cleaner-wearable-accessories", label: "Wearable Accessories" },
+            ]),
+      ];
+    }
+
+    if (isArtActive) {
+      return [
+        { value: "all", label: "All Art Studio Works" },
+        ...artCategories.map((cat) => ({ value: cat.slug, label: cat.name })),
+      ];
+    }
+
+    return [{ value: "all", label: "All Categories" }];
+  }, [
+    isAllActive,
+    isCrochetActive,
+    isPipeCleanerActive,
+    isArtActive,
+    crochetCategories,
+    pipeCleanerCategories,
+    artCategories,
+  ]);
+
+  const availabilityEntries: StudioDropdownEntry[] = [
+    { value: "all", label: "Any Availability" },
+    { value: "ready_to_ship", label: "Ready to Ship" },
+    { value: "made_to_order", label: "Made to Order" },
+    { value: "one_of_a_kind", label: "One of a Kind" },
+    { value: "commission_only", label: "Commission Only" },
+  ];
+
+  const sortEntries: StudioDropdownEntry[] = [
+    { value: "newest", label: "Sort: Newest First" },
+    { value: "price_asc", label: "Price: Low to High" },
+    { value: "price_desc", label: "Price: High to Low" },
+  ];
 
   return (
     <div className="space-y-4 mb-10">
@@ -153,7 +297,7 @@ export function FilterToolbar({
         <div className="inline-flex p-1.5 rounded-full bg-brand-creamDark border border-brand-border self-start md:self-auto overflow-x-auto max-w-full">
           <button
             onClick={() => setDepartmentOrCraft(null, null)}
-            className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap ${
+            className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${
               isAllActive
                 ? "bg-brand-brown text-white shadow-xs"
                 : "text-brand-muted hover:text-brand-brown"
@@ -163,7 +307,7 @@ export function FilterToolbar({
           </button>
           <button
             onClick={() => setDepartmentOrCraft("crochet", null)}
-            className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap inline-flex items-center gap-1.5 ${
+            className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer ${
               isCrochetActive
                 ? "bg-crochet-primary text-white shadow-xs"
                 : "text-brand-muted hover:text-crochet-primary"
@@ -174,7 +318,7 @@ export function FilterToolbar({
           </button>
           <button
             onClick={() => setDepartmentOrCraft("pipecleaner", null)}
-            className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap inline-flex items-center gap-1.5 ${
+            className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer ${
               isPipeCleanerActive
                 ? "bg-[#D99A45] text-white shadow-xs"
                 : "text-brand-muted hover:text-[#D99A45]"
@@ -185,7 +329,7 @@ export function FilterToolbar({
           </button>
           <button
             onClick={() => setDepartmentOrCraft("art", null)}
-            className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap inline-flex items-center gap-1.5 ${
+            className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer ${
               isArtActive
                 ? "bg-art-primary text-white shadow-xs"
                 : "text-brand-muted hover:text-art-primary"
@@ -204,7 +348,7 @@ export function FilterToolbar({
               placeholder="Search flowers, portraits, bags..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 rounded-full border border-brand-border bg-white text-xs text-brand-brown placeholder:text-brand-muted/70 focus:outline-none focus:ring-1 focus:ring-brand-brown"
+              className="w-full pl-9 pr-4 py-2 rounded-full border border-brand-border bg-white text-xs text-brand-brown placeholder:text-brand-muted/70 focus:outline-none focus:ring-1 focus:ring-brand-brown shadow-xs"
             />
             <Search className="w-3.5 h-3.5 text-brand-muted absolute left-3 top-1/2 -translate-y-1/2" />
           </form>
@@ -226,169 +370,48 @@ export function FilterToolbar({
         } md:flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-brand-borderLight`}
       >
         <div className="flex flex-wrap items-center gap-2.5">
-          {/* Dynamic Categories Dropdown */}
-          <select
+          {/* Studio Category Dropdown */}
+          <StudioDropdown
             value={selectedCategoryValue}
-            onChange={(e) => updateParam("category", e.target.value)}
-            className="px-3 py-1.5 rounded-xl border border-brand-border bg-white text-xs text-brand-brown focus:outline-none"
-          >
-            {isAllActive && (
-              <>
-                <option value="all">All Categories</option>
+            onChange={(val) => updateParam("category", val)}
+            entries={categoryEntries}
+            placeholder={
+              isCrochetActive
+                ? "All Crochet Works"
+                : isPipeCleanerActive
+                ? "All Pipe Cleaner Works"
+                : isArtActive
+                ? "All Art Studio Works"
+                : "All Categories"
+            }
+            icon={<Tag className="w-3.5 h-3.5" />}
+          />
 
-                {/* Common Categories Across Crafts */}
-                <optgroup label="✨ Shared Across Crafts">
-                  <option value="keychains">Keychains & Charms (All Crafts)</option>
-                  <option value="bouquets">Flower Bouquets (Crochet & Pipe Cleaner)</option>
-                  <option value="home-decor">Home Décor (Crochet & Pipe Cleaner)</option>
-                  <option value="festive-decor">Festive & Sacred Décor</option>
-                  <option value="wearables">Wearable Accessories & Jewellery</option>
-                </optgroup>
-
-                {/* Crochet Corner */}
-                <optgroup label="🧶 Crochet Corner">
-                  <option value="mini-bags-and-phone-pouches">Mini Bags and Phone Pouches</option>
-                  <option value="hair-accessories">Hair Accessories (All Styles)</option>
-                  <option value="scrunchies">&nbsp;&nbsp;↳ Scrunchies</option>
-                  <option value="headbands">&nbsp;&nbsp;↳ Headbands & Hairbands</option>
-                  <option value="hair-clips">&nbsp;&nbsp;↳ Clips & Barrettes</option>
-                  <option value="hair-bows">&nbsp;&nbsp;↳ Hair Bows</option>
-                  <option value="bun-covers">&nbsp;&nbsp;↳ Bun Covers & Juda Nets</option>
-                  <option value="bandanas">&nbsp;&nbsp;↳ Bandanas & Kerchiefs</option>
-                  <option value="floral-gajras">&nbsp;&nbsp;↳ Floral Gajras</option>
-                  <option value="crochet-jewellery">Crochet Jewellery</option>
-                  <option value="mini-creations">Mini Creations</option>
-                  <option value="other-crochet-creations">Other Crochet Creations</option>
-                </optgroup>
-
-                {/* Pipe Cleaner Crafts */}
-                <optgroup label="✨ Pipe Cleaner Crafts">
-                  <option value="pipe-cleaner-flower-pots-planters">Flower Pots & Planters</option>
-                  <option value="pipe-cleaner-diyas-festive-decor">Diyas & Festive Décor</option>
-                  <option value="pipe-cleaner-wearable-accessories">Wearable Accessories</option>
-                </optgroup>
-
-                {/* Art Studio & Lippan */}
-                <optgroup label="🎨 Art Studio & Lippan">
-                  <option value="pencil-and-charcoal-portraits">Pencil and Charcoal Portraits</option>
-                  <option value="detailed-eye-sketches">Detailed Eye Sketches</option>
-                  <option value="paintings-and-illustrations">Paintings and Illustrations</option>
-                  <option value="mandala-art">Mandala Art</option>
-                  <option value="lippan-art">Lippan Art & Mirror Work</option>
-                  <option value="devotional-and-traditional-art">Devotional and Traditional Art</option>
-                  <option value="customized-portraits">Customized Portraits</option>
-                  <option value="other-art-forms">Other Art Forms</option>
-                </optgroup>
-              </>
-            )}
-
-            {isCrochetActive && (
-              <>
-                <option value="all">All Crochet Works</option>
-                {crochetCategories
-                  .filter((cat) => !cat.parent_id && cat.slug !== "hair-accessories")
-                  .map((cat) => (
-                    <option key={cat.id} value={cat.slug}>
-                      {cat.name}
-                    </option>
-                  ))}
-
-                <optgroup label="🌸 Hair Accessories & Styles">
-                  <option value="hair-accessories">Hair Accessories (All Styles)</option>
-                  <option value="scrunchies">&nbsp;&nbsp;↳ Scrunchies</option>
-                  <option value="headbands">&nbsp;&nbsp;↳ Headbands & Hairbands</option>
-                  <option value="hair-clips">&nbsp;&nbsp;↳ Clips & Barrettes</option>
-                  <option value="hair-bows">&nbsp;&nbsp;↳ Hair Bows</option>
-                  <option value="bun-covers">&nbsp;&nbsp;↳ Bun Covers & Juda Nets</option>
-                  <option value="bandanas">&nbsp;&nbsp;↳ Bandanas & Kerchiefs</option>
-                  <option value="floral-gajras">&nbsp;&nbsp;↳ Floral Gajras</option>
-                </optgroup>
-              </>
-            )}
-
-            {isPipeCleanerActive && (
-              <>
-                <option value="all">All Pipe Cleaner Works</option>
-                {pipeCleanerCategories.length > 0 ? (
-                  pipeCleanerCategories.map((cat) => (
-                    <option key={cat.id} value={cat.slug}>
-                      {cat.name}
-                    </option>
-                  ))
-                ) : (
-                  <>
-                    <option value="pipe-cleaner-flower-bouquets">Flower Bouquets</option>
-                    <option value="pipe-cleaner-keychains-charms">Keychains & Charms</option>
-                    <option value="pipe-cleaner-diyas-festive-decor">Diyas & Festive Décor</option>
-                    <option value="pipe-cleaner-flower-pots-planters">Flower Pots & Planters</option>
-                    <option value="pipe-cleaner-home-decor">Home Décor</option>
-                    <option value="pipe-cleaner-wearable-accessories">Wearable Accessories</option>
-                  </>
-                )}
-              </>
-            )}
-
-            {isArtActive && (
-              <>
-                <option value="all">All Art Studio Works</option>
-                {artCategories.map((cat) => (
-                  <option key={cat.id} value={cat.slug}>
-                    {cat.name}
-                  </option>
-                ))}
-              </>
-            )}
-          </select>
-
-          {/* Hair Accessories Style Dropdown in same toolbar format */}
-          {isHairCategoryActive && (
-            <select
-              value={currentCategory || "hair-accessories"}
-              onChange={(e) => updateParam("category", e.target.value)}
-              className="px-3 py-1.5 rounded-xl border border-brand-border bg-white text-xs text-brand-brown focus:outline-none shadow-xs cursor-pointer hover:border-crochet-primary transition-colors"
-            >
-              <option value="hair-accessories">All Hair Styles</option>
-              <option value="scrunchies">Scrunchies</option>
-              <option value="headbands">Headbands & Hairbands</option>
-              <option value="hair-clips">Clips & Barrettes</option>
-              <option value="hair-bows">Hair Bows</option>
-              <option value="bun-covers">Bun Covers & Juda Nets</option>
-              <option value="bandanas">Bandanas & Kerchiefs</option>
-              <option value="floral-gajras">Floral Gajras</option>
-            </select>
-          )}
-
-          {/* Availability Filter */}
-          <select
+          {/* Studio Availability Dropdown */}
+          <StudioDropdown
             value={currentAvailability || "all"}
-            onChange={(e) => updateParam("availability", e.target.value)}
-            className="px-3 py-1.5 rounded-xl border border-brand-border bg-white text-xs text-brand-brown focus:outline-none"
-          >
-            <option value="all">Any Availability</option>
-            <option value="ready_to_ship">Ready to Ship</option>
-            <option value="made_to_order">Made to Order</option>
-            <option value="one_of_a_kind">One of a Kind</option>
-            <option value="commission_only">Commission Only</option>
-          </select>
+            onChange={(val) => updateParam("availability", val)}
+            entries={availabilityEntries}
+            placeholder="Any Availability"
+            icon={<Clock className="w-3.5 h-3.5" />}
+          />
 
-          {/* Sort Order */}
-          <select
-            value={currentSort}
-            onChange={(e) => updateParam("sort", e.target.value)}
-            className="px-3 py-1.5 rounded-xl border border-brand-border bg-white text-xs text-brand-brown focus:outline-none"
-          >
-            <option value="newest">Sort: Newest First</option>
-            <option value="price_asc">Price: Low to High</option>
-            <option value="price_desc">Price: High to Low</option>
-          </select>
+          {/* Studio Sort Dropdown */}
+          <StudioDropdown
+            value={currentSort || "newest"}
+            onChange={(val) => updateParam("sort", val)}
+            entries={sortEntries}
+            placeholder="Sort: Newest First"
+            icon={<ArrowUpDown className="w-3.5 h-3.5" />}
+          />
 
           {/* Clear Filters */}
           {hasActiveFilters && (
             <button
               onClick={handleClearAll}
-              className="inline-flex items-center gap-1 text-xs text-brand-terracotta hover:underline px-2 py-1"
+              className="inline-flex items-center gap-1 text-xs text-brand-terracotta hover:underline px-2 py-1 cursor-pointer transition-colors"
             >
-              <X className="w-3 h-3" /> Clear all
+              <X className="w-3.5 h-3.5" /> Clear all
             </button>
           )}
         </div>
