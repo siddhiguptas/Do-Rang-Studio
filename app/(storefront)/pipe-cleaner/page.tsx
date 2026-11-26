@@ -14,16 +14,19 @@ export interface PipeCleanerPageProps {
 export default async function PipeCleanerPage({ searchParams }: PipeCleanerPageProps) {
   const selectedCategorySlug = searchParams.category;
 
-  // Retrieve products for pipe cleaner crafts
-  const result = await getFilteredProducts({
-    department: "pipecleaner",
-    categorySlug: selectedCategorySlug || undefined,
-    pageSize: 24,
-  });
+  // Retrieve products and dynamic categories for pipe cleaner crafts
+  const [categories, result] = await Promise.all([
+    getCategories("pipecleaner"),
+    getFilteredProducts({
+      department: "pipecleaner",
+      categorySlug: selectedCategorySlug || undefined,
+      pageSize: 24,
+    }),
+  ]);
 
-  // If filtered category returns empty, also fallback to general search
+  // If no category selected and department returns empty, fallback to general search
   let products = result.products;
-  if (products.length === 0) {
+  if (products.length === 0 && !selectedCategorySlug) {
     const fallback = await getFilteredProducts({
       searchQuery: "pipe cleaner",
       pageSize: 24,
@@ -33,12 +36,7 @@ export default async function PipeCleanerPage({ searchParams }: PipeCleanerPageP
 
   const subcategories = [
     { name: "All Pipe Cleaner", slug: "" },
-    { name: "Flower Bouquets", slug: "pipe-cleaner-flower-bouquets" },
-    { name: "Keychains & Charms", slug: "pipe-cleaner-keychains-charms" },
-    { name: "Diyas & Festive Décor", slug: "diyas-festive-decor" },
-    { name: "Flower Pots & Planters", slug: "flower-pots-planters" },
-    { name: "Home Décor", slug: "pipe-cleaner-home-decor" },
-    { name: "Wearable Accessories", slug: "wearable-accessories" },
+    ...categories.map((c) => ({ name: c.name, slug: c.slug })),
   ];
 
   return (

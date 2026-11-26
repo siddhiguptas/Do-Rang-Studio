@@ -208,6 +208,10 @@ export async function getFilteredProducts(
         ? ["crochet-flowers-and-bouquets", "pipe-cleaner-flower-bouquets"]
         : ["pipe-cleaner-flower-bouquets"],
 
+      // Flower Pots & Planters
+      "flower-pots-planters": ["pipe-cleaner-flower-pots-planters"],
+      "pipe-cleaner-flower-pots-planters": ["pipe-cleaner-flower-pots-planters"],
+
       // Festive & Traditional Decor
       "festive-decor": [
         "pipe-cleaner-diyas-festive-decor",
@@ -254,6 +258,20 @@ export async function getFilteredProducts(
 
     if (matchedCats && matchedCats.length > 0) {
       categoryIds = matchedCats.map((c) => c.id);
+    } else {
+      // Also match by category title in case human-readable title was provided
+      const normalizedTitle = categorySlug.replace(/-/g, " ").trim();
+      const { data: nameMatched } = await supabase
+        .from("categories")
+        .select("id")
+        .ilike("name", `%${normalizedTitle}%`);
+
+      if (nameMatched && nameMatched.length > 0) {
+        categoryIds = nameMatched.map((c) => c.id);
+      } else {
+        // Explicit category requested was not found: ensure 0 products returned rather than unconstrained
+        categoryIds = ["00000000-0000-0000-0000-000000000000"];
+      }
     }
   }
 

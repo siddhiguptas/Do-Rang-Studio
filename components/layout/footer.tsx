@@ -175,11 +175,6 @@ export function Footer() {
                   Handmade Care Guide & Preservation
                 </Link>
               </li>
-              <li>
-                <Link href="/admin" className="hover:text-brand-brown transition-colors">
-                  Studio Owner Desk
-                </Link>
-              </li>
             </ul>
           </div>
 

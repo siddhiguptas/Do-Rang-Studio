@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Palette } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export function ArtShowcase() {
   const artMediums = [
@@ -11,6 +11,7 @@ export function ArtShowcase() {
       description: "Expressive monochrome portraiture capturing the soul and likeness on heavy archival Fabriano paper.",
       image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQmt_FG7YlR7Dnd1UI84BOj_ICNNtLhYakY-ee5hItuNQ&s=10",
       tag: "Fine Hand-Drawn",
+      slug: "pencil-and-charcoal-portraits",
     },
     {
       title: "Traditional Lippan Art & Mirrors",
@@ -18,6 +19,7 @@ export function ArtShowcase() {
       description: "Authentic mud relief patterns adorned with shimmering diamond glass mirrors that reflect natural ambient light.",
       image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvbAZE3LvyJ8Sjbd8vo7hqJ7o3RFnEcc4agfkbqYChFw&s=10",
       tag: "Mud & Mirror Art",
+      slug: "lippan-art",
     },
     {
       title: "Sacred Pichwai & Devotional Art",
@@ -25,6 +27,7 @@ export function ArtShowcase() {
       description: "Intricately detailed devotional paintings of Shrinathji, sacred Kamdhenu cows, and festive lotus motifs.",
       image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREGK0z0K7xZbvtoAr4BuduJHYQWIsFcRwoIee-HCfWlg&s=10",
       tag: "Traditional Art",
+      slug: "devotional-and-traditional-art",
     },
     {
       title: "Intricate Sacred Mandalas",
@@ -32,6 +35,7 @@ export function ArtShowcase() {
       description: "Hand-inked symmetry and layered concentric rings drawn with fine technical pigment pens.",
       image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1CnGLItVUU3OfQkTt7j4PSAhd3teAW3No1HZIe4O_yA&s=10",
       tag: "Meditative Ink",
+      slug: "mandala-art",
     },
   ];
 
@@ -57,7 +61,7 @@ export function ArtShowcase() {
               key={item.title}
               className="group rounded-3xl bg-brand-creamLight border border-art-border overflow-hidden shadow-soft hover:shadow-hover transition-all duration-300 flex flex-col"
             >
-              <div className="aspect-[4/3] bg-brand-creamDark overflow-hidden relative">
+              <Link href={`/art?category=${item.slug}`} className="aspect-[4/3] bg-brand-creamDark overflow-hidden relative block">
                 <img
                   src={item.image}
                   alt={item.title}
@@ -68,16 +72,18 @@ export function ArtShowcase() {
                 <span className="absolute top-3 left-3 text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full bg-brand-brown text-white shadow-xs">
                   {item.tag}
                 </span>
-              </div>
+              </Link>
 
               <div className="p-6 flex-1 flex flex-col justify-between">
                 <div>
                   <span className="text-[11px] font-medium text-brand-terracotta uppercase tracking-wider block mb-1">
                     {item.subtitle}
                   </span>
-                  <h3 className="font-serif text-xl font-bold text-brand-brown group-hover:text-brand-terracotta transition-colors">
-                    {item.title}
-                  </h3>
+                  <Link href={`/art?category=${item.slug}`}>
+                    <h3 className="font-serif text-xl font-bold text-brand-brown group-hover:text-brand-terracotta transition-colors">
+                      {item.title}
+                    </h3>
+                  </Link>
                   <p className="text-xs text-brand-muted mt-2 leading-relaxed">
                     {item.description}
                   </p>
@@ -85,13 +91,13 @@ export function ArtShowcase() {
 
                 <div className="mt-6 pt-4 border-t border-brand-borderLight flex items-center justify-between">
                   <Link
-                    href="/commissions?dept=art"
+                    href={`/commissions?dept=art`}
                     className="text-xs font-semibold text-brand-terracotta hover:underline"
                   >
                     Commission this style →
                   </Link>
                   <Link
-                    href="/art"
+                    href={`/art?category=${item.slug}`}
                     className="text-xs font-medium text-brand-muted hover:text-brand-brown"
                   >
                     View gallery

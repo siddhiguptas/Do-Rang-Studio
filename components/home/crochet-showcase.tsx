@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export function CrochetShowcase() {
   const categories = [
@@ -10,24 +10,28 @@ export function CrochetShowcase() {
       description: "Tulips, sunflowers, lavender & roses hand-wrapped with floral wire.",
       image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZtji2BP1kuMmyM4dPNXEoBObyDBRqvPbx3IfQyV7dEg&s=10",
       count: "Bouquets & Stems",
+      slug: "crochet-flowers-and-bouquets",
     },
     {
       title: "Charming Bags & Pouches",
       description: "Daisy granny square sling bags and padded phone pouches.",
       image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQX9rvHw2xgnyFmSfhRzNsaX8LaXdGu7JNfW82Xu147XQ&s=10",
       count: "Wearable Crafts",
+      slug: "mini-bags-and-phone-pouches",
     },
     {
       title: "Hair Accessories & Jewellery",
       description: "Handmade floral hair clips, ruffled scrunchies and earrings.",
       image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQa0MB7gWWxADEQV8cDkCYRRWxk5Gj6kd61_EDJcn7xiA&s=10",
       count: "Daily Delights",
+      slug: "hair-accessories",
     },
     {
       title: "Plush Amigurumi & Charms",
       description: "Handmade miniature companion keychains and keepsakes.",
       image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMsLnqTt0Hly6lpCssj_uZ2Q3FIDoWbvJHqI7YUzM99w&s=10",
       count: "Little Companions",
+      slug: "keychains-and-charms",
     },
   ];
 
@@ -47,10 +51,10 @@ export function CrochetShowcase() {
       />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {categories.map((cat, index) => (
+        {categories.map((cat) => (
           <Link
             key={cat.title}
-            href={`/crochet?category=${encodeURIComponent(cat.title)}`}
+            href={`/crochet?category=${cat.slug}`}
             className="group rounded-3xl bg-brand-creamLight border border-crochet-border/80 overflow-hidden shadow-soft hover:shadow-hover transition-all duration-300 flex flex-col"
           >
             <div className="aspect-[4/3] bg-brand-creamDark overflow-hidden relative">
