@@ -133,7 +133,11 @@ export async function getCategories(department?: DepartmentType): Promise<Catego
       }
       return DEFAULT_PIPE_CLEANER_CATEGORIES;
     }
-    query = query.eq("department", department);
+    } else if (department === "crochet") {
+      query = query.eq("department", "crochet").neq("slug", "pipe-cleaner-crafts");
+    } else {
+      query = query.eq("department", department);
+    }
   }
 
   const { data, error } = await query;
@@ -204,7 +208,11 @@ export async function getFilteredProducts(
     } else if (department === "crochet") {
       query = query.eq("department", "crochet").not("name", "ilike", "%pipe cleaner%");
     } else {
+      } else if (department === "crochet") {
+      query = query.eq("department", "crochet").neq("slug", "pipe-cleaner-crafts");
+    } else {
       query = query.eq("department", department);
+    }
     }
   }
 

@@ -64,8 +64,10 @@ export default async function CrochetCornerPage({ searchParams }: CrochetPagePro
             All Crochet Works
           </Link>
 
-          {categories.map((cat) => {
-            const isSelected = selectedCategorySlug === cat.slug;
+          {categories
+            .filter((cat) => !cat.slug.includes("pipe-cleaner"))
+            .map((cat) => {
+              const isSelected = selectedCategorySlug === cat.slug;
             return (
               <Link
                 key={cat.id}
