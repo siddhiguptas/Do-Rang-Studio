@@ -16,12 +16,12 @@ export default async function PipeCleanerPage({ searchParams }: PipeCleanerPageP
 
   // Retrieve products for pipe cleaner crafts
   const result = await getFilteredProducts({
-    department: "crochet",
-    categorySlug: selectedCategorySlug || "pipe-cleaner-crafts",
+    department: "pipecleaner",
+    categorySlug: selectedCategorySlug || undefined,
     pageSize: 24,
   });
 
-  // If filtered category returns empty (e.g. subcategory filter), also fallback to general search
+  // If filtered category returns empty, also fallback to general search
   let products = result.products;
   if (products.length === 0) {
     const fallback = await getFilteredProducts({
@@ -32,11 +32,13 @@ export default async function PipeCleanerPage({ searchParams }: PipeCleanerPageP
   }
 
   const subcategories = [
-    { name: "All Pipe Cleaner Crafts", slug: "pipe-cleaner-crafts" },
-    { name: "Velvety Bouquets & Tulips", slug: "velvety-bouquets" },
-    { name: "Mini Flower Pots & Desk Blooms", slug: "desk-blooms" },
-    { name: "Cute Animal Figurines", slug: "animal-figurines" },
-    { name: "Custom Hampers & Decor", slug: "custom-hampers" },
+    { name: "All Pipe Cleaner", slug: "" },
+    { name: "Flower Bouquets", slug: "pipe-cleaner-flower-bouquets" },
+    { name: "Keychains & Charms", slug: "pipe-cleaner-keychains-charms" },
+    { name: "Diyas & Festive Décor", slug: "diyas-festive-decor" },
+    { name: "Flower Pots & Planters", slug: "flower-pots-planters" },
+    { name: "Home Décor", slug: "pipe-cleaner-home-decor" },
+    { name: "Wearable Accessories", slug: "wearable-accessories" },
   ];
 
   return (

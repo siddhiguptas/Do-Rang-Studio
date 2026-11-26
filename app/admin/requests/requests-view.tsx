@@ -41,7 +41,7 @@ export function RequestsView({
   initialRequests: CommissionWithImages[];
 }) {
   const [requests, setRequests] = useState(initialRequests);
-  const [selectedDept, setSelectedDept] = useState<"all" | "crochet" | "art">("all");
+  const [selectedDept, setSelectedDept] = useState<"all" | "crochet" | "pipecleaner" | "art">("all");
   const [notesState, setNotesState] = useState<Record<string, string>>(() => {
     const map: Record<string, string> = {};
     initialRequests.forEach((r) => {
@@ -107,7 +107,7 @@ export function RequestsView({
       </div>
 
       {/* Tabs */}
-      <div className="flex items-center gap-2 text-xs">
+      <div className="flex flex-wrap items-center gap-2 text-xs">
         <button
           type="button"
           onClick={() => setSelectedDept("all")}
@@ -129,7 +129,19 @@ export function RequestsView({
           }`}
         >
           <Flower2 className="w-3.5 h-3.5" />
-          <span>Crochet & Crafts</span>
+          <span>Crochet ({requests.filter((r) => r.department === "crochet" && !r.description.toLowerCase().includes("pipe cleaner")).length})</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setSelectedDept("pipecleaner")}
+          className={`px-4 py-2 rounded-full font-semibold transition-colors inline-flex items-center gap-1.5 ${
+            selectedDept === "pipecleaner"
+              ? "bg-[#D99A45] text-white shadow-xs"
+              : "bg-white text-brand-muted hover:text-[#D99A45] border border-brand-sand"
+          }`}
+        >
+          <Sparkles className="w-3.5 h-3.5" />
+          <span>Pipe Cleaner ({requests.filter((r) => r.department === "pipecleaner" || r.description.toLowerCase().includes("pipe cleaner")).length})</span>
         </button>
         <button
           type="button"
@@ -141,7 +153,7 @@ export function RequestsView({
           }`}
         >
           <Palette className="w-3.5 h-3.5" />
-          <span>Art Studio & Lippan</span>
+          <span>Art Studio ({requests.filter((r) => r.department === "art").length})</span>
         </button>
       </div>
 
@@ -175,14 +187,14 @@ export function RequestsView({
                     <div className="flex items-center gap-2">
                       <span
                         className={`text-xs font-semibold px-2.5 py-1 rounded-full inline-flex items-center gap-1.5 ${
-                          req.description.toLowerCase().includes("pipe cleaner")
+                          req.department === "pipecleaner" || req.description.toLowerCase().includes("pipe cleaner")
                             ? "bg-[#FDF8EE] text-[#B3741E] border border-[#D99A45]/30"
                             : req.department === "crochet"
                             ? "bg-crochet-light text-crochet-primary"
                             : "bg-art-light text-art-primary"
                         }`}
                       >
-                        {req.description.toLowerCase().includes("pipe cleaner") ? (
+                        {req.department === "pipecleaner" || req.description.toLowerCase().includes("pipe cleaner") ? (
                           <>
                             <Sparkles className="w-3 h-3 text-[#B3741E]" />
                             <span>Pipe Cleaner Craft</span>

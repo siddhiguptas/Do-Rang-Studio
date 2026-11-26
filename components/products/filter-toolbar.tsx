@@ -64,7 +64,7 @@ export function FilterToolbar({
     router.push(`/shop?${params.toString()}`);
   };
 
-  const isPipeCleanerActive = currentCategory === "pipe-cleaner-crafts";
+  const isPipeCleanerActive = currentDepartment === "pipecleaner" || currentCategory === "pipe-cleaner-crafts";
   const isCrochetActive = currentDepartment === "crochet" && !isPipeCleanerActive;
   const isArtActive = currentDepartment === "art";
   const isAllActive = !currentDepartment && !isPipeCleanerActive;
@@ -101,7 +101,7 @@ export function FilterToolbar({
             <span>Crochet Corner</span>
           </button>
           <button
-            onClick={() => setDepartmentOrCraft(null, "pipe-cleaner-crafts")}
+            onClick={() => setDepartmentOrCraft("pipecleaner", null)}
             className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap inline-flex items-center gap-1.5 ${
               isPipeCleanerActive
                 ? "bg-[#D99A45] text-white shadow-xs"

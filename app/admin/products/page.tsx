@@ -15,6 +15,7 @@ export default async function AdminProductsPage({
 
   const isPipeCleanerProduct = (p: (typeof allProducts)[0]) =>
     Boolean(
+      p.department === "pipecleaner" ||
       p.categories?.name.toLowerCase().includes("pipe cleaner") ||
       p.name.toLowerCase().includes("pipe cleaner")
     );
@@ -29,7 +30,7 @@ export default async function AdminProductsPage({
   const products =
     selectedDept === "all"
       ? allProducts
-      : selectedDept === "pipe-cleaner"
+      : selectedDept === "pipecleaner" || selectedDept === "pipe-cleaner"
       ? pipeCleanerProducts
       : selectedDept === "crochet"
       ? crochetOnlyProducts
@@ -85,9 +86,9 @@ export default async function AdminProductsPage({
           <span>Crochet Corner ({crochetOnlyProducts.length})</span>
         </Link>
         <Link
-          href="/admin/products?dept=pipe-cleaner"
+          href="/admin/products?dept=pipecleaner"
           className={`px-4 py-2 rounded-full font-semibold transition-colors inline-flex items-center gap-1.5 ${
-            selectedDept === "pipe-cleaner"
+            selectedDept === "pipecleaner" || selectedDept === "pipe-cleaner"
               ? "bg-[#D99A45] text-white shadow-xs"
               : "bg-white text-brand-muted hover:text-[#D99A45] border border-brand-sand"
           }`}

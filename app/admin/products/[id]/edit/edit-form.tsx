@@ -364,8 +364,9 @@ export function ProductEditForm({
                 onChange={(e) => setDepartment(e.target.value as DepartmentType)}
                 className="w-full px-4 py-3 rounded-xl border border-brand-sand text-sm bg-white"
               >
-                <option value="crochet">Crochet & Pipe Cleaner Crafts</option>
-                <option value="art">Art Studio & Lippan Art</option>
+                <option value="crochet">Crochet Creations (Mummy)</option>
+                <option value="pipecleaner">Pipe Cleaner Crafts (Mummy)</option>
+                <option value="art">Art Studio & Lippan Art (Beti)</option>
                 <option value="other">Other Studio Creations</option>
               </select>
             </div>

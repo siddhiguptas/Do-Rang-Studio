@@ -101,7 +101,13 @@ export async function submitCommissionRequest(
   // 4. Build courteous pre-filled WhatsApp message
   let msg = `🎨 *CUSTOM COMMISSION INQUIRY — DO RANG STUDIO* 🌸\n\n`;
   msg += `Hello! I would like to inquire about a custom commission:\n\n`;
-  msg += `• *Department:* ${department === "crochet" ? "Crochet Corner" : "Art Studio"}\n`;
+  const deptLabel =
+    department === "crochet"
+      ? "Crochet Corner"
+      : department === "pipecleaner"
+      ? "Pipe Cleaner Crafts"
+      : "Art Studio & Lippan Art";
+  msg += `• *Department:* ${deptLabel}\n`;
   msg += `• *My Name:* ${customer_name}\n`;
   msg += `• *Phone:* ${customer_phone}\n`;
   if (budget) msg += `• *Approximate Budget:* ${budget}\n`;

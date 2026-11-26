@@ -34,7 +34,7 @@ export function CategoryManager({
   const router = useRouter();
 
   const [categories, setCategories] = useState(initialCategories);
-  const [selectedDept, setSelectedDept] = useState<"all" | "crochet" | "art">("all");
+  const [selectedDept, setSelectedDept] = useState<"all" | "crochet" | "pipecleaner" | "art">("all");
 
   // Modal State
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -184,7 +184,7 @@ export function CategoryManager({
       </div>
 
       {/* Tabs */}
-      <div className="flex items-center gap-2 text-xs">
+      <div className="flex flex-wrap items-center gap-2 text-xs">
         <button
           type="button"
           onClick={() => setSelectedDept("all")}
@@ -206,7 +206,19 @@ export function CategoryManager({
           }`}
         >
           <Flower2 className="w-3.5 h-3.5" />
-          <span>Crochet & Crafts</span>
+          <span>Crochet ({categories.filter((c) => c.department === "crochet").length})</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setSelectedDept("pipecleaner")}
+          className={`px-4 py-2 rounded-full font-semibold transition-colors inline-flex items-center gap-1.5 ${
+            selectedDept === "pipecleaner"
+              ? "bg-[#D99A45] text-white shadow-xs"
+              : "bg-white text-brand-muted hover:text-[#D99A45] border border-brand-sand"
+          }`}
+        >
+          <Sparkles className="w-3.5 h-3.5" />
+          <span>Pipe Cleaner ({categories.filter((c) => c.department === "pipecleaner").length})</span>
         </button>
         <button
           type="button"
@@ -218,7 +230,7 @@ export function CategoryManager({
           }`}
         >
           <Palette className="w-3.5 h-3.5" />
-          <span>Art Studio & Lippan</span>
+          <span>Art Studio ({categories.filter((c) => c.department === "art").length})</span>
         </button>
       </div>
 
@@ -237,6 +249,8 @@ export function CategoryManager({
                   className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full inline-flex items-center gap-1 ${
                     cat.department === "crochet"
                       ? "bg-crochet-light text-crochet-primary"
+                      : cat.department === "pipecleaner"
+                      ? "bg-brand-yellow/30 text-[#A07931]"
                       : "bg-art-light text-art-primary"
                   }`}
                 >
@@ -244,6 +258,11 @@ export function CategoryManager({
                     <>
                       <Flower2 className="w-3 h-3" />
                       <span>Crochet</span>
+                    </>
+                  ) : cat.department === "pipecleaner" ? (
+                    <>
+                      <Sparkles className="w-3 h-3" />
+                      <span>Pipe Cleaner</span>
                     </>
                   ) : (
                     <>
@@ -361,8 +380,9 @@ export function CategoryManager({
                 onChange={(e) => setDepartment(e.target.value as DepartmentType)}
                 className="w-full px-3.5 py-2.5 rounded-xl border border-brand-sand text-sm bg-white"
               >
-                <option value="crochet">Crochet & Pipe Cleaner Crafts</option>
-                <option value="art">Art Studio & Lippan Art</option>
+                <option value="crochet">Crochet Corner (Mummy)</option>
+                <option value="pipecleaner">Pipe Cleaner Crafts (Mummy)</option>
+                <option value="art">Art Studio & Lippan Art (Beti)</option>
                 <option value="other">Other Studio Section</option>
               </select>
             </div>

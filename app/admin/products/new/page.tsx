@@ -14,12 +14,14 @@ export default async function NewProductPage({
   const initialDept: DepartmentType | undefined =
     searchParams.dept === "art"
       ? "art"
+      : searchParams.dept === "pipecleaner"
+      ? "pipecleaner"
       : searchParams.dept === "crochet"
       ? "crochet"
       : undefined;
 
   const initialType: "crochet" | "art" | "pipecleaner" | "other" | undefined =
-    searchParams.type === "pipecleaner"
+    searchParams.type === "pipecleaner" || initialDept === "pipecleaner"
       ? "pipecleaner"
       : initialDept === "art"
       ? "art"

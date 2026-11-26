@@ -14,14 +14,14 @@ const productSchema = z.object({
   name: z.string().min(3).max(120),
   description: z.string().min(10),
   price: z.coerce.number().min(0),
-  department: z.enum(["crochet", "art", "other"]),
+  department: z.enum(["crochet", "pipecleaner", "art", "other"]),
   availability: productAvailabilitySchema.default("made_to_order"),
 });
 
 const commissionFormSchema = z.object({
   customer_name: z.string().min(2),
   customer_phone: z.string().min(10),
-  department: z.enum(["crochet", "art", "other"]),
+  department: z.enum(["crochet", "pipecleaner", "art", "other"]),
   description: z.string().min(10),
 });
 

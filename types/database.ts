@@ -13,7 +13,7 @@ export type Json =
   | { [key: string]: Json | undefined }
   | Json[];
 
-export type DepartmentType = "crochet" | "art" | "other";
+export type DepartmentType = "crochet" | "pipecleaner" | "art" | "other";
 
 export type ProductAvailability =
   | "ready_to_ship"

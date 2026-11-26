@@ -2,13 +2,14 @@
 
 import { createClient } from "@/lib/supabase/server";
 import { revalidatePath } from "next/cache";
+import { DepartmentType } from "@/types";
 
 export type CommissionWithImages = {
   id: string;
   customer_name: string;
   customer_phone: string;
   customer_email: string | null;
-  department: "crochet" | "art" | "other";
+  department: DepartmentType;
   description: string;
   preferred_colors: string | null;
   budget: string | null;

@@ -21,6 +21,87 @@ export interface PaginatedProductsResult {
   totalPages: number;
 }
 
+export const DEFAULT_PIPE_CLEANER_CATEGORIES: Category[] = [
+  {
+    id: "pc-cat-1",
+    name: "Flower Bouquets",
+    slug: "pipe-cleaner-flower-bouquets",
+    department: "pipecleaner",
+    description: "Velvety fuzzy chenille bouquets, everlasting tulips, sunflowers, and customized floral bunches.",
+    parent_id: null,
+    cover_image: null,
+    sort_order: 1,
+    is_active: true,
+    created_at: "2024-01-01T00:00:00Z",
+    updated_at: "2024-01-01T00:00:00Z",
+  },
+  {
+    id: "pc-cat-2",
+    name: "Keychains & Charms",
+    slug: "pipe-cleaner-keychains-charms",
+    department: "pipecleaner",
+    description: "Adorable fuzzy bag charms, bendable miniature characters, and cheerful pocket keepsakes.",
+    parent_id: null,
+    cover_image: null,
+    sort_order: 2,
+    is_active: true,
+    created_at: "2024-01-01T00:00:00Z",
+    updated_at: "2024-01-01T00:00:00Z",
+  },
+  {
+    id: "pc-cat-3",
+    name: "Diyas & Festive Décor",
+    slug: "diyas-festive-decor",
+    department: "pipecleaner",
+    description: "Handcrafted chenille diyas, Diwali floral rangolis, pooja thali decor, and holiday ornaments.",
+    parent_id: null,
+    cover_image: null,
+    sort_order: 3,
+    is_active: true,
+    created_at: "2024-01-01T00:00:00Z",
+    updated_at: "2024-01-01T00:00:00Z",
+  },
+  {
+    id: "pc-cat-4",
+    name: "Flower Pots & Planters",
+    slug: "flower-pots-planters",
+    department: "pipecleaner",
+    description: "Mini potted desk flowers, tabletop potted daisies, and velvety botanical desk companions.",
+    parent_id: null,
+    cover_image: null,
+    sort_order: 4,
+    is_active: true,
+    created_at: "2024-01-01T00:00:00Z",
+    updated_at: "2024-01-01T00:00:00Z",
+  },
+  {
+    id: "pc-cat-5",
+    name: "Home Décor",
+    slug: "pipe-cleaner-home-decor",
+    department: "pipecleaner",
+    description: "Chenille wall displays, floral framed art, aesthetic tabletop centerpieces, and festival decor.",
+    parent_id: null,
+    cover_image: null,
+    sort_order: 5,
+    is_active: true,
+    created_at: "2024-01-01T00:00:00Z",
+    updated_at: "2024-01-01T00:00:00Z",
+  },
+  {
+    id: "pc-cat-6",
+    name: "Wearable Accessories",
+    slug: "wearable-accessories",
+    department: "pipecleaner",
+    description: "Whimsical fuzzy hair clips, floral headbands, craft brooches, and wearable petal rings.",
+    parent_id: null,
+    cover_image: null,
+    sort_order: 6,
+    is_active: true,
+    created_at: "2024-01-01T00:00:00Z",
+    updated_at: "2024-01-01T00:00:00Z",
+  },
+];
+
 /**
  * Fetches all active categories, optionally filtered by department
  */
@@ -34,6 +115,24 @@ export async function getCategories(department?: DepartmentType): Promise<Catego
     .order("sort_order", { ascending: true });
 
   if (department) {
+    if (department === "pipecleaner") {
+      // Try to query pipecleaner department
+      try {
+        const { data, error } = await supabase
+          .from("categories")
+          .select("*")
+          .eq("is_active", true)
+          .eq("department", "pipecleaner")
+          .order("sort_order", { ascending: true });
+
+        if (!error && data && data.length > 0) {
+          return data;
+        }
+      } catch {
+        // Fallback below
+      }
+      return DEFAULT_PIPE_CLEANER_CATEGORIES;
+    }
     query = query.eq("department", department);
   }
 
@@ -43,7 +142,13 @@ export async function getCategories(department?: DepartmentType): Promise<Catego
     return [];
   }
 
-  return data || [];
+  const result = data || [];
+  // If requesting all categories and no pipecleaner in DB yet, append defaults
+  if (!department && !result.some((c) => c.department === "pipecleaner")) {
+    return [...result, ...DEFAULT_PIPE_CLEANER_CATEGORIES];
+  }
+
+  return result;
 }
 
 /**
@@ -94,7 +199,13 @@ export async function getFilteredProducts(
     .eq("is_published", true);
 
   if (department) {
-    query = query.eq("department", department);
+    if (department === "pipecleaner") {
+      query = query.or("department.eq.pipecleaner,name.ilike.%pipe cleaner%,description.ilike.%pipe cleaner%");
+    } else if (department === "crochet") {
+      query = query.eq("department", "crochet").not("name", "ilike", "%pipe cleaner%");
+    } else {
+      query = query.eq("department", department);
+    }
   }
 
   if (categoryId) {

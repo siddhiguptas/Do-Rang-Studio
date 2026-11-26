@@ -26,10 +26,12 @@ export type UpdatePasswordValues = z.infer<typeof updatePasswordSchema>;
 // ==============================================================================
 // CATEGORY SCHEMAS
 // ==============================================================================
+export const departmentEnum = z.enum(["crochet", "pipecleaner", "art", "other"]);
+
 export const categorySchema = z.object({
   name: z.string().min(2, "Category name must be at least 2 characters").max(60),
   slug: z.string().min(2).max(70).regex(/^[a-z0-9-]+$/, "Slug can only contain lowercase letters, numbers, and hyphens"),
-  department: z.enum(["crochet", "art", "other"]),
+  department: departmentEnum,
   description: z.string().max(300).optional().nullable(),
   parent_id: z.string().uuid().optional().nullable(),
   cover_image: z.string().url("Must be a valid URL").optional().nullable(),
@@ -65,7 +67,7 @@ export const productSchema = z.object({
   price: z.coerce.number().min(0, "Price must be a positive number"),
   original_price: z.coerce.number().min(0).optional().nullable(),
   category_id: z.string().uuid("Please select a category").optional().nullable(),
-  department: z.enum(["crochet", "art", "other"]),
+  department: departmentEnum,
   creator_label: z.string().max(60).optional().nullable(),
   availability: productAvailabilitySchema.default("made_to_order"),
   stock_quantity: z.coerce.number().int().min(0).optional().nullable(),
@@ -116,7 +118,7 @@ export const commissionFormSchema = z.object({
   customer_name: z.string().min(2, "Please enter your name"),
   customer_phone: z.string().min(10, "Please enter a valid phone number (at least 10 digits)"),
   customer_email: z.string().email("Invalid email").optional().or(z.literal("")),
-  department: z.enum(["crochet", "art", "other"]),
+  department: departmentEnum,
   creation_type: z.string().max(120).optional().nullable(),
   description: z.string().min(10, "Please describe your vision in at least 10 characters"),
   preferred_colors: z.string().max(200).optional().nullable(),

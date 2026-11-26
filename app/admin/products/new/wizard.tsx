@@ -71,7 +71,9 @@ export function AddProductWizard({
   const department: DepartmentType =
     creationType === "art"
       ? "art"
-      : creationType === "crochet" || creationType === "pipecleaner"
+      : creationType === "pipecleaner"
+      ? "pipecleaner"
+      : creationType === "crochet"
       ? "crochet"
       : "other";
 

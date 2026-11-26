@@ -3,6 +3,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { revalidatePath } from "next/cache";
 import { DepartmentType } from "@/types";
+import { DEFAULT_PIPE_CLEANER_CATEGORIES } from "@/features/products/queries";
 
 export type AdminCategory = {
   id: string;
@@ -75,10 +76,20 @@ export async function getAllCategoriesAdmin(): Promise<AdminCategory[]> {
     }
   }
 
-  return categories.map((c) => ({
+  const result: AdminCategory[] = categories.map((c) => ({
     ...c,
     product_count: counts[c.id] || 0,
   }));
+
+  if (!result.some((c) => c.department === "pipecleaner")) {
+    const pcDefaults: AdminCategory[] = DEFAULT_PIPE_CLEANER_CATEGORIES.map((pc) => ({
+      ...pc,
+      product_count: 0,
+    }));
+    return [...result, ...pcDefaults];
+  }
+
+  return result;
 }
 
 export async function createCategory(payload: CategoryPayload) {
@@ -109,6 +120,7 @@ export async function createCategory(payload: CategoryPayload) {
   revalidatePath("/admin/categories");
   revalidatePath("/shop");
   revalidatePath("/crochet");
+  revalidatePath("/pipe-cleaner");
   revalidatePath("/art");
 
   return { success: true, categoryId: data?.id };
@@ -139,6 +151,7 @@ export async function updateCategory(id: string, payload: CategoryPayload) {
   revalidatePath("/admin/categories");
   revalidatePath("/shop");
   revalidatePath("/crochet");
+  revalidatePath("/pipe-cleaner");
   revalidatePath("/art");
 
   return { success: true };
@@ -158,6 +171,7 @@ export async function deleteCategory(id: string) {
   revalidatePath("/admin/categories");
   revalidatePath("/shop");
   revalidatePath("/crochet");
+  revalidatePath("/pipe-cleaner");
   revalidatePath("/art");
 
   return { success: true };
@@ -178,6 +192,7 @@ export async function toggleCategoryActive(id: string, is_active: boolean) {
   revalidatePath("/admin/categories");
   revalidatePath("/shop");
   revalidatePath("/crochet");
+  revalidatePath("/pipe-cleaner");
   revalidatePath("/art");
 
   return { success: true };

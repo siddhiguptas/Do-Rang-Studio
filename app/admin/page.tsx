@@ -151,7 +151,7 @@ export default async function AdminDashboardPage() {
 
           {/* Add Pipe Cleaner Craft */}
           <Link
-            href="/admin/products/new?type=pipecleaner"
+            href="/admin/products/new?dept=pipecleaner"
             className="p-5 rounded-3xl bg-white border-2 border-[#D99A45]/30 hover:border-[#D99A45] transition-all group flex items-start gap-4 shadow-soft"
           >
             <div className="w-12 h-12 rounded-2xl bg-[#FDF8EE] flex items-center justify-center text-[#B3741E] flex-shrink-0">
@@ -373,7 +373,7 @@ export default async function AdminDashboardPage() {
                   <div>
                     <span className="font-bold text-brand-brown block">
                       {c.customer_name} (
-                      {c.department === "crochet" ? "Crochet" : "Art"})
+                      {c.department === "crochet" ? "Crochet" : c.department === "pipecleaner" ? "Pipe Cleaner" : "Art"})
                     </span>
                     <span className="text-[11px] text-brand-muted line-clamp-1">
                       {c.description}

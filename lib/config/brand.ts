@@ -13,13 +13,23 @@ export const BRAND_CONFIG = {
   departments: {
     crochet: {
       id: "crochet",
-      name: "Crochet & Pipe Cleaner Crafts",
-      makerTitle: "Mother's Crochet & Craft Studio",
-      makerRole: "The Mother (Mummy) — Yarn Artisan, Pipe Cleaner Craftsman & Knitter",
-      description: "Everlasting crochet & pipe cleaner bouquets, fuzzy tulip pots, whimsical phone bags, floral hair accessories, and cozy knit creations crafted loop by loop with motherly care.",
+      name: "Crochet Corner",
+      makerTitle: "Mother's Crochet Studio",
+      makerRole: "The Mother (Mummy) — Yarn Artisan, Knitter & Creator",
+      description: "Everlasting hand-stitched crochet bouquets, granny square slings, mobile pouches, delicate hair accessories, and cozy knit treasures.",
       accentColor: "#C6D0B8",
       darkColor: "#7E8C6E",
-      badgeText: "Hand-Crafted",
+      badgeText: "Hand-Stitched",
+    },
+    pipecleaner: {
+      id: "pipecleaner",
+      name: "Pipe Cleaner Crafts",
+      makerTitle: "Mother's Pipe Cleaner Craft Wing",
+      makerRole: "The Mother (Mummy) — Fuzzy Chenille Craftsman & Floral Sculptor",
+      description: "Velvety fuzzy chenille flower bouquets, bendable tulips, desktop flower planters, cute keychains, festive diyas, and wearable flora.",
+      accentColor: "#EAD7B0",
+      darkColor: "#A07931",
+      badgeText: "Velvety Craft",
     },
     art: {
       id: "art",
