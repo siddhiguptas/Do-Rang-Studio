@@ -13,6 +13,13 @@ export function ArtShowcase() {
       tag: "Fine Hand-Drawn",
     },
     {
+      title: "Traditional Lippan Art & Mirrors",
+      subtitle: "Kutch mud & mirror relief",
+      description: "Authentic mud relief patterns adorned with shimmering diamond glass mirrors that reflect natural ambient light.",
+      image: "https://images.unsplash.com/photo-1582562124811-c09040d0a901?auto=format&fit=crop&w=700&q=80",
+      tag: "Mud & Mirror Art",
+    },
+    {
       title: "Sacred Pichwai & Devotional Art",
       subtitle: "Traditional Indian heritage",
       description: "Intricately detailed devotional paintings of Shrinathji, sacred Kamdhenu cows, and festive lotus motifs.",
@@ -34,7 +41,7 @@ export function ArtShowcase() {
         <SectionHeader
           eyebrow="Fine Lines & Timeless Depth"
           title="Art Studio Gallery"
-          subtitle="Every sketch and painting is drawn with patience on archival paper. We do not mass-print or trace digitally; every stroke is an original hand-drawn labor of love."
+          subtitle="Every sketch, Lippan mirror panel, and painting is crafted with patience on archival surfaces. Original hand-drawn and sculpted labors of love."
           action={
             <Link href="/art">
               <Button variant="art" size="md">
@@ -44,7 +51,7 @@ export function ArtShowcase() {
           }
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {artMediums.map((item) => (
             <div
               key={item.title}

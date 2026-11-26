@@ -58,8 +58,8 @@ export function HeroSection() {
           Discover handcrafted everlasting crochet bouquets and charming accessories, alongside fine hand-drawn graphite portraits, sketches, and devotional art.
         </p>
 
-        {/* Dual Primary Action Buttons with 3D Tactile Feedback */}
-        <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
+        {/* Three Primary Action Buttons with 3D Tactile Feedback */}
+        <div className="pt-2 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
           <Link href="/crochet">
             <Button
               variant="crochet"
@@ -67,7 +67,17 @@ export function HeroSection() {
               className="clay-button group shadow-soft hover:shadow-hover text-white transition-all"
             >
               <Flower2 className="w-4 h-4 mr-1.5 text-white group-hover:rotate-45 transition-transform" />
-              Explore Crochet Corner
+              Crochet Corner
+            </Button>
+          </Link>
+          <Link href="/pipe-cleaner">
+            <Button
+              variant="art"
+              size="lg"
+              className="clay-button group shadow-soft hover:shadow-hover text-brand-brown bg-[#EBCB80] hover:bg-[#dfbd6b] border border-[#C9A356] transition-all"
+            >
+              <Sparkles className="w-4 h-4 mr-1.5 text-brand-terracotta group-hover:scale-110 transition-transform" />
+              Pipe Cleaner Crafts
             </Button>
           </Link>
           <Link href="/art">
@@ -77,7 +87,7 @@ export function HeroSection() {
               className="clay-button group shadow-soft hover:shadow-hover text-white transition-all"
             >
               <Palette className="w-4 h-4 mr-1.5 text-white group-hover:scale-110 transition-transform" />
-              Explore Art Studio
+              Art Studio & Lippan
             </Button>
           </Link>
         </div>

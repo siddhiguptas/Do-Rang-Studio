@@ -4,6 +4,7 @@ import { getSiteSettings } from "@/features/settings/queries";
 import { HeroSection } from "@/components/home/hero-section";
 import { MeetTheMakers } from "@/components/home/meet-the-makers";
 import { CrochetShowcase } from "@/components/home/crochet-showcase";
+import { PipeCleanerShowcase } from "@/components/home/pipecleaner-showcase";
 import { ArtShowcase } from "@/components/home/art-showcase";
 import { FeaturedCreations } from "@/components/home/featured-creations";
 import { CreativeJournalPreview } from "@/components/home/creative-journal-preview";
@@ -35,10 +36,13 @@ export default async function HomePage() {
       {/* C. Meet Our Two Makers */}
       <MeetTheMakers />
 
-      {/* C. Crochet Corner Showcase */}
+      {/* D. Crochet Corner Showcase */}
       <CrochetShowcase />
 
-      {/* D. Art Studio Showcase */}
+      {/* E. Pipe Cleaner Crafts Showcase */}
+      <PipeCleanerShowcase />
+
+      {/* F. Art Studio & Lippan Art Showcase */}
       <ArtShowcase />
 
       {/* E. Featured Creations (Dynamic Supabase Data) */}

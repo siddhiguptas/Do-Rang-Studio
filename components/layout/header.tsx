@@ -35,6 +35,7 @@ export function Header() {
   const navLinks = [
     { href: "/", label: "Home" },
     { href: "/crochet", label: "Crochet Corner", accent: "crochet" },
+    { href: "/pipe-cleaner", label: "Pipe Cleaner Crafts", accent: "yellow" },
     { href: "/art", label: "Art Studio", accent: "art" },
     { href: "/shop", label: "Shop All" },
     { href: "/journal", label: "Creative Journal" },
