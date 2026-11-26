@@ -57,15 +57,15 @@ export function CrochetShowcase() {
             href={`/crochet?category=${cat.slug}`}
             className="group rounded-3xl bg-brand-creamLight border border-crochet-border/80 overflow-hidden shadow-soft hover:shadow-hover transition-all duration-300 flex flex-col"
           >
-            <div className="aspect-[4/3] bg-[#F7F4EE] p-3 sm:p-3.5 overflow-hidden relative flex items-center justify-center">
+            <div className="aspect-square bg-brand-creamDark overflow-hidden relative">
               <img
                 src={cat.image}
                 alt={cat.title}
                 loading="lazy"
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-contain rounded-2xl drop-shadow-xs transition-transform duration-500 group-hover:scale-105"
+                className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
               />
-              <span className="absolute top-3 left-3 text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full bg-white/95 text-crochet-primary shadow-xs z-10 border border-brand-sand/60">
+              <span className="absolute bottom-3 left-3 text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full bg-white/90 text-crochet-primary shadow-xs backdrop-blur-xs">
                 {cat.count}
               </span>
             </div>
