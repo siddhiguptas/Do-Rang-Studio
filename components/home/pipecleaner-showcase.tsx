@@ -9,25 +9,25 @@ export function PipeCleanerShowcase() {
     {
       title: "Velvety Fuzzy Bouquets",
       description: "Everlasting tulips, sunflowers & daisies wrapped in Korean Kraft sheets.",
-      image: "https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=600&q=80",
+      image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfukTTEMTsGWdHJ2-E3KDCNv-1pIL-4NsCwW9n4SpR_g&s",
       count: "Bouquets & Stems",
     },
     {
       title: "Mini Flower Pots & Desktops",
       description: "Fuzzy blossoms nestled in miniature ceramic pots with faux moss.",
-      image: "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=600&q=80",
+      image: "https://bloomsbyzeba.in/wp-content/uploads/2026/06/Rainbow-Blooms-Pot-1-Copy.webp",
       count: "Desk Blooms",
     },
     {
       title: "Cute Animal Figurines",
       description: "Handcrafted fuzzy bees, bunnies, teddy charms, and playful companions.",
-      image: "https://images.unsplash.com/photo-1584992236310-6edddc08acff?auto=format&fit=crop&w=600&q=80",
+      image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTz8zy-IQ-kjDBID0KGli4OLPQrtyIC89NYf_RmxKebqg&s=10",
       count: "Mini Keepsakes",
     },
     {
       title: "Festive Hampers & Accents",
       description: "Bespoke gift arrangements, hair accessories, and bendable craft decor.",
-      image: "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=600&q=80",
+      image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqo1uJL27siuVu_byuZXOMr5PY6sc6YBejGLmQLGdXvg&s=10",
       count: "Handmade Decor",
     },
   ];
@@ -60,6 +60,7 @@ export function PipeCleanerShowcase() {
                   src={cat.image}
                   alt={cat.title}
                   loading="lazy"
+                  referrerPolicy="no-referrer"
                   className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-brown/80 via-brand-brown/20 to-transparent flex flex-col justify-end p-5 text-white">
