@@ -103,14 +103,14 @@ export function HeroSection() {
           <TiltCard maxTilt={10} className="w-full">
             <div className="group relative rounded-3xl overflow-hidden bg-brand-creamDark border border-brand-border shadow-card aspect-[4/5] transform md:-rotate-1 transition-all duration-300 hover:shadow-hover">
               <img
-                src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=800&q=80"
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkvhBPwpzGB59IjgrFRTrK1ri9sBDYQOdnZ3G214ykdA&s=10"
                 alt="Handmade crochet tulips in pastel wrap"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-brand-brown/75 via-brand-brown/15 to-transparent flex flex-col justify-end p-6 text-white">
                 <span className="text-[11px] uppercase tracking-wider text-crochet-accent font-semibold flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-crochet-accent animate-ping" />
-                  The Mother&apos;s Stitches (Mummy)
+                  Handcrafted Stitches & Floral Art
                 </span>
                 <h3 className="font-serif text-2xl font-bold mt-1">
                   Everlasting Crochet Flora
@@ -173,14 +173,14 @@ export function HeroSection() {
           <TiltCard maxTilt={10} className="w-full">
             <div className="group relative rounded-3xl overflow-hidden bg-brand-creamDark border border-brand-border shadow-card aspect-[4/5] transform md:rotate-1 transition-all duration-300 hover:shadow-hover">
               <img
-                src="https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=800&q=80"
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSkz8bJu-1pydWXjfSak0eoW8fscwR0GOQnhuyJ12o-wQ&s=10"
                 alt="Fine hand-drawn portrait sketch on archival paper"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-brand-brown/75 via-brand-brown/15 to-transparent flex flex-col justify-end p-6 text-white">
                 <span className="text-[11px] uppercase tracking-wider text-brand-yellow font-semibold flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-brand-yellow animate-ping" />
-                  The Daughter&apos;s Strokes (Beti)
+                  Fine Art & Soulful Portraits
                 </span>
                 <h3 className="font-serif text-2xl font-bold mt-1">
                   Soulful Graphite Portraits

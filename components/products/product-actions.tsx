@@ -229,7 +229,7 @@ export function ProductActions({ product }: ProductActionsProps) {
               <span>Bespoke Commission Portfolio Piece</span>
             </span>
             <p className="text-xs text-brand-muted mt-1 leading-relaxed">
-              This artwork is an original portfolio piece created by the mother. You can commission a similar custom portrait or traditional painting crafted from your personal photos.
+              This artwork is an original studio portfolio piece. You can commission a similar custom portrait or traditional painting crafted from your personal photos.
             </p>
           </div>
           <div className="flex flex-wrap gap-2.5 pt-1">

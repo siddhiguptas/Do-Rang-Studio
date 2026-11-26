@@ -251,11 +251,11 @@ export function AddProductWizard({
         department,
         creator_label:
           creationType === "crochet"
-            ? "Mummy's Crochet Corner"
+            ? "Crochet Collection"
             : creationType === "pipecleaner"
-            ? "Mummy's Pipe Cleaner Crafts"
+            ? "Pipe Cleaner Crafts"
             : creationType === "art"
-            ? "Beti's Art Studio & Lippan"
+            ? "Art Studio & Lippan"
             : "Handmade by Do Rang Studio",
         availability,
         stock_quantity: stockQuantity ? Number(stockQuantity) : null,
@@ -361,7 +361,7 @@ export function AddProductWizard({
                 </p>
               </div>
               <span className="text-[11px] font-semibold text-crochet-primary mt-3">
-                Mummy&apos;s Crochet Corner →
+                Crochet Corner →
               </span>
             </button>
 
@@ -386,7 +386,7 @@ export function AddProductWizard({
                 </p>
               </div>
               <span className="text-[11px] font-semibold text-[#B3741E] mt-3">
-                Mummy&apos;s Craft Wing →
+                Pipe Cleaner Crafts →
               </span>
             </button>
 
@@ -411,7 +411,7 @@ export function AddProductWizard({
                 </p>
               </div>
               <span className="text-[11px] font-semibold text-art-primary mt-3">
-                Beti&apos;s Art Studio →
+                Art Studio & Lippan →
               </span>
             </button>
 
@@ -432,7 +432,7 @@ export function AddProductWizard({
                   Other Handmade Craft
                 </h3>
                 <p className="text-xs text-brand-muted mt-1 leading-relaxed">
-                  Unique creative pieces, collaborative mother-daughter gifts, custom bespoke sets.
+                  Unique creative pieces, bespoke studio gifts, custom bespoke sets.
                 </p>
               </div>
               <span className="text-[11px] font-semibold text-brand-terracotta mt-3">

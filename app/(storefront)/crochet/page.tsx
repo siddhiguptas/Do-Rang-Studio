@@ -34,7 +34,7 @@ export default async function CrochetCornerPage({ searchParams }: CrochetPagePro
       <div className="text-center max-w-3xl mx-auto space-y-4">
         <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-crochet-tint text-crochet-primary text-xs font-semibold border border-crochet-border shadow-xs">
           <Flower2 className="w-3.5 h-3.5" />
-          <span>The Mother&apos;s (Mummy&apos;s) Creative Wing</span>
+          <span>Handcrafted Yarn & Floral Stitches</span>
         </div>
 
         <h1 className="font-serif text-4xl sm:text-6xl font-bold text-brand-brown tracking-tight leading-tight">

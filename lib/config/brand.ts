@@ -15,7 +15,7 @@ export const BRAND_CONFIG = {
     crochet: {
       id: "crochet",
       name: "Crochet Corner",
-      makerTitle: "Mother's Crochet Studio",
+      makerTitle: "Handcrafted Crochet Studio",
       makerRole: "The Mother (Mummy) — Yarn Artisan, Knitter & Creator",
       description: "Everlasting hand-stitched crochet bouquets, granny square slings, mobile pouches, delicate hair accessories, and cozy knit treasures.",
       accentColor: "#C6D0B8",
@@ -25,7 +25,7 @@ export const BRAND_CONFIG = {
     pipecleaner: {
       id: "pipecleaner",
       name: "Pipe Cleaner Crafts",
-      makerTitle: "Mother's Pipe Cleaner Craft Wing",
+      makerTitle: "Pipe Cleaner Craft Wing",
       makerRole: "The Mother (Mummy) — Fuzzy Chenille Craftsman & Floral Sculptor",
       description: "Velvety fuzzy chenille flower bouquets, bendable tulips, desktop flower planters, cute keychains, festive diyas, and wearable flora.",
       accentColor: "#EAD7B0",
@@ -35,7 +35,7 @@ export const BRAND_CONFIG = {
     art: {
       id: "art",
       name: "Art Studio & Lippan Art",
-      makerTitle: "Daughter's Fine Art & Lippan Studio",
+      makerTitle: "Fine Art & Lippan Studio",
       makerRole: "The Daughter (Beti) — Portraitist, Sketch Artist & Lippan Artisan",
       description: "Realistic charcoal & graphite portraits, expressive pencil sketches, traditional Lippan mud relief mirror murals, and meditative sacred Pichwai paintings.",
       accentColor: "#E8BFC1",

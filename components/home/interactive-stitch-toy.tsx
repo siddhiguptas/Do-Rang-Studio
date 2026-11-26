@@ -8,7 +8,7 @@ import { AnimatedPencil } from "@/components/ui/animated-pencil";
 const PATCH_COLORS = [
   { id: "plum", label: "Studio Plum", color: "#2E1F27", textColor: "#FAF5ED" },
   { id: "terracotta", label: "Warm Terracotta", color: "#A96F51", textColor: "#FFFFFF" },
-  { id: "sage", label: "Mummy's Sage", color: "#7E8C6E", textColor: "#FFFFFF" },
+  { id: "sage", label: "Studio Sage", color: "#7E8C6E", textColor: "#FFFFFF" },
   { id: "brown", label: "Vintage Brown", color: "#604E40", textColor: "#FAF5ED" },
 ];
 
@@ -43,7 +43,7 @@ export function InteractiveStitchToy() {
         </h2>
 
         <p className="text-xs sm:text-sm text-brand-muted max-w-xl mx-auto leading-relaxed">
-          The patch, yarn, and graphite strokes are live in CSS & SVG. Pick a thread color, choose Mummy&apos;s stitches or Beti&apos;s pencil, or type your own word below!
+          The patch, yarn, and graphite strokes are live in CSS & SVG. Pick a thread color, choose yarn stitches or pencil sketch, or type your own word below!
         </p>
       </div>
 
@@ -103,7 +103,7 @@ export function InteractiveStitchToy() {
             </div>
           </div>
 
-          {/* Mode Toggles (Mother-Daughter) on the Right of First Line */}
+          {/* Mode Toggles on the Right of First Line */}
           <div className="flex items-center bg-brand-creamDark p-1 rounded-full text-[11px] font-semibold border border-brand-border shrink-0">
             <button
               onClick={() => setActiveMode("crochet")}
@@ -112,7 +112,7 @@ export function InteractiveStitchToy() {
               }`}
             >
               <Flower2 className="w-3 h-3 text-crochet-primary" />
-              <span>Mummy&apos;s Yarn</span>
+              <span>Yarn Stitches</span>
             </button>
             <button
               onClick={() => setActiveMode("sketch")}
@@ -121,7 +121,7 @@ export function InteractiveStitchToy() {
               }`}
             >
               <Pencil className="w-3 h-3 text-brand-terracotta" />
-              <span>Beti&apos;s Pencil</span>
+              <span>Pencil Sketch</span>
             </button>
             <button
               onClick={() => setActiveMode("both")}

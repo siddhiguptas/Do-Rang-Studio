@@ -114,11 +114,19 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
 
           {/* Product Title */}
           <div>
-            {product.creator_label && (
+            {product.creator_label &&
+            !product.creator_label.toLowerCase().includes("mummy") &&
+            !product.creator_label.toLowerCase().includes("beti") &&
+            !product.creator_label.toLowerCase().includes("mother") &&
+            !product.creator_label.toLowerCase().includes("daughter") ? (
               <span className="text-xs uppercase tracking-widest text-brand-terracotta font-semibold block mb-1">
                 {product.creator_label}
               </span>
-            )}
+            ) : product.category?.name ? (
+              <span className="text-xs uppercase tracking-widest text-brand-terracotta font-semibold block mb-1">
+                {product.category.name}
+              </span>
+            ) : null}
             <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-brown leading-tight">
               {product.name}
             </h1>

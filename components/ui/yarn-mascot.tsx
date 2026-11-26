@@ -12,7 +12,7 @@ interface YarnMascotProps {
 const QUOTES = [
   "Knittin' with lots of love!",
   "Pinch my cheeks, I'm 100% handmade!",
-  "Mummy crochets, Beti sketches!",
+  "Handmade stitches & fine art sketches!",
   "Every single petal has a story!",
   "No factory machines here, just warm hands!",
   "Did you know cotton flowers never wilt?",

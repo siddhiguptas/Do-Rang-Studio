@@ -21,6 +21,7 @@ export function ProductCard({
   showDepartmentBadge = true,
 }: ProductCardProps) {
   const [added, setAdded] = useState(false);
+  const isPipe = product.department === "pipecleaner";
   const isCrochet = product.department === "crochet";
 
   const images = "images" in product && product.images ? product.images : [];
@@ -103,15 +104,17 @@ export function ProductCard({
           <div className="absolute top-3 left-3 flex flex-col gap-1.5 z-10 pointer-events-none">
             {showDepartmentBadge && (
               <Badge
-                variant={isCrochet ? "crochet" : "art"}
+                variant={isCrochet ? "crochet" : isPipe ? "ready_to_ship" : "art"}
                 className="inline-flex items-center gap-1"
               >
                 {isCrochet ? (
                   <Flower2 className="w-3 h-3" />
+                ) : isPipe ? (
+                  <Sparkles className="w-3 h-3 text-[#D99A45]" />
                 ) : (
                   <Palette className="w-3 h-3" />
                 )}
-                <span>{isCrochet ? "Crochet Corner" : "Art Studio"}</span>
+                <span>{isCrochet ? "Crochet Corner" : isPipe ? "Pipe Cleaner" : "Art Studio"}</span>
               </Badge>
             )}
             <Badge variant={product.availability}>
@@ -147,12 +150,20 @@ export function ProductCard({
       {/* Product Content Details */}
       <div className="p-5 flex-1 flex flex-col justify-between">
         <div>
-          {/* Creator Label */}
-          {product.creator_label && (
+          {/* Category or Clean Collection Label */}
+          {"category" in product && product.category?.name ? (
+            <span className="text-[11px] font-medium text-brand-muted uppercase tracking-wider block mb-1">
+              {product.category.name}
+            </span>
+          ) : product.creator_label &&
+            !product.creator_label.toLowerCase().includes("mummy") &&
+            !product.creator_label.toLowerCase().includes("beti") &&
+            !product.creator_label.toLowerCase().includes("mother") &&
+            !product.creator_label.toLowerCase().includes("daughter") ? (
             <span className="text-[11px] font-medium text-brand-muted uppercase tracking-wider block mb-1">
               {product.creator_label}
             </span>
-          )}
+          ) : null}
 
           <Link href={`/shop/${product.slug}`} className="block group/title">
             <h3 className="font-serif text-lg font-semibold text-brand-brown group-hover/title:text-brand-terracotta transition-colors line-clamp-1 leading-snug">

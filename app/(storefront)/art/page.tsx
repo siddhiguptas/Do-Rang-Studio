@@ -33,7 +33,7 @@ export default async function ArtStudioPage({ searchParams }: ArtPageProps) {
       <div className="text-center max-w-3xl mx-auto space-y-4">
         <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-art-tint text-brand-terracotta text-xs font-semibold border border-art-border shadow-xs">
           <Palette className="w-3.5 h-3.5" />
-          <span>The Daughter&apos;s (Beti&apos;s) Fine Art Wing</span>
+          <span>Fine Art, Portraits & Lippan Studio</span>
         </div>
 
         <h1 className="font-serif text-4xl sm:text-6xl font-bold text-brand-brown tracking-tight leading-tight">
@@ -90,7 +90,7 @@ export default async function ArtStudioPage({ searchParams }: ArtPageProps) {
             No artworks currently listed in this category
           </h3>
           <p className="text-xs text-brand-muted mt-2 leading-relaxed">
-            The mother is continuously drawing at her easel. You can commission a portrait from your treasured personal photographs!
+            Our artist is continuously creating at the easel. You can commission a portrait from your treasured personal photographs!
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <Link

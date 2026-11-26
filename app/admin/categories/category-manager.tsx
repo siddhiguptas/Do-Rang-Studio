@@ -380,9 +380,9 @@ export function CategoryManager({
                 onChange={(e) => setDepartment(e.target.value as DepartmentType)}
                 className="w-full px-3.5 py-2.5 rounded-xl border border-brand-sand text-sm bg-white"
               >
-                <option value="crochet">Crochet Corner (Mummy)</option>
-                <option value="pipecleaner">Pipe Cleaner Crafts (Mummy)</option>
-                <option value="art">Art Studio & Lippan Art (Beti)</option>
+                <option value="crochet">Crochet Corner</option>
+                <option value="pipecleaner">Pipe Cleaner Crafts</option>
+                <option value="art">Art Studio & Lippan Art</option>
                 <option value="other">Other Studio Section</option>
               </select>
             </div>

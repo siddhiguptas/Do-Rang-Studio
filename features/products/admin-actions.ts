@@ -257,10 +257,10 @@ export async function createProduct(payload: ProductFormPayload) {
       creator_label:
         payload.creator_label ||
         (payload.department === "crochet"
-          ? "Mummy's Crochet"
+          ? "Crochet Collection"
           : payload.department === "pipecleaner"
-          ? "Mummy's Pipe Cleaner Crafts"
-          : "Beti's Art"),
+          ? "Pipe Cleaner Crafts"
+          : "Art Studio & Lippan"),
       availability: payload.availability,
       stock_quantity: payload.stock_quantity ?? 1,
       is_made_to_order: payload.is_made_to_order ?? true,

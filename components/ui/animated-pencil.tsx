@@ -20,7 +20,7 @@ export function AnimatedPencil({ className = "", size = "md" }: AnimatedPencilPr
       onClick={() => setIsDrawing(!isDrawing)}
       role="button"
       tabIndex={0}
-      title="Beti's Artist Pencil — Click or hover to sketch!"
+      title="Studio Artist Pencil — Click or hover to sketch!"
       className={`relative inline-flex items-center cursor-pointer select-none group ${className}`}
     >
       <div
@@ -89,7 +89,7 @@ export function AnimatedPencil({ className = "", size = "md" }: AnimatedPencilPr
       </div>
 
       <span className="text-[11px] font-accent text-brand-muted ml-1 group-hover:text-brand-terracotta transition-colors">
-        {isDrawing ? "Sketching with love..." : "Beti's Pencil"}
+        {isDrawing ? "Sketching with love..." : "Studio Pencil"}
       </span>
     </div>
   );
