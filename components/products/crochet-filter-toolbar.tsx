@@ -117,8 +117,8 @@ export function CrochetFilterToolbar({
 
   return (
     <nav aria-label="Crochet categories and filters" className="space-y-3 sm:space-y-4 pt-1 sm:pt-2">
-      {/* Category Pills Strip - Smooth horizontal scroll on mobile */}
-      <div className="flex items-center sm:justify-center gap-1.5 sm:gap-2.5 overflow-x-auto no-scrollbar py-1">
+      {/* Category Pills Strip - Cleanly wrapped on desktop, smooth touch swipe starting from left on mobile */}
+      <div className="flex items-center justify-start sm:justify-center sm:flex-wrap gap-1.5 sm:gap-2.5 overflow-x-auto sm:overflow-visible no-scrollbar py-1 px-4 sm:px-0">
         <button
           type="button"
           onClick={() => updateParam("category", null)}

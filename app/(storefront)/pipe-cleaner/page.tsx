@@ -159,9 +159,9 @@ export default async function PipeCleanerPage({ searchParams }: PipeCleanerPageP
         </p>
       </div>
 
-      {/* Dynamic Category Navigation Strip - Mobile swipeable */}
+      {/* Dynamic Category Navigation Strip */}
       <nav aria-label="Pipe cleaner categories" className="pt-2">
-        <div className="flex items-center sm:justify-center gap-2 sm:gap-2.5 py-1 overflow-x-auto no-scrollbar">
+        <div className="flex items-center justify-start sm:justify-center sm:flex-wrap gap-2 sm:gap-2.5 py-1 overflow-x-auto sm:overflow-visible no-scrollbar px-4 sm:px-0">
           {subcategories.map((sub, index) => {
             const isSelected = (!selectedCategorySlug && index === 0) || selectedCategorySlug === sub.slug;
             return (

@@ -148,9 +148,9 @@ export default async function ArtStudioPage({ searchParams }: ArtPageProps) {
         </p>
       </div>
 
-      {/* Dynamic Category Navigation Strip - Mobile swipeable */}
+      {/* Dynamic Category Navigation Strip */}
       <nav aria-label="Art studio categories" className="pt-2">
-        <div className="flex items-center sm:justify-center gap-2 sm:gap-2.5 py-1 overflow-x-auto no-scrollbar">
+        <div className="flex items-center justify-start sm:justify-center sm:flex-wrap gap-2 sm:gap-2.5 py-1 overflow-x-auto sm:overflow-visible no-scrollbar px-4 sm:px-0">
           <Link
             href="/art"
             className={`px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all shadow-xs active:scale-95 shrink-0 ${
