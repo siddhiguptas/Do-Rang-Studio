@@ -1,11 +1,21 @@
 -- ==============================================================================
 -- DO RANG STUDIO: Migration 005 - Dedicated Pipe Cleaner Department & Categories
 -- ==============================================================================
+-- NOTE FOR SUPABASE SQL EDITOR:
+-- Postgres requires new enum values to be committed before being used in an INSERT.
+-- Please run STEP 1 first (click Run), then run STEP 2 (click Run).
+-- ==============================================================================
 
--- 1. Add 'pipecleaner' to department_type enum
+-- ------------------------------------------------------------------------------
+-- STEP 1: Run this line alone first, then click "Run":
+-- ------------------------------------------------------------------------------
 ALTER TYPE department_type ADD VALUE IF NOT EXISTS 'pipecleaner';
 
--- 2. Insert the 6 Pipe Cleaner categories
+
+-- ------------------------------------------------------------------------------
+-- STEP 2: After Step 1 succeeds, paste and run this block:
+-- ------------------------------------------------------------------------------
+/*
 INSERT INTO public.categories (name, slug, department, description, sort_order, is_active)
 VALUES
     ('Flower Bouquets', 'pipe-cleaner-flower-bouquets', 'pipecleaner', 'Velvety fuzzy chenille bouquets, everlasting tulips, sunflowers, and customized floral bunches.', 1, true),
@@ -21,7 +31,6 @@ SET department = 'pipecleaner',
     sort_order = EXCLUDED.sort_order,
     is_active = true;
 
--- 3. Re-assign any existing pipe cleaner products to the new 'pipecleaner' department
 UPDATE public.products
 SET department = 'pipecleaner'
 WHERE department = 'crochet'
@@ -30,3 +39,4 @@ WHERE department = 'crochet'
     OR description ILIKE '%pipe cleaner%'
     OR category_id IN (SELECT id FROM public.categories WHERE slug LIKE '%pipe-cleaner%')
   );
+*/
