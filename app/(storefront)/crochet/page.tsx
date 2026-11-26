@@ -52,10 +52,10 @@ export default async function CrochetCornerPage({ searchParams }: CrochetPagePro
 
       {/* Dynamic Category Navigation Strip (Database-Driven) */}
       <div className="pt-2">
-        <div className="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto pb-4 scrollbar-none">
+        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 py-1">
           <Link
             href="/crochet"
-            className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
+            className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all shadow-xs hover:scale-105 active:scale-95 ${
               !selectedCategorySlug
                 ? "bg-crochet-primary text-white shadow-soft"
                 : "bg-brand-creamLight border border-brand-border text-brand-muted hover:text-brand-brown hover:bg-brand-creamDark"
@@ -70,7 +70,7 @@ export default async function CrochetCornerPage({ searchParams }: CrochetPagePro
               <Link
                 key={cat.id}
                 href={`/crochet?category=${cat.slug}`}
-                className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
+                className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all shadow-xs hover:scale-105 active:scale-95 ${
                   isSelected
                     ? "bg-crochet-primary text-white shadow-soft"
                     : "bg-brand-creamLight border border-brand-border text-brand-muted hover:text-brand-brown hover:bg-brand-creamDark"

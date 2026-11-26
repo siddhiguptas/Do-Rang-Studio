@@ -38,9 +38,14 @@ export async function loginAdmin(
   });
 
   if (error || !data.user) {
+    console.error("Supabase login error:", error);
+    const friendlyError =
+      error?.message === "fetch failed"
+        ? "Connection timeout to database. Please click Sign In again."
+        : error?.message || "Invalid email or password. Please try again.";
     return {
       success: false,
-      error: "Invalid email or password. Please try again.",
+      error: friendlyError,
     };
   }
 
@@ -51,7 +56,7 @@ export async function loginAdmin(
     .eq("id", data.user.id)
     .single();
 
-  if (profileError || !profile || profile.role !== "admin") {
+  if (profileError || !profile || (profile.role !== "admin" && profile.role !== "editor")) {
     // Immediately terminate session if user is not an administrator
     await supabase.auth.signOut();
     return {
