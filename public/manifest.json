@@ -1,0 +1,16 @@
+{
+  "name": "Do Rang Studio",
+  "short_name": "DoRangStudio",
+  "description": "Handcrafted Crochet & Fine Art Studio by Mother & Daughter",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF8F5",
+  "theme_color": "#4A2835",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "any",
+      "type": "image/x-icon"
+    }
+  ]
+}

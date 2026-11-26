@@ -1,0 +1,99 @@
+import Link from "next/link";
+import { SectionHeader } from "@/components/ui/section-header";
+import { Button } from "@/components/ui/button";
+import { ArrowRight, Palette } from "lucide-react";
+
+export function ArtShowcase() {
+  const artMediums = [
+    {
+      title: "Charcoal & Graphite Portraits",
+      subtitle: "Drawn from your photographs",
+      description: "Expressive monochrome portraiture capturing the soul and likeness on heavy archival Fabriano paper.",
+      image: "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=700&q=80",
+      tag: "Fine Hand-Drawn",
+    },
+    {
+      title: "Sacred Pichwai & Devotional Art",
+      subtitle: "Traditional Indian heritage",
+      description: "Intricately detailed devotional paintings of Shrinathji, sacred Kamdhenu cows, and festive lotus motifs.",
+      image: "https://images.unsplash.com/photo-1582562124811-c09040d0a901?auto=format&fit=crop&w=700&q=80",
+      tag: "Traditional Art",
+    },
+    {
+      title: "Intricate Sacred Mandalas",
+      subtitle: "Meditative geometric patterns",
+      description: "Hand-inked symmetry and layered concentric rings drawn with fine technical pigment pens.",
+      image: "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=700&q=80",
+      tag: "Meditative Ink",
+    },
+  ];
+
+  return (
+    <section className="py-16 sm:py-24 bg-[#FAF5F1] border-y border-brand-border">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <SectionHeader
+          eyebrow="Fine Lines & Timeless Depth"
+          title="Art Studio Gallery"
+          subtitle="Every sketch and painting is drawn with patience on archival paper. We do not mass-print or trace digitally; every stroke is an original hand-drawn labor of love."
+          action={
+            <Link href="/art">
+              <Button variant="art" size="md">
+                View Full Art Portfolio <ArrowRight className="w-3.5 h-3.5 ml-1" />
+              </Button>
+            </Link>
+          }
+        />
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {artMediums.map((item) => (
+            <div
+              key={item.title}
+              className="group rounded-3xl bg-brand-creamLight border border-art-border overflow-hidden shadow-soft hover:shadow-hover transition-all duration-300 flex flex-col"
+            >
+              <div className="aspect-[4/3] bg-brand-creamDark overflow-hidden relative">
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  loading="lazy"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <span className="absolute top-3 left-3 text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full bg-brand-brown text-white shadow-xs">
+                  {item.tag}
+                </span>
+              </div>
+
+              <div className="p-6 flex-1 flex flex-col justify-between">
+                <div>
+                  <span className="text-[11px] font-medium text-brand-terracotta uppercase tracking-wider block mb-1">
+                    {item.subtitle}
+                  </span>
+                  <h3 className="font-serif text-xl font-bold text-brand-brown group-hover:text-brand-terracotta transition-colors">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs text-brand-muted mt-2 leading-relaxed">
+                    {item.description}
+                  </p>
+                </div>
+
+                <div className="mt-6 pt-4 border-t border-brand-borderLight flex items-center justify-between">
+                  <Link
+                    href="/commissions?dept=art"
+                    className="text-xs font-semibold text-brand-terracotta hover:underline"
+                  >
+                    Commission this style →
+                  </Link>
+                  <Link
+                    href="/art"
+                    className="text-xs font-medium text-brand-muted hover:text-brand-brown"
+                  >
+                    View gallery
+                  </Link>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

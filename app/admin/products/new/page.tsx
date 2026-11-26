@@ -1,0 +1,29 @@
+import { getCategoriesForAdmin } from "@/features/products/admin-actions";
+import { AddProductWizard } from "./wizard";
+import { DepartmentType } from "@/types";
+
+export const revalidate = 0;
+
+export default async function NewProductPage({
+  searchParams,
+}: {
+  searchParams: { dept?: string };
+}) {
+  const categories = await getCategoriesForAdmin();
+
+  const initialDept: DepartmentType | undefined =
+    searchParams.dept === "art"
+      ? "art"
+      : searchParams.dept === "crochet"
+      ? "crochet"
+      : undefined;
+
+  return (
+    <div className="py-2">
+      <AddProductWizard
+        categories={categories}
+        initialDepartment={initialDept}
+      />
+    </div>
+  );
+}
