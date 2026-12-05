@@ -11,7 +11,7 @@ export const metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-16">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-12 sm:pb-16 space-y-12 sm:space-y-14">
       {/* 1. The Story of the Two Makers */}
       <section className="text-center max-w-3xl mx-auto space-y-4">
         <Badge variant="warm" className="mb-2">

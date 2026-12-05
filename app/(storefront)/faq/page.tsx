@@ -14,11 +14,12 @@ export default async function FaqPage() {
   const faqs = await getFaqItems();
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-12 sm:pb-16">
       <SectionHeader
         eyebrow="Help & Information"
         title="Frequently Asked Questions"
         subtitle="Everything you need to know about our handmade process, custom commissions, timelines, and all-India courier delivery."
+        className="mb-8 sm:mb-10"
       />
 
       <FaqAccordion items={faqs} />

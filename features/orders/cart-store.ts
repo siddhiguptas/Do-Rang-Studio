@@ -3,6 +3,23 @@
 import { CartItem, CartVariantSelection } from "@/types";
 
 const CART_STORAGE_KEY = "do_rang_studio_cart_v2";
+const CUSTOMER_DRAFT_STORAGE_KEY = "do_rang_studio_customer_draft_v1";
+
+export interface CustomerCheckoutDraft {
+  name: string;
+  phone: string;
+  city: string;
+  pincode: string;
+  notes: string;
+}
+
+const EMPTY_DRAFT: CustomerCheckoutDraft = {
+  name: "",
+  phone: "",
+  city: "",
+  pincode: "",
+  notes: "",
+};
 
 /**
  * Creates a unique composite key for cart items based on product ID and selected variants.
@@ -92,5 +109,38 @@ export const CartStorage = {
     if (typeof window === "undefined") return;
     localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
     window.dispatchEvent(new Event("cart_updated"));
+  },
+
+  getCustomerDraft(): CustomerCheckoutDraft {
+    if (typeof window === "undefined") return EMPTY_DRAFT;
+    try {
+      const raw = localStorage.getItem(CUSTOMER_DRAFT_STORAGE_KEY);
+      if (!raw) return EMPTY_DRAFT;
+      const parsed = JSON.parse(raw);
+      return {
+        name: typeof parsed?.name === "string" ? parsed.name : "",
+        phone: typeof parsed?.phone === "string" ? parsed.phone : "",
+        city: typeof parsed?.city === "string" ? parsed.city : "",
+        pincode: typeof parsed?.pincode === "string" ? parsed.pincode : "",
+        notes: typeof parsed?.notes === "string" ? parsed.notes : "",
+      };
+    } catch {
+      return EMPTY_DRAFT;
+    }
+  },
+
+  saveCustomerDraft(partial: Partial<CustomerCheckoutDraft>): CustomerCheckoutDraft {
+    const next = { ...this.getCustomerDraft(), ...partial };
+    if (typeof window !== "undefined") {
+      localStorage.setItem(CUSTOMER_DRAFT_STORAGE_KEY, JSON.stringify(next));
+      window.dispatchEvent(new Event("cart_draft_updated"));
+    }
+    return next;
+  },
+
+  clearCustomerDraft(): void {
+    if (typeof window === "undefined") return;
+    localStorage.removeItem(CUSTOMER_DRAFT_STORAGE_KEY);
+    window.dispatchEvent(new Event("cart_draft_updated"));
   },
 };

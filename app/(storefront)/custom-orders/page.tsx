@@ -10,7 +10,7 @@ export const metadata = {
 
 export default function CustomOrdersPage() {
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-12 sm:pb-16">
       {/* Editorial Header */}
       <div className="text-center mb-10 max-w-2xl mx-auto">
         <Badge variant="warm" className="mb-3">

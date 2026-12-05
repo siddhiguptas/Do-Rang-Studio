@@ -4,6 +4,7 @@ import React, { useEffect, useState, useTransition } from "react";
 import Link from "next/link";
 import { CartItem } from "@/types";
 import { CartStorage } from "@/features/orders/cart-store";
+import { useCustomerDraft } from "@/features/orders/use-customer-draft";
 import { formatCurrency } from "@/lib/utils";
 import { placeOrderOnWhatsApp } from "@/features/orders/actions";
 import { SectionHeader } from "@/components/ui/section-header";
@@ -28,12 +29,9 @@ export default function CartPage() {
   const [isPending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
 
-  // Customer Form
-  const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
-  const [city, setCity] = useState("");
-  const [pincode, setPincode] = useState("");
-  const [notes, setNotes] = useState("");
+  // Customer Form persisted across CartDrawer & /cart page
+  const { draft, updateField, clearDraft } = useCustomerDraft();
+  const { name, phone, city, pincode, notes } = draft;
 
   // Post-submission fallback modal
   const [submittedOrder, setSubmittedOrder] = useState<{
@@ -102,6 +100,7 @@ export default function CartPage() {
 
         // Clear cart now that order intent is securely in database
         CartStorage.clear();
+        clearDraft();
       } else {
         setError(res.error || "Unable to submit order. Please try again or chat with us directly.");
       }
@@ -116,11 +115,12 @@ export default function CartPage() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-12 sm:pb-16">
       <SectionHeader
         eyebrow="Your Selected Handmade Pieces"
         title="Shopping Basket"
         subtitle="Review your creations below. Orders are confirmed and arranged directly with us over WhatsApp with personal care."
+        className="mb-8 sm:mb-10"
       />
 
       {items.length === 0 && !submittedOrder ? (
@@ -368,7 +368,7 @@ export default function CartPage() {
                   type="text"
                   placeholder="e.g. Radhika Sharma"
                   value={name}
-                  onChange={(e) => setName(e.target.value)}
+                  onChange={(e) => updateField("name", e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-xl border border-brand-border text-xs bg-white focus:outline-none focus:ring-1 focus:ring-brand-brown"
                   required
                 />
@@ -382,7 +382,7 @@ export default function CartPage() {
                   type="tel"
                   placeholder="e.g. 9876543210 (10 digits)"
                   value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
+                  onChange={(e) => updateField("phone", e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-xl border border-brand-border text-xs bg-white focus:outline-none focus:ring-1 focus:ring-brand-brown"
                   required
                 />
@@ -397,7 +397,7 @@ export default function CartPage() {
                     type="text"
                     placeholder="e.g. Jaipur"
                     value={city}
-                    onChange={(e) => setCity(e.target.value)}
+                    onChange={(e) => updateField("city", e.target.value)}
                     className="w-full px-3.5 py-2.5 rounded-xl border border-brand-border text-xs bg-white focus:outline-none focus:ring-1 focus:ring-brand-brown"
                     required
                   />
@@ -410,7 +410,7 @@ export default function CartPage() {
                     type="text"
                     placeholder="e.g. 302001"
                     value={pincode}
-                    onChange={(e) => setPincode(e.target.value)}
+                    onChange={(e) => updateField("pincode", e.target.value)}
                     className="w-full px-3.5 py-2.5 rounded-xl border border-brand-border text-xs bg-white focus:outline-none focus:ring-1 focus:ring-brand-brown"
                   />
                 </div>
@@ -424,7 +424,7 @@ export default function CartPage() {
                   rows={2}
                   placeholder="e.g. Please wrap with pastel pink ribbon, needed by Dec 10th..."
                   value={notes}
-                  onChange={(e) => setNotes(e.target.value)}
+                  onChange={(e) => updateField("notes", e.target.value)}
                   className="w-full px-3.5 py-2 rounded-xl border border-brand-border text-xs bg-white focus:outline-none focus:ring-1 focus:ring-brand-brown"
                 />
               </div>

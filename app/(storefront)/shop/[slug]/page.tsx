@@ -71,7 +71,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-16">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-7 pb-12 sm:pb-16 space-y-4 sm:space-y-6">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
@@ -90,7 +90,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
       {/* Main Product Showcase (2-Column Responsive Layout) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
         {/* Left Column: Image Gallery (7 cols on desktop) */}
-        <div className="lg:col-span-7 sticky top-24">
+        <div className="lg:col-span-7 lg:sticky lg:top-24">
           <ImageGallery images={product.images || []} productName={product.name} />
         </div>
 
@@ -185,7 +185,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
 
       {/* Related Creations Section */}
       {relatedProducts.length > 0 && (
-        <section className="pt-16 border-t border-brand-border">
+        <section className="mt-10 sm:mt-12 pt-12 sm:pt-14 border-t border-brand-border">
           <SectionHeader
             eyebrow="More from This Wing"
             title={`Other ${isCrochet ? "Crochet Corner" : "Art Studio"} Creations`}

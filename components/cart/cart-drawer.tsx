@@ -4,6 +4,7 @@ import React, { useEffect, useState, useTransition } from "react";
 import Link from "next/link";
 import { CartItem } from "@/types";
 import { CartStorage } from "@/features/orders/cart-store";
+import { useCustomerDraft } from "@/features/orders/use-customer-draft";
 import { formatCurrency } from "@/lib/utils";
 import { placeOrderOnWhatsApp } from "@/features/orders/actions";
 import {
@@ -32,11 +33,9 @@ export function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
   const [isPending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
 
-  // Customer checkout state
-  const [customerName, setCustomerName] = useState("");
-  const [customerPhone, setCustomerPhone] = useState("");
-  const [customerCity, setCustomerCity] = useState("");
-  const [notes, setNotes] = useState("");
+  // Customer checkout state persisted across drawer & /cart page
+  const { draft, updateField, refreshDraft, clearDraft } = useCustomerDraft();
+  const { name: customerName, phone: customerPhone, city: customerCity, notes } = draft;
 
   // Post-submission fallback modal state
   const [submittedOrder, setSubmittedOrder] = useState<{
@@ -60,12 +59,13 @@ export function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
     if (isOpen) {
       document.body.style.overflow = "hidden";
       refreshCart();
+      refreshDraft();
       setError(null);
     } else {
       document.body.style.overflow = "";
       setSubmittedOrder(null);
     }
-  }, [isOpen]);
+  }, [isOpen, refreshDraft]);
 
   const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
@@ -115,6 +115,7 @@ export function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
 
         // Clear local storage cart once intent is recorded
         CartStorage.clear();
+        clearDraft();
       } else {
         setError(result.error || "Unable to proceed with WhatsApp checkout");
       }
@@ -339,7 +340,7 @@ export function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                 type="text"
                 placeholder="Your Full Name *"
                 value={customerName}
-                onChange={(e) => setCustomerName(e.target.value)}
+                onChange={(e) => updateField("name", e.target.value)}
                 className="w-full px-3.5 py-2.5 rounded-xl border border-brand-border text-xs bg-white focus:outline-none focus:ring-1 focus:ring-brand-brown"
               />
 
@@ -347,7 +348,7 @@ export function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                 type="tel"
                 placeholder="WhatsApp Phone Number *"
                 value={customerPhone}
-                onChange={(e) => setCustomerPhone(e.target.value)}
+                onChange={(e) => updateField("phone", e.target.value)}
                 className="w-full px-3.5 py-2.5 rounded-xl border border-brand-border text-xs bg-white focus:outline-none focus:ring-1 focus:ring-brand-brown"
               />
 
@@ -355,7 +356,7 @@ export function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                 type="text"
                 placeholder="Delivery City *"
                 value={customerCity}
-                onChange={(e) => setCustomerCity(e.target.value)}
+                onChange={(e) => updateField("city", e.target.value)}
                 className="w-full px-3.5 py-2.5 rounded-xl border border-brand-border text-xs bg-white focus:outline-none focus:ring-1 focus:ring-brand-brown"
               />
 
@@ -363,7 +364,7 @@ export function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                 rows={2}
                 placeholder="Special notes (e.g. gift wrap, custom colors)"
                 value={notes}
-                onChange={(e) => setNotes(e.target.value)}
+                onChange={(e) => updateField("notes", e.target.value)}
                 className="w-full px-3.5 py-2 rounded-xl border border-brand-border text-xs bg-white focus:outline-none focus:ring-1 focus:ring-brand-brown"
               />
             </div>

@@ -203,7 +203,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
   };
 
   return (
-    <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-16">
+    <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-12 sm:pb-16">
       {/* Structured Data Script for Google Search Indexing */}
       <script
         type="application/ld+json"
@@ -219,6 +219,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
         eyebrow="The Full Handmade Collection"
         title="Explore All Studio Creations"
         subtitle="Browse across everlasting crochet bouquets, hair accessories, phone slings, fine charcoal portraits, and sacred traditional art. Every piece is handmade in India."
+        className="mb-8 sm:mb-10"
       />
 
       {/* Filter Toolbar */}

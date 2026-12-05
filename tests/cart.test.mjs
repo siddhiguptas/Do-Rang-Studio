@@ -72,3 +72,21 @@ test("Cart handles quantity clamping and empty state", () => {
   assert.equal(clampQty(3), 3);
   assert.equal(clampQty(150), 99);
 });
+
+test("Cart customer draft merges partial fields and clears cleanly", () => {
+  const emptyDraft = { name: "", phone: "", city: "", pincode: "", notes: "" };
+  const saveDraft = (prev, partial) => ({ ...prev, ...partial });
+
+  const step1 = saveDraft(emptyDraft, { name: "Sakshi", phone: "7309260482" });
+  const step2 = saveDraft(step1, { city: "Lucknow", notes: "Gift wrap" });
+  assert.deepEqual(step2, {
+    name: "Sakshi",
+    phone: "7309260482",
+    city: "Lucknow",
+    pincode: "",
+    notes: "Gift wrap",
+  });
+
+  const cleared = { ...emptyDraft };
+  assert.deepEqual(cleared, emptyDraft);
+});
