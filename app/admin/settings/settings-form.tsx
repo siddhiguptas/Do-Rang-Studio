@@ -27,11 +27,12 @@ export function SiteSettingsForm({
     initialSettings?.tagline || "Two makers, one little world of creativity"
   );
   const [whatsappNumber, setWhatsappNumber] = useState(
-    initialSettings?.whatsapp_number || "918115487002"
+    initialSettings?.whatsapp_number || "917309260482"
   );
   const [emailAddress, setEmailAddress] = useState(initialSettings?.email_address || "");
   const [instagramUrl, setInstagramUrl] = useState(
-    initialSettings?.instagram_url || "https://www.instagram.com/_artspace_sg_/"
+    initialSettings?.instagram_url ||
+      "https://www.instagram.com/mummys_crochet.corner?utm_source=qr&avpt=M2tsd3oyMTQwZDBn"
   );
   const [announcementText, setAnnouncementText] = useState(
     initialSettings?.announcement_text ||
@@ -181,12 +182,12 @@ export function SiteSettingsForm({
                   required
                   value={whatsappNumber}
                   onChange={(e) => setWhatsappNumber(e.target.value)}
-                  placeholder="918115487002"
+                  placeholder="917309260482"
                   className="w-full pl-10 pr-4 py-3 rounded-xl border border-brand-sand text-sm focus:outline-none focus:ring-2 focus:ring-brand-terracotta font-mono"
                 />
               </div>
               <span className="text-[11px] text-brand-muted mt-1 block">
-                Include country code (e.g. 918115487002). Used for all customer WhatsApp orders.
+                Include country code (e.g. 917309260482). Used for all customer WhatsApp orders.
               </span>
             </div>
 
@@ -200,7 +201,7 @@ export function SiteSettingsForm({
                   type="url"
                   value={instagramUrl}
                   onChange={(e) => setInstagramUrl(e.target.value)}
-                  placeholder="https://www.instagram.com/_artspace_sg_/"
+                  placeholder="https://www.instagram.com/mummys_crochet.corner?utm_source=qr&avpt=M2tsd3oyMTQwZDBn"
                   className="w-full pl-10 pr-4 py-3 rounded-xl border border-brand-sand text-sm focus:outline-none focus:ring-2 focus:ring-brand-terracotta"
                 />
               </div>
