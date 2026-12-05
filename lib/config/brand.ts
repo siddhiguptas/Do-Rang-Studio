@@ -7,8 +7,8 @@ export const BRAND_CONFIG = {
   tagline: "Two makers, one little world of creativity.",
   subTagline: "Handcrafted Crochet & Pipe Cleaner Blooms • Soulful Charcoal Portraits & Lippan Art",
   whatsappNumber: process.env.NEXT_PUBLIC_DEFAULT_WHATSAPP_NUMBER || "917309260482",
-  instagramUrl: "https://www.instagram.com/mummys_crochet.corner?utm_source=qr&avpt=M2tsd3oyMTQwZDBn",
-  instagramHandle: "@mummys_crochet.corner",
+  instagramUrl: "https://www.instagram.com/do_rang_studio/",
+  instagramHandle: "@do_rang_studio",
   pinterestUrl: "https://pinterest.com/dorangstudio",
   currencySymbol: "₹",
   departments: {

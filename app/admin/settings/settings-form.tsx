@@ -31,8 +31,7 @@ export function SiteSettingsForm({
   );
   const [emailAddress, setEmailAddress] = useState(initialSettings?.email_address || "");
   const [instagramUrl, setInstagramUrl] = useState(
-    initialSettings?.instagram_url ||
-      "https://www.instagram.com/mummys_crochet.corner?utm_source=qr&avpt=M2tsd3oyMTQwZDBn"
+    initialSettings?.instagram_url || "https://www.instagram.com/do_rang_studio/"
   );
   const [announcementText, setAnnouncementText] = useState(
     initialSettings?.announcement_text ||
@@ -201,7 +200,7 @@ export function SiteSettingsForm({
                   type="url"
                   value={instagramUrl}
                   onChange={(e) => setInstagramUrl(e.target.value)}
-                  placeholder="https://www.instagram.com/mummys_crochet.corner?utm_source=qr&avpt=M2tsd3oyMTQwZDBn"
+                  placeholder="https://www.instagram.com/do_rang_studio/"
                   className="w-full pl-10 pr-4 py-3 rounded-xl border border-brand-sand text-sm focus:outline-none focus:ring-2 focus:ring-brand-terracotta"
                 />
               </div>
