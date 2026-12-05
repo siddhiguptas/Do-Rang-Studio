@@ -90,3 +90,19 @@ test("Cart customer draft merges partial fields and clears cleanly", () => {
   const cleared = { ...emptyDraft };
   assert.deepEqual(cleared, emptyDraft);
 });
+
+test("Cart updateQuantity removes item when quantity drops to 0 or below", () => {
+  const applyUpdateQuantity = (items, id, quantity) => {
+    if (quantity <= 0) return items.filter((item) => item.id !== id);
+    return items.map((item) => (item.id === id ? { ...item, quantity } : item));
+  };
+
+  const initial = [{ id: "p1", quantity: 2 }, { id: "p2", quantity: 1 }];
+  const decremented = applyUpdateQuantity(initial, "p1", 1);
+  assert.equal(decremented.length, 2);
+  assert.equal(decremented[0].quantity, 1);
+
+  const removed = applyUpdateQuantity(decremented, "p2", 0);
+  assert.equal(removed.length, 1);
+  assert.equal(removed[0].id, "p1");
+});

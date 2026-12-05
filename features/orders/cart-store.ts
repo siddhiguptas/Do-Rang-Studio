@@ -91,10 +91,13 @@ export const CartStorage = {
   },
 
   updateQuantity(cartItemId: string, quantity: number): CartItem[] {
+    if (quantity <= 0) {
+      return this.removeItem(cartItemId);
+    }
     const current = this.getItems();
-    const updated = current
-      .map((item) => (item.id === cartItemId ? { ...item, quantity: Math.max(1, quantity) } : item))
-      .filter((item) => item.quantity > 0);
+    const updated = current.map((item) =>
+      item.id === cartItemId ? { ...item, quantity } : item
+    );
     this.save(updated);
     return updated;
   },
