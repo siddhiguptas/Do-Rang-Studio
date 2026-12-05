@@ -76,9 +76,8 @@ export async function generateMetadata({ searchParams }: CrochetPageProps): Prom
     pageDesc = CROCHET_SEO_MAP[categorySlug].desc;
   }
 
-  const canonicalUrl = `https://dorangstudio.in/crochet${
-    categorySlug ? `?category=${categorySlug}` : ""
-  }`;
+  const canonicalUrl = `https://dorangstudio.in/crochet${categorySlug ? `?category=${categorySlug}` : ""
+    }`;
 
   return {
     title: pageTitle,
@@ -171,13 +170,13 @@ export default async function CrochetCornerPage({ searchParams }: CrochetPagePro
       },
       ...(selectedCategorySlug
         ? [
-            {
-              "@type": "ListItem",
-              position: 3,
-              name: selectedCategorySlug.replace(/-/g, " "),
-              item: `https://dorangstudio.in/crochet?category=${selectedCategorySlug}`,
-            },
-          ]
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: selectedCategorySlug.replace(/-/g, " "),
+            item: `https://dorangstudio.in/crochet?category=${selectedCategorySlug}`,
+          },
+        ]
         : []),
     ],
   };
