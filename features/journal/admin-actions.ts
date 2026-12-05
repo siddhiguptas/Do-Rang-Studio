@@ -1,7 +1,7 @@
 "use server";
 
 import { createClient } from "@/lib/supabase/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { JournalPostType, JournalPostWithRelations } from "@/types";
 
 export type JournalPostPayload = {
@@ -83,6 +83,7 @@ export async function createJournalPost(payload: JournalPostPayload) {
     await supabase.from("journal_images").insert(imagesToInsert);
   }
 
+  revalidateTag("journal");
   revalidatePath("/journal");
   revalidatePath("/admin/journal");
   revalidatePath("/");
@@ -100,6 +101,7 @@ export async function deleteJournalPost(id: string) {
     return { success: false, error: error.message };
   }
 
+  revalidateTag("journal");
   revalidatePath("/journal");
   revalidatePath("/admin/journal");
   return { success: true };

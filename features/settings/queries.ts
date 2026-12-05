@@ -1,5 +1,4 @@
 import { unstable_cache } from "next/cache";
-import { createClient } from "@/lib/supabase/server";
 import { createPublicClient } from "@/lib/supabase/public";
 import { BRAND_CONFIG } from "@/lib/config/brand";
 import { normalizeWhatsAppNumber, stripWrappingQuotes } from "@/lib/utils";
@@ -98,26 +97,32 @@ export async function getResolvedStoreSettings(): Promise<ResolvedStoreSettings>
 }
 
 /**
- * Fetches active FAQ items optionally filtered by department
+ * Fetches active FAQ items optionally filtered by department (cached via Next.js Data Cache)
  */
 export async function getFaqItems(department?: DepartmentType): Promise<FAQItem[]> {
-  const supabase = await createClient();
+  return unstable_cache(
+    async () => {
+      const supabase = createPublicClient();
 
-  let query = supabase
-    .from("faq_items")
-    .select("*")
-    .eq("is_active", true)
-    .order("sort_order", { ascending: true });
+      let query = supabase
+        .from("faq_items")
+        .select("*")
+        .eq("is_active", true)
+        .order("sort_order", { ascending: true });
 
-  if (department) {
-    query = query.eq("department", department);
-  }
+      if (department) {
+        query = query.eq("department", department);
+      }
 
-  const { data, error } = await query;
-  if (error) {
-    console.error("Error fetching FAQ items:", error);
-    return [];
-  }
+      const { data, error } = await query;
+      if (error) {
+        console.error("Error fetching FAQ items:", error);
+        return [];
+      }
 
-  return data || [];
+      return data || [];
+    },
+    ["faq-items", department || "all"],
+    { revalidate: 300, tags: ["faqs"] }
+  )();
 }

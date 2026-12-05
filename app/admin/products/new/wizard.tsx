@@ -96,7 +96,7 @@ export function AddProductWizard({
   // STEP 4: Availability & Stock
   const [availability, setAvailability] =
     useState<ProductAvailability>("made_to_order");
-  const [stockQuantity, setStockQuantity] = useState<string>("1");
+  const [stockQuantity, setStockQuantity] = useState<string>("");
   const [productionDays, setProductionDays] = useState<string>("5");
   const [isFeatured, setIsFeatured] = useState<boolean>(false);
   const [isBestseller, setIsBestseller] = useState<boolean>(false);

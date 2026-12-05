@@ -1,7 +1,7 @@
 "use server";
 
 import { createClient } from "@/lib/supabase/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { DepartmentType, FAQItem } from "@/types";
 
 export type FaqPayload = {
@@ -48,6 +48,7 @@ export async function createFaq(payload: FaqPayload) {
     return { success: false, error: error.message };
   }
 
+  revalidateTag("faqs");
   revalidatePath("/faq");
   revalidatePath("/admin/faq");
   return { success: true, id: data?.id };
@@ -72,6 +73,7 @@ export async function updateFaq(id: string, payload: FaqPayload) {
     return { success: false, error: error.message };
   }
 
+  revalidateTag("faqs");
   revalidatePath("/faq");
   revalidatePath("/admin/faq");
   return { success: true };
@@ -87,6 +89,7 @@ export async function deleteFaq(id: string) {
     return { success: false, error: error.message };
   }
 
+  revalidateTag("faqs");
   revalidatePath("/faq");
   revalidatePath("/admin/faq");
   return { success: true };
@@ -104,6 +107,7 @@ export async function toggleFaqActive(id: string, is_active: boolean) {
     throw new Error(`Failed to toggle FAQ: ${error.message}`);
   }
 
+  revalidateTag("faqs");
   revalidatePath("/faq");
   revalidatePath("/admin/faq");
   return { success: true };

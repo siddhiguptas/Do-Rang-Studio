@@ -1,7 +1,7 @@
 "use server";
 
 import { createClient } from "@/lib/supabase/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { DepartmentType, ProductAvailability } from "@/types";
 import { DEFAULT_PIPE_CLEANER_CATEGORIES } from "@/features/products/queries";
 
@@ -262,7 +262,7 @@ export async function createProduct(payload: ProductFormPayload) {
           ? "Pipe Cleaner Crafts"
           : "Art Studio & Lippan"),
       availability: payload.availability,
-      stock_quantity: payload.stock_quantity ?? 1,
+      stock_quantity: payload.stock_quantity ?? null,
       is_made_to_order: payload.is_made_to_order ?? true,
       estimated_production_days: payload.estimated_production_days ?? 5,
       materials: payload.materials || null,
@@ -320,9 +320,12 @@ export async function createProduct(payload: ProductFormPayload) {
     }
   }
 
+  revalidateTag("products");
+  revalidateTag("catalog");
   revalidatePath("/admin/products");
   revalidatePath("/shop");
   revalidatePath("/crochet");
+  revalidatePath("/pipe-cleaner");
   revalidatePath("/art");
   revalidatePath("/");
 
@@ -396,10 +399,13 @@ export async function updateProduct(id: string, payload: ProductFormPayload) {
     }
   }
 
+  revalidateTag("products");
+  revalidateTag("catalog");
   revalidatePath("/admin/products");
   revalidatePath(`/admin/products/${id}/edit`);
   revalidatePath("/shop");
   revalidatePath("/crochet");
+  revalidatePath("/pipe-cleaner");
   revalidatePath("/art");
   revalidatePath("/");
 
@@ -428,8 +434,11 @@ export async function deleteProduct(id: string) {
       })
       .eq("id", id);
 
+    revalidateTag("products");
+    revalidateTag("catalog");
     revalidatePath("/admin/products");
     revalidatePath("/shop");
+    revalidatePath("/");
     return {
       success: true,
       archivedInstead: true,
@@ -444,9 +453,12 @@ export async function deleteProduct(id: string) {
     return { success: false, error: error.message };
   }
 
+  revalidateTag("products");
+  revalidateTag("catalog");
   revalidatePath("/admin/products");
   revalidatePath("/shop");
   revalidatePath("/crochet");
+  revalidatePath("/pipe-cleaner");
   revalidatePath("/art");
   revalidatePath("/");
 
@@ -468,10 +480,14 @@ export async function updateProductAvailability(
     throw new Error(`Failed to update product availability: ${error.message}`);
   }
 
+  revalidateTag("products");
+  revalidateTag("catalog");
   revalidatePath("/admin/products");
   revalidatePath("/shop");
   revalidatePath("/crochet");
+  revalidatePath("/pipe-cleaner");
   revalidatePath("/art");
+  revalidatePath("/");
   return { success: true };
 }
 
@@ -487,7 +503,10 @@ export async function toggleProductPublished(id: string, is_published: boolean) 
     throw new Error(`Failed to toggle product status: ${error.message}`);
   }
 
+  revalidateTag("products");
+  revalidateTag("catalog");
   revalidatePath("/admin/products");
   revalidatePath("/shop");
+  revalidatePath("/");
   return { success: true };
 }

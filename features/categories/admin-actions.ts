@@ -1,7 +1,7 @@
 "use server";
 
 import { createClient } from "@/lib/supabase/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { DepartmentType } from "@/types";
 import { DEFAULT_PIPE_CLEANER_CATEGORIES } from "@/features/products/queries";
 
@@ -117,6 +117,8 @@ export async function createCategory(payload: CategoryPayload) {
     return { success: false, error: error.message };
   }
 
+  revalidateTag("categories");
+  revalidateTag("catalog");
   revalidatePath("/admin/categories");
   revalidatePath("/shop");
   revalidatePath("/crochet");
@@ -148,6 +150,8 @@ export async function updateCategory(id: string, payload: CategoryPayload) {
     return { success: false, error: error.message };
   }
 
+  revalidateTag("categories");
+  revalidateTag("catalog");
   revalidatePath("/admin/categories");
   revalidatePath("/shop");
   revalidatePath("/crochet");
@@ -168,6 +172,8 @@ export async function deleteCategory(id: string) {
     return { success: false, error: error.message };
   }
 
+  revalidateTag("categories");
+  revalidateTag("catalog");
   revalidatePath("/admin/categories");
   revalidatePath("/shop");
   revalidatePath("/crochet");
@@ -189,6 +195,8 @@ export async function toggleCategoryActive(id: string, is_active: boolean) {
     throw new Error(`Failed to toggle category: ${error.message}`);
   }
 
+  revalidateTag("categories");
+  revalidateTag("catalog");
   revalidatePath("/admin/categories");
   revalidatePath("/shop");
   revalidatePath("/crochet");

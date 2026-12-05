@@ -46,7 +46,12 @@ export function ProductActions({ product }: ProductActionsProps) {
 
   // Max selectable quantity
   const isOneOfAKind = product.availability === "one_of_a_kind";
-  const maxQty = isOneOfAKind ? 1 : product.stock_quantity || 10;
+  const isMadeToOrder = product.availability === "made_to_order" || product.is_made_to_order;
+  const maxQty = isOneOfAKind
+    ? 1
+    : isMadeToOrder || !product.stock_quantity || product.stock_quantity <= 1
+    ? 10
+    : product.stock_quantity;
 
   const isSoldOut = product.availability === "sold_out";
   const isCommissionOnly = product.availability === "commission_only";
@@ -168,18 +173,22 @@ export function ProductActions({ product }: ProductActionsProps) {
             {!isOneOfAKind && (
               <div className="inline-flex items-center rounded-full border border-brand-border bg-brand-creamDark p-1">
                 <button
+                  type="button"
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                  className="w-8 h-8 rounded-full flex items-center justify-center text-brand-brown hover:bg-white text-sm"
+                  disabled={quantity <= 1}
+                  className="w-8 h-8 rounded-full flex items-center justify-center text-brand-brown hover:bg-white text-sm transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                   aria-label="Decrease quantity"
                 >
                   -
                 </button>
-                <span className="w-10 text-center text-xs font-bold text-brand-brown">
+                <span className="w-10 text-center text-xs font-bold text-brand-brown select-none">
                   {quantity}
                 </span>
                 <button
+                  type="button"
                   onClick={() => setQuantity((q) => Math.min(maxQty, q + 1))}
-                  className="w-8 h-8 rounded-full flex items-center justify-center text-brand-brown hover:bg-white text-sm"
+                  disabled={quantity >= maxQty}
+                  className="w-8 h-8 rounded-full flex items-center justify-center text-brand-brown hover:bg-white text-sm transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                   aria-label="Increase quantity"
                 >
                   +

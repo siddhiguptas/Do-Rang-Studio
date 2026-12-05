@@ -122,7 +122,19 @@ export async function placeOrderOnWhatsApp(
       };
     }
 
-    if (product.stock_quantity !== null && cartItem.quantity > product.stock_quantity) {
+    if (product.availability === "one_of_a_kind" && cartItem.quantity > 1) {
+      return {
+        success: false,
+        error: `"${product.name}" is a one-of-a-kind piece (maximum 1 per order).`,
+      };
+    }
+
+    if (
+      product.availability === "ready_to_ship" &&
+      product.stock_quantity !== null &&
+      product.stock_quantity > 1 &&
+      cartItem.quantity > product.stock_quantity
+    ) {
       return {
         success: false,
         error: `Requested quantity for "${product.name}" exceeds available studio stock (${product.stock_quantity}).`,

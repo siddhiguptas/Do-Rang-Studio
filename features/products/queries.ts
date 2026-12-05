@@ -1,4 +1,5 @@
-import { createClient } from "@/lib/supabase/server";
+import { unstable_cache } from "next/cache";
+import { createPublicClient } from "@/lib/supabase/public";
 import { ProductWithRelations, Category, DepartmentType, ProductAvailability } from "@/types";
 
 export interface ProductQueryFilters {
@@ -104,55 +105,59 @@ export const DEFAULT_PIPE_CLEANER_CATEGORIES: Category[] = [
 ];
 
 /**
- * Fetches all active categories, optionally filtered by department
+ * Fetches all active categories, optionally filtered by department (cached via Data Cache)
  */
 export async function getCategories(department?: DepartmentType): Promise<Category[]> {
-  const supabase = await createClient();
+  return unstable_cache(
+    async () => {
+      const supabase = createPublicClient();
 
-  let query = supabase
-    .from("categories")
-    .select("*")
-    .eq("is_active", true)
-    .order("sort_order", { ascending: true });
+      let query = supabase
+        .from("categories")
+        .select("*")
+        .eq("is_active", true)
+        .order("sort_order", { ascending: true });
 
-  if (department) {
-    if (department === "pipecleaner") {
-      // Try to query pipecleaner department
-      try {
-        const { data, error } = await supabase
-          .from("categories")
-          .select("*")
-          .eq("is_active", true)
-          .eq("department", "pipecleaner")
-          .order("sort_order", { ascending: true });
+      if (department) {
+        if (department === "pipecleaner") {
+          try {
+            const { data, error } = await supabase
+              .from("categories")
+              .select("*")
+              .eq("is_active", true)
+              .eq("department", "pipecleaner")
+              .order("sort_order", { ascending: true });
 
-        if (!error && data && data.length > 0) {
-          return data;
+            if (!error && data && data.length > 0) {
+              return data;
+            }
+          } catch {
+            // Fallback below
+          }
+          return DEFAULT_PIPE_CLEANER_CATEGORIES;
+        } else if (department === "crochet") {
+          query = query.eq("department", "crochet").neq("slug", "pipe-cleaner-crafts");
+        } else {
+          query = query.eq("department", department);
         }
-      } catch {
-        // Fallback below
       }
-      return DEFAULT_PIPE_CLEANER_CATEGORIES;
-    } else if (department === "crochet") {
-      query = query.eq("department", "crochet").neq("slug", "pipe-cleaner-crafts");
-    } else {
-      query = query.eq("department", department);
-    }
-  }
 
-  const { data, error } = await query;
-  if (error) {
-    console.error("Error fetching categories:", error);
-    return [];
-  }
+      const { data, error } = await query;
+      if (error) {
+        console.error("Error fetching categories:", error);
+        return [];
+      }
 
-  const result = data || [];
-  // If requesting all categories and no pipecleaner in DB yet, append defaults
-  if (!department && !result.some((c) => c.department === "pipecleaner")) {
-    return [...result, ...DEFAULT_PIPE_CLEANER_CATEGORIES];
-  }
+      const result = data || [];
+      if (!department && !result.some((c) => c.department === "pipecleaner")) {
+        return [...result, ...DEFAULT_PIPE_CLEANER_CATEGORIES];
+      }
 
-  return result;
+      return result;
+    },
+    ["categories", department || "all"],
+    { revalidate: 300, tags: ["categories", "catalog"] }
+  )();
 }
 
 /**
@@ -161,7 +166,7 @@ export async function getCategories(department?: DepartmentType): Promise<Catego
 export async function getFilteredProducts(
   filters: ProductQueryFilters = {}
 ): Promise<PaginatedProductsResult> {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
 
   const {
     department,
@@ -298,23 +303,19 @@ export async function getFilteredProducts(
     };
 
     const slugsToLookup = COMMON_CATEGORY_ALIASES[categorySlug] || [categorySlug];
-    const { data: matchedCats } = await supabase
-      .from("categories")
-      .select("id")
-      .in("slug", slugsToLookup);
+    const allCategories = await getCategories();
+    const matchedBySlug = allCategories.filter((c) => slugsToLookup.includes(c.slug));
 
-    if (matchedCats && matchedCats.length > 0) {
-      categoryIds = matchedCats.map((c) => c.id);
+    if (matchedBySlug.length > 0) {
+      categoryIds = matchedBySlug.map((c) => c.id);
     } else {
-      // Also match by category title in case human-readable title was provided
-      const normalizedTitle = categorySlug.replace(/-/g, " ").trim();
-      const { data: nameMatched } = await supabase
-        .from("categories")
-        .select("id")
-        .ilike("name", `%${normalizedTitle}%`);
+      const normalizedTitle = categorySlug.replace(/-/g, " ").trim().toLowerCase();
+      const matchedByName = allCategories.filter((c) =>
+        c.name.toLowerCase().includes(normalizedTitle)
+      );
 
-      if (nameMatched && nameMatched.length > 0) {
-        categoryIds = nameMatched.map((c) => c.id);
+      if (matchedByName.length > 0) {
+        categoryIds = matchedByName.map((c) => c.id);
       } else {
         // Explicit category requested was not found: ensure 0 products returned rather than unconstrained
         categoryIds = ["00000000-0000-0000-0000-000000000000"];
@@ -536,7 +537,7 @@ export async function getFilteredProducts(
 }
 
 /**
- * Fetches featured published products
+ * Fetches featured or recent published products (cached ISR)
  */
 export async function getPublishedProducts(options: {
   department?: DepartmentType;
@@ -544,43 +545,61 @@ export async function getPublishedProducts(options: {
   isFeatured?: boolean;
   limit?: number;
 } = {}): Promise<ProductWithRelations[]> {
-  const result = await getFilteredProducts({
-    department: options.department,
-    categorySlug: options.categorySlug,
-    isFeatured: options.isFeatured,
-    pageSize: options.limit || 8,
-  });
+  return unstable_cache(
+    async () => {
+      const result = await getFilteredProducts({
+        department: options.department,
+        categorySlug: options.categorySlug,
+        isFeatured: options.isFeatured,
+        pageSize: options.limit || 8,
+      });
 
-  return result.products;
+      return result.products;
+    },
+    [
+      "published-products",
+      options.department || "all",
+      options.categorySlug || "all",
+      String(options.isFeatured ?? "any"),
+      String(options.limit || 8),
+    ],
+    { revalidate: 60, tags: ["products", "catalog"] }
+  )();
 }
 
 /**
- * Fetches a single published product by its unique slug
+ * Fetches a single published product by its unique slug (cached ISR)
  */
 export async function getProductBySlug(slug: string): Promise<ProductWithRelations | null> {
-  const supabase = await createClient();
+  return unstable_cache(
+    async () => {
+      const supabase = createPublicClient();
 
-  const { data, error } = await supabase
-    .from("products")
-    .select(`
-      *,
-      category:categories(*),
-      images:product_images(*),
-      variants:product_variants(*)
-    `)
-    .eq("slug", slug)
-    .eq("is_published", true)
-    .single();
+      const { data, error } = await supabase
+        .from("products")
+        .select(`
+          *,
+          category:categories(*),
+          images:product_images(*),
+          variants:product_variants(*)
+        `)
+        .eq("slug", slug)
+        .eq("is_published", true)
+        .single();
 
-  if (error || !data) {
-    return null;
-  }
+      if (error || !data) {
+        return null;
+      }
 
-  return data as unknown as ProductWithRelations;
+      return data as unknown as ProductWithRelations;
+    },
+    ["product-by-slug", slug],
+    { revalidate: 60, tags: ["products", "catalog"] }
+  )();
 }
 
 /**
- * Fetches related creations in the same department or category
+ * Fetches related creations in the same department or category (cached ISR)
  */
 export async function getRelatedProducts(
   currentProductId: string,
@@ -588,29 +607,35 @@ export async function getRelatedProducts(
   categoryId?: string | null,
   limit: number = 4
 ): Promise<ProductWithRelations[]> {
-  const supabase = await createClient();
+  return unstable_cache(
+    async () => {
+      const supabase = createPublicClient();
 
-  let query = supabase
-    .from("products")
-    .select(`
-      *,
-      category:categories(*),
-      images:product_images(*),
-      variants:product_variants(*)
-    `)
-    .eq("is_published", true)
-    .eq("department", department)
-    .neq("id", currentProductId)
-    .limit(limit);
+      let query = supabase
+        .from("products")
+        .select(`
+          *,
+          category:categories(*),
+          images:product_images(*),
+          variants:product_variants(*)
+        `)
+        .eq("is_published", true)
+        .eq("department", department)
+        .neq("id", currentProductId)
+        .limit(limit);
 
-  if (categoryId) {
-    query = query.eq("category_id", categoryId);
-  }
+      if (categoryId) {
+        query = query.eq("category_id", categoryId);
+      }
 
-  const { data, error } = await query;
-  if (error || !data) {
-    return [];
-  }
+      const { data, error } = await query;
+      if (error || !data) {
+        return [];
+      }
 
-  return data as unknown as ProductWithRelations[];
+      return data as unknown as ProductWithRelations[];
+    },
+    ["related-products", currentProductId, department, categoryId || "any", String(limit)],
+    { revalidate: 60, tags: ["products", "catalog"] }
+  )();
 }
