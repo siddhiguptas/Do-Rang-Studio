@@ -2,6 +2,7 @@ import { unstable_cache } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { createPublicClient } from "@/lib/supabase/public";
 import { BRAND_CONFIG } from "@/lib/config/brand";
+import { normalizeWhatsAppNumber, stripWrappingQuotes } from "@/lib/utils";
 import { SiteSettings, FAQItem, DepartmentType } from "@/types";
 
 export interface ResolvedStoreSettings {
@@ -74,19 +75,22 @@ export async function getSiteSettings(): Promise<SiteSettings | null> {
  */
 export async function getResolvedStoreSettings(): Promise<ResolvedStoreSettings> {
   const settings = await getSiteSettings();
-  const instagramUrl = settings?.instagram_url?.trim() || BRAND_CONFIG.instagramUrl;
-  const cleanWhatsapp =
-    settings?.whatsapp_number?.replace(/\D/g, "") || BRAND_CONFIG.whatsappNumber;
+  const instagramUrl =
+    stripWrappingQuotes(settings?.instagram_url) || BRAND_CONFIG.instagramUrl;
+  const cleanWhatsapp = normalizeWhatsAppNumber(
+    settings?.whatsapp_number,
+    BRAND_CONFIG.whatsappNumber
+  );
 
   return {
-    brandName: settings?.brand_name?.trim() || BRAND_CONFIG.defaultBrandName,
-    tagline: settings?.tagline?.trim() || BRAND_CONFIG.tagline,
+    brandName: stripWrappingQuotes(settings?.brand_name) || BRAND_CONFIG.defaultBrandName,
+    tagline: stripWrappingQuotes(settings?.tagline) || BRAND_CONFIG.tagline,
     whatsappNumber: cleanWhatsapp,
     instagramUrl,
     instagramHandle: extractInstagramHandle(instagramUrl, BRAND_CONFIG.instagramHandle),
-    emailAddress: settings?.email_address || "contact@dorangstudio.com",
+    emailAddress: stripWrappingQuotes(settings?.email_address) || "contact@dorangstudio.com",
     announcementText:
-      settings?.announcement_text?.trim() ||
+      stripWrappingQuotes(settings?.announcement_text) ||
       "Two makers, one little world of creativity • Custom orders welcomed",
     isAnnouncementActive: settings?.is_announcement_active ?? true,
     isAcceptingCommissions: settings?.is_accepting_commissions ?? true,

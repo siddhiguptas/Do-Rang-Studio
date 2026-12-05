@@ -1,12 +1,18 @@
+import { normalizeWhatsAppNumber, stripWrappingQuotes } from "@/lib/utils";
+
 /**
  * Global Brand Configuration Fallbacks
  * Configurable brand identity matching Do Rang Studio
  */
 export const BRAND_CONFIG = {
-  defaultBrandName: process.env.NEXT_PUBLIC_DEFAULT_BRAND_NAME || "Do Rang Studio",
+  defaultBrandName:
+    stripWrappingQuotes(process.env.NEXT_PUBLIC_DEFAULT_BRAND_NAME) || "Do Rang Studio",
   tagline: "Two makers, one little world of creativity.",
   subTagline: "Handcrafted Crochet & Pipe Cleaner Blooms • Soulful Charcoal Portraits & Lippan Art",
-  whatsappNumber: process.env.NEXT_PUBLIC_DEFAULT_WHATSAPP_NUMBER || "917309260482",
+  whatsappNumber: normalizeWhatsAppNumber(
+    process.env.NEXT_PUBLIC_DEFAULT_WHATSAPP_NUMBER,
+    "917309260482"
+  ),
   instagramUrl: "https://www.instagram.com/do_rang_studio/",
   instagramHandle: "@do_rang_studio",
   pinterestUrl: "https://pinterest.com/dorangstudio",

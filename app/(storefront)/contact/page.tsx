@@ -1,6 +1,7 @@
 import { ContactForm } from "./contact-form";
 import { Badge } from "@/components/ui/badge";
 import { getResolvedStoreSettings } from "@/features/settings/queries";
+import { createWhatsAppUrl } from "@/lib/utils";
 import { MessageCircle, Mail, MapPin, Sparkles, Heart } from "lucide-react";
 
 export const metadata = {
@@ -37,7 +38,7 @@ export default async function ContactPage() {
 
             <div className="space-y-3.5 text-xs">
               <a
-                href={`https://wa.me/${whatsappNumber}`}
+                href={createWhatsAppUrl(whatsappNumber)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-start gap-3 p-3 rounded-2xl bg-[#EAF9EE] border border-[#B2E8C2] text-[#136C3D] hover:bg-[#D5F4DE] transition-colors"

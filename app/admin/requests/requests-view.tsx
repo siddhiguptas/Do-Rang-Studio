@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { createWhatsAppUrl } from "@/lib/utils";
 import {
   updateCommissionStatus,
   updateCommissionNotes,
@@ -171,10 +172,10 @@ export function RequestsView({
       ) : (
         <div className="space-y-5">
           {filteredRequests.map((req) => {
-            const cleanPhone = req.customer_phone.replace(/\D/g, "");
-            const whatsappChatUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(
+            const whatsappChatUrl = createWhatsAppUrl(
+              req.customer_phone,
               `Hello ${req.customer_name}! This is Do Rang Studio regarding your custom ${req.department === "crochet" ? "crochet" : "art"} request.`
-            )}`;
+            );
 
             return (
               <div

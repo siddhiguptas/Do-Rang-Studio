@@ -3,6 +3,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { formatWhatsAppOrderMessage, buildWhatsAppUrl } from "./whatsapp";
 import { BRAND_CONFIG } from "@/lib/config/brand";
+import { normalizeWhatsAppNumber } from "@/lib/utils";
 import { z } from "zod";
 
 const orderSubmissionSchema = z.object({
@@ -208,8 +209,10 @@ export async function placeOrderOnWhatsApp(
     .select("whatsapp_number")
     .single();
 
-  const businessPhone =
-    settings?.whatsapp_number || BRAND_CONFIG.whatsappNumber;
+  const businessPhone = normalizeWhatsAppNumber(
+    settings?.whatsapp_number,
+    BRAND_CONFIG.whatsappNumber
+  );
 
   // 8. Generate WhatsApp formatted message
   const rawMessage = formatWhatsAppOrderMessage({

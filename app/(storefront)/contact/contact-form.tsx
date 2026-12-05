@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { submitEnquiry } from "@/features/enquiries/actions";
 import { Send, CheckCircle2, AlertCircle, Loader2, MessageCircle } from "lucide-react";
 import { useSiteSettings } from "@/components/providers/site-settings-provider";
+import { createWhatsAppUrl } from "@/lib/utils";
 
 export function ContactForm() {
   const { whatsappNumber } = useSiteSettings();
@@ -159,7 +160,7 @@ export function ContactForm() {
 
       <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3">
         <a
-          href={`https://wa.me/${whatsappNumber}`}
+          href={createWhatsAppUrl(whatsappNumber)}
           target="_blank"
           rel="noopener noreferrer"
           className="text-xs text-[#136C3D] hover:text-[#0C4728] font-semibold flex items-center gap-1.5 hover:underline"

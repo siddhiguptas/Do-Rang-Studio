@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BRAND_CONFIG } from "@/lib/config/brand";
+import { createWhatsAppUrl } from "@/lib/utils";
 import type { ResolvedStoreSettings } from "@/features/settings/queries";
 import { BrandLogo } from "@/components/ui/brand-logo";
 import {
@@ -89,7 +90,7 @@ export function Footer({ settings }: { settings?: ResolvedStoreSettings }) {
                 <Instagram className="w-4 h-4" />
               </a>
               <a
-                href={`https://wa.me/${whatsappNumber}`}
+                href={createWhatsAppUrl(whatsappNumber)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-8 h-8 rounded-full bg-brand-cream flex items-center justify-center text-[#25D366] hover:bg-[#25D366] hover:text-white transition-colors"
@@ -194,9 +195,10 @@ export function Footer({ settings }: { settings?: ResolvedStoreSettings }) {
             </p>
             <div className="mt-4">
               <a
-                href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+                href={createWhatsAppUrl(
+                  whatsappNumber,
                   "Hello Do Rang Studio! I have an inquiry about your handmade creations."
-                )}`}
+                )}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-xs font-semibold px-4 py-2.5 bg-[#25D366] text-white rounded-full hover:bg-[#20BA5C] transition-colors shadow-xs"

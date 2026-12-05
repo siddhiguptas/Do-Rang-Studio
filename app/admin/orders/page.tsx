@@ -1,5 +1,5 @@
 import { getOrderIntents } from "@/features/orders/admin-actions";
-import { formatCurrency } from "@/lib/utils";
+import { formatCurrency, createWhatsAppUrl } from "@/lib/utils";
 import { OrderStatusSelector } from "./status-selector";
 import { ShoppingBag, MessageCircle, Clock, MapPin, User, AlertCircle } from "lucide-react";
 import Link from "next/link";
@@ -50,10 +50,10 @@ export default async function AdminOrdersPage() {
       ) : (
         <div className="space-y-4">
           {orders.map((order) => {
-            const cleanPhone = order.customer_phone.replace(/\D/g, "");
-            const whatsappChatUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(
+            const whatsappChatUrl = createWhatsAppUrl(
+              order.customer_phone,
               `Hello ${order.customer_name}! This is Do Rang Studio regarding your order inquiry ${order.reference_number}.`
-            )}`;
+            );
 
             return (
               <div

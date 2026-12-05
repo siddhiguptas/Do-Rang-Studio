@@ -3,6 +3,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { commissionFormSchema, type CommissionFormValues } from "@/lib/validations";
 import { BRAND_CONFIG } from "@/lib/config/brand";
+import { createWhatsAppUrl, normalizeWhatsAppNumber } from "@/lib/utils";
 
 export type CommissionActionResult = {
   success: boolean;
@@ -97,7 +98,10 @@ export async function submitCommissionRequest(
     .select("whatsapp_number")
     .single();
 
-  const storePhone = settings?.whatsapp_number || BRAND_CONFIG.whatsappNumber;
+  const storePhone = normalizeWhatsAppNumber(
+    settings?.whatsapp_number,
+    BRAND_CONFIG.whatsappNumber
+  );
 
   // 4. Build courteous pre-filled WhatsApp message
   let msg = `🎨 *CUSTOM COMMISSION INQUIRY — DO RANG STUDIO* 🌸\n\n`;
@@ -122,8 +126,7 @@ export async function submitCommissionRequest(
 
   msg += `\nLooking forward to discussing the creation with you! ✨`;
 
-  const cleanPhone = storePhone.replace(/\D/g, "");
-  const whatsappUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`;
+  const whatsappUrl = createWhatsAppUrl(storePhone, msg);
 
   return {
     success: true,

@@ -2,6 +2,7 @@
 
 import { createClient } from "@/lib/supabase/server";
 import { revalidatePath, revalidateTag } from "next/cache";
+import { normalizeWhatsAppNumber, stripWrappingQuotes } from "@/lib/utils";
 
 export type SiteSettingsPayload = {
   brand_name: string;
@@ -40,6 +41,17 @@ export async function getSiteSettingsAdmin() {
 export async function updateSiteSettings(payload: SiteSettingsPayload) {
   const supabase = await createClient();
 
+  const sanitizedPayload: SiteSettingsPayload = {
+    ...payload,
+    brand_name: stripWrappingQuotes(payload.brand_name) || "Do Rang Studio",
+    tagline: stripWrappingQuotes(payload.tagline),
+    whatsapp_number: normalizeWhatsAppNumber(payload.whatsapp_number),
+    email_address: stripWrappingQuotes(payload.email_address) || null,
+    instagram_url: stripWrappingQuotes(payload.instagram_url) || null,
+    announcement_text: stripWrappingQuotes(payload.announcement_text),
+    footer_text: stripWrappingQuotes(payload.footer_text),
+  };
+
   // Find existing settings row ID
   const { data: existing } = await supabase
     .from("site_settings")
@@ -52,7 +64,7 @@ export async function updateSiteSettings(payload: SiteSettingsPayload) {
     const res = await supabase
       .from("site_settings")
       .update({
-        ...payload,
+        ...sanitizedPayload,
         updated_at: new Date().toISOString(),
       })
       .eq("id", existing.id);
@@ -61,7 +73,7 @@ export async function updateSiteSettings(payload: SiteSettingsPayload) {
     const res = await supabase
       .from("site_settings")
       .insert({
-        ...payload,
+        ...sanitizedPayload,
         updated_at: new Date().toISOString(),
       });
     error = res.error;

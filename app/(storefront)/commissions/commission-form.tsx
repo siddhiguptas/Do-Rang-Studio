@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { submitCommissionRequest } from "@/features/commissions/actions";
 import { Sparkles, MessageCircle, Upload, CheckCircle2, AlertCircle, X, Loader2, Flower2, Palette } from "lucide-react";
 import { useSiteSettings } from "@/components/providers/site-settings-provider";
+import { createWhatsAppUrl } from "@/lib/utils";
 
 export function CommissionForm() {
   const { whatsappNumber } = useSiteSettings();
@@ -80,7 +81,7 @@ export function CommissionForm() {
         });
       } else {
         // Fallback WhatsApp direct URL if database is empty/offline
-        const fallbackText = encodeURIComponent(
+        const fallbackMsg =
           `🎨 *CUSTOM COMMISSION INQUIRY — DO RANG STUDIO*\n\n` +
           `Hello! I'd love to request a custom commission:\n` +
           `• Department: ${department === "crochet" ? "Crochet Corner" : "Art Studio"}\n` +
@@ -89,10 +90,9 @@ export function CommissionForm() {
           (budget ? `• Budget: ${budget}\n` : "") +
           (deadline ? `• Needed by: ${deadline}\n` : "") +
           (preferredColors ? `• Colors: ${preferredColors}\n` : "") +
-          `\nDetails: "${description}"\n\nLooking forward to speaking with you!`
-        );
+          `\nDetails: "${description}"\n\nLooking forward to speaking with you!`;
         setSuccessResult({
-          whatsappUrl: `https://wa.me/${whatsappNumber}?text=${fallbackText}`,
+          whatsappUrl: createWhatsAppUrl(whatsappNumber, fallbackMsg),
         });
       }
     } catch (err) {

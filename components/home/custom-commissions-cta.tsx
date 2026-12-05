@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getResolvedStoreSettings } from "@/features/settings/queries";
+import { createWhatsAppUrl } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Heart, MessageCircle, Sparkles, Upload, ArrowRight, Flower2, Palette } from "lucide-react";
 
@@ -57,9 +58,10 @@ export async function CustomCommissionsCta() {
               </Button>
             </Link>
             <a
-              href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+              href={createWhatsAppUrl(
+                whatsappNumber,
                 "Hello Do Rang Studio! I would like to discuss a custom commission idea."
-              )}`}
+              )}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#25D366] text-white font-semibold text-sm hover:bg-[#20BA5C] transition-all shadow-soft"

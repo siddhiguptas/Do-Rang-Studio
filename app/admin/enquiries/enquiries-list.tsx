@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { createWhatsAppUrl } from "@/lib/utils";
 import {
   toggleEnquiryRead,
   deleteEnquiry,
@@ -126,10 +127,10 @@ export function EnquiriesList({
       ) : (
         <div className="space-y-4">
           {filteredEnquiries.map((enq) => {
-            const cleanPhone = enq.phone.replace(/\D/g, "");
-            const whatsappChatUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(
+            const whatsappChatUrl = createWhatsAppUrl(
+              enq.phone,
               `Hello ${enq.name}! This is Do Rang Studio following up on your contact inquiry.`
-            )}`;
+            );
 
             return (
               <div

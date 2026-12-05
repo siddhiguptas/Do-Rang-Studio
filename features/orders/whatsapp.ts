@@ -91,8 +91,8 @@ export function formatWhatsAppOrderMessage({
  * Generates the clean wa.me URL with international number sanitization
  */
 export function buildWhatsAppUrl(phoneNumber: string, message: string): string {
-  // Clean all non-digit characters (+, spaces, dashes)
-  const cleanPhone = phoneNumber.replace(/\D/g, "");
+  const digits = phoneNumber.replace(/\D/g, "");
+  const cleanPhone = digits.length === 10 ? `91${digits}` : digits;
   const encodedText = encodeURIComponent(message);
   return `https://wa.me/${cleanPhone}?text=${encodedText}`;
 }

@@ -19,6 +19,7 @@ import {
   Flower2,
 } from "lucide-react";
 import { useSiteSettings } from "@/components/providers/site-settings-provider";
+import { createWhatsAppUrl } from "@/lib/utils";
 
 interface ReferenceImage {
   id: string;
@@ -146,7 +147,7 @@ export function CustomOrderForm() {
             : "Art Studio & Lippan Art";
 
         // Fallback WhatsApp message
-        const fallbackMsg = encodeURIComponent(
+        const fallbackMsg =
           `*CUSTOM COMMISSION INQUIRY — DO RANG STUDIO*\n\n` +
           `Hello! I'd love to request a custom commission:\n\n` +
           `• *Department:* ${deptLabel}\n` +
@@ -158,10 +159,9 @@ export function CustomOrderForm() {
           (preferredColors ? `• *Colors:* ${preferredColors}\n` : "") +
           `\n*My Idea:*\n"${description}"\n\n` +
           (additionalNotes ? `*Notes:* ${additionalNotes}\n\n` : "") +
-          `Looking forward to collaborating with you!`
-        );
+          `Looking forward to collaborating with you!`;
         setSubmittedResult({
-          whatsappUrl: `https://wa.me/${whatsappNumber}?text=${fallbackMsg}`,
+          whatsappUrl: createWhatsAppUrl(whatsappNumber, fallbackMsg),
         });
       }
     } catch (err) {

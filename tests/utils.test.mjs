@@ -19,8 +19,21 @@ function slugify(str) {
     .replace(/^-+|-+$/g, "");
 }
 
+function stripWrappingQuotes(value) {
+  if (!value) return "";
+  return value.trim().replace(/^["']+|["']+$/g, "").trim();
+}
+
+function normalizeWhatsAppNumber(phoneNumber, fallback = "917309260482") {
+  const digits = stripWrappingQuotes(phoneNumber).replace(/\D/g, "");
+  if (!digits) return fallback;
+  if (digits.length === 10) return `91${digits}`;
+  return digits;
+}
+
 function createWhatsAppUrl(phoneNumber, message) {
-  const cleanNumber = phoneNumber.replace(/\D/g, "");
+  const cleanNumber = normalizeWhatsAppNumber(phoneNumber);
+  if (!message) return `https://wa.me/${cleanNumber}`;
   return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`;
 }
 
@@ -51,4 +64,11 @@ test("createWhatsAppUrl sanitizes phone numbers and URL-encodes messages", () =>
   assert.ok(!url.includes("+"));
   assert.ok(!url.includes(" "));
   assert.ok(url.includes("%E2%9D%A4%EF%B8%8F") || url.includes("%E2%9D%A4"));
+});
+
+test("normalizeWhatsAppNumber strips literal quotes and adds 91 for 10-digit numbers", () => {
+  assert.equal(stripWrappingQuotes('"Do Rang Studio"'), "Do Rang Studio");
+  assert.equal(normalizeWhatsAppNumber('"917309260482"'), "917309260482");
+  assert.equal(normalizeWhatsAppNumber("7309260482"), "917309260482");
+  assert.equal(createWhatsAppUrl('"7309260482"'), "https://wa.me/917309260482");
 });
