@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { ProductWithRelations, ProductVariant } from "@/types";
 import { formatCurrency, createWhatsAppUrl } from "@/lib/utils";
 import { CartStorage, generateCartItemId } from "@/features/orders/cart-store";
-import { BRAND_CONFIG } from "@/lib/config/brand";
+import { useSiteSettings } from "@/components/providers/site-settings-provider";
 import { Button } from "@/components/ui/button";
 import { Badge, formatAvailabilityLabel } from "@/components/ui/badge";
 import { ShoppingBag, Check, MessageCircle, Clock, Heart, ShieldCheck, ArrowRight, Palette } from "lucide-react";
@@ -15,6 +15,7 @@ export interface ProductActionsProps {
 }
 
 export function ProductActions({ product }: ProductActionsProps) {
+  const { whatsappNumber } = useSiteSettings();
   const [selectedVariants, setSelectedVariants] = useState<Record<string, ProductVariant>>({});
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
@@ -96,7 +97,7 @@ export function ProductActions({ product }: ProductActionsProps) {
   }\nCould you please let me know availability and lead time? Thank you! ✨`;
 
   const whatsappInquiryUrl = createWhatsAppUrl(
-    BRAND_CONFIG.whatsappNumber,
+    whatsappNumber,
     inquiryMessage
   );
 

@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { BRAND_CONFIG } from "@/lib/config/brand";
+import { getResolvedStoreSettings } from "@/features/settings/queries";
 import { Button } from "@/components/ui/button";
 import { Heart, MessageCircle, Sparkles, Upload, ArrowRight, Flower2, Palette } from "lucide-react";
 
-export function CustomCommissionsCta() {
+export async function CustomCommissionsCta() {
+  const { whatsappNumber } = await getResolvedStoreSettings();
   return (
     <section className="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="rounded-4xl bg-gradient-to-br from-[#F4EEE2] via-[#EFE7D8] to-[#E8DFC9] border border-brand-border p-8 sm:p-14 lg:p-16 relative overflow-hidden shadow-card">
@@ -56,7 +57,7 @@ export function CustomCommissionsCta() {
               </Button>
             </Link>
             <a
-              href={`https://wa.me/${BRAND_CONFIG.whatsappNumber}?text=${encodeURIComponent(
+              href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
                 "Hello Do Rang Studio! I would like to discuss a custom commission idea."
               )}`}
               target="_blank"

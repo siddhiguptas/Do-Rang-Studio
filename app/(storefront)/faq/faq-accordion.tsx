@@ -3,9 +3,10 @@
 import React, { useState } from "react";
 import { FAQItem, DepartmentType } from "@/types";
 import { ChevronDown, Sparkles, MessageCircle, Flower2, Palette, Package } from "lucide-react";
-import { BRAND_CONFIG } from "@/lib/config/brand";
+import { useSiteSettings } from "@/components/providers/site-settings-provider";
 
 export function FaqAccordion({ items }: { items: FAQItem[] }) {
+  const { whatsappNumber } = useSiteSettings();
   const [selectedDept, setSelectedDept] = useState<string>("all");
   const [openIds, setOpenIds] = useState<Record<string, boolean>>({});
 
@@ -122,7 +123,7 @@ export function FaqAccordion({ items }: { items: FAQItem[] }) {
         </p>
         <div>
           <a
-            href={`https://wa.me/${BRAND_CONFIG.whatsappNumber}`}
+            href={`https://wa.me/${whatsappNumber}`}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#25D366] text-white text-xs font-bold hover:bg-[#20BA5C] transition-all shadow-sm"

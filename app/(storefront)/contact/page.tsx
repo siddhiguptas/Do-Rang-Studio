@@ -1,6 +1,6 @@
 import { ContactForm } from "./contact-form";
 import { Badge } from "@/components/ui/badge";
-import { BRAND_CONFIG } from "@/lib/config/brand";
+import { getResolvedStoreSettings } from "@/features/settings/queries";
 import { MessageCircle, Mail, MapPin, Sparkles, Heart } from "lucide-react";
 
 export const metadata = {
@@ -9,7 +9,9 @@ export const metadata = {
     "Get in touch with the mother-daughter creators at Do Rang Studio for crochet inquiries, portrait questions, or general help.",
 };
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const { whatsappNumber, emailAddress } = await getResolvedStoreSettings();
+
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
       <div className="text-center mb-12 max-w-2xl mx-auto">
@@ -35,7 +37,7 @@ export default function ContactPage() {
 
             <div className="space-y-3.5 text-xs">
               <a
-                href={`https://wa.me/${BRAND_CONFIG.whatsappNumber}`}
+                href={`https://wa.me/${whatsappNumber}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-start gap-3 p-3 rounded-2xl bg-[#EAF9EE] border border-[#B2E8C2] text-[#136C3D] hover:bg-[#D5F4DE] transition-colors"
@@ -51,7 +53,9 @@ export default function ContactPage() {
                 <Mail className="w-5 h-5 text-brand-terracotta flex-shrink-0 mt-0.5" />
                 <div>
                   <span className="font-bold block">Email Inquiries</span>
-                  <span className="text-[11px] text-brand-muted">contact@dorangstudio.com</span>
+                  <span className="text-[11px] text-brand-muted">
+                    {emailAddress || "contact@dorangstudio.com"}
+                  </span>
                 </div>
               </div>
 

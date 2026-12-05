@@ -1,5 +1,5 @@
 import { getPublishedProducts } from "@/features/products/queries";
-import { getSiteSettings } from "@/features/settings/queries";
+import { getResolvedStoreSettings } from "@/features/settings/queries";
 import { HeroSection } from "@/components/home/hero-section";
 import { MeetTheMakers } from "@/components/home/meet-the-makers";
 import { CrochetShowcase } from "@/components/home/crochet-showcase";
@@ -16,10 +16,10 @@ export const revalidate = 60; // Revalidate dynamic catalog every 60 seconds
 
 export default async function HomePage() {
   // Parallel server-side data fetching from Supabase
-  const [featuredProducts, recentProducts, siteSettings] = await Promise.all([
+  const [featuredProducts, recentProducts, settings] = await Promise.all([
     getPublishedProducts({ isFeatured: true, limit: 8 }),
     getPublishedProducts({ limit: 4 }),
-    getSiteSettings(),
+    getResolvedStoreSettings(),
   ]);
 
   return (
@@ -55,7 +55,10 @@ export default async function HomePage() {
       <NewArrivals products={recentProducts} />
 
       {/* K. Instagram Showcase */}
-      <InstagramShowcase instagramUrl={siteSettings?.instagram_url || undefined} />
+      <InstagramShowcase
+        instagramUrl={settings.instagramUrl}
+        instagramHandle={settings.instagramHandle}
+      />
     </div>
   );
 }

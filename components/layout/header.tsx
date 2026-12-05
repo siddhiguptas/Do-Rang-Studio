@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BRAND_CONFIG } from "@/lib/config/brand";
+import { useSiteSettings } from "@/components/providers/site-settings-provider";
 import { CartStorage } from "@/features/orders/cart-store";
 import { CartDrawer } from "@/components/cart/cart-drawer";
 import { BrandLogo } from "@/components/ui/brand-logo";
@@ -11,6 +11,7 @@ import { ShoppingBag, Sparkles, Menu, X, Instagram, Heart, ArrowRight } from "lu
 
 export function Header() {
   const pathname = usePathname();
+  const settings = useSiteSettings();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [cartCount, setCartCount] = useState(0);
@@ -46,10 +47,12 @@ export function Header() {
     <>
       <header className="sticky top-0 z-40 bg-brand-cream/95 backdrop-blur-md border-b border-brand-border/70 transition-all">
         {/* Subtle Announcement Bar */}
-        <div className="bg-brand-brown text-brand-cream text-xs py-1.5 px-4 text-center font-medium flex items-center justify-center gap-2 tracking-wide">
-          <Sparkles className="w-3.5 h-3.5 text-brand-yellow animate-gentle-float" />
-          <span>Two makers, one little world of creativity • Custom orders welcomed</span>
-        </div>
+        {settings.isAnnouncementActive && (
+          <div className="bg-brand-brown text-brand-cream text-xs py-1.5 px-4 text-center font-medium flex items-center justify-center gap-2 tracking-wide">
+            <Sparkles className="w-3.5 h-3.5 text-brand-yellow animate-gentle-float" />
+            <span>{settings.announcementText}</span>
+          </div>
+        )}
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 sm:h-20">
@@ -69,7 +72,7 @@ export function Header() {
               <BrandLogo size="md" />
               <div>
                 <span className="font-serif text-xl sm:text-2xl font-bold tracking-tight text-brand-brown block leading-none">
-                  {BRAND_CONFIG.defaultBrandName}
+                  {settings.brandName}
                 </span>
                 <span className="text-[10px] text-brand-muted tracking-widest uppercase block mt-1">
                   Crochet Corner & Fine Art
@@ -103,7 +106,7 @@ export function Header() {
             {/* Cart & Social Trigger */}
             <div className="flex items-center gap-2 sm:gap-3">
               <a
-                href={BRAND_CONFIG.instagramUrl}
+                href={settings.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hidden sm:inline-flex p-2 rounded-full text-brand-muted hover:text-brand-brown hover:bg-brand-creamDark transition-colors"
@@ -140,10 +143,10 @@ export function Header() {
             <div className="flex items-center justify-between pb-5 border-b border-brand-border">
               <div>
                 <h3 className="font-serif text-lg font-bold text-brand-brown">
-                  {BRAND_CONFIG.defaultBrandName}
+                  {settings.brandName}
                 </h3>
                 <span className="text-[11px] text-brand-muted">
-                  {BRAND_CONFIG.tagline}
+                  {settings.tagline}
                 </span>
               </div>
               <button
@@ -179,7 +182,7 @@ export function Header() {
             {/* Mobile Footer with Social & WhatsApp */}
             <div className="pt-4 border-t border-brand-border space-y-3">
               <a
-                href={BRAND_CONFIG.instagramUrl}
+                href={settings.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 text-xs text-brand-muted hover:text-brand-brown p-2"

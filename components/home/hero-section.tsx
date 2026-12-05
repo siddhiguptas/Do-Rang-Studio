@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { BRAND_CONFIG } from "@/lib/config/brand";
+import { useSiteSettings } from "@/components/providers/site-settings-provider";
 import { Button } from "@/components/ui/button";
 import { Flower2, Palette, ArrowRight, Sparkles, Heart } from "lucide-react";
 import { TiltCard } from "@/components/ui/tilt-card";
@@ -11,6 +11,8 @@ import { InteractiveThread } from "@/components/ui/interactive-thread";
 import { AnimatedPencil } from "@/components/ui/animated-pencil";
 
 export function HeroSection() {
+  const settings = useSiteSettings();
+
   return (
     <section className="relative px-4 sm:px-6 lg:px-8 pt-4 sm:pt-8 pb-12 sm:pb-20 max-w-7xl mx-auto overflow-hidden">
       {/* Whimsical Floating Craft Stickers (Background Layer) */}
@@ -54,7 +56,7 @@ export function HeroSection() {
         </div>
 
         <p className="text-sm sm:text-lg text-brand-muted max-w-2xl mx-auto leading-relaxed font-normal">
-          Welcome to <span className="font-semibold text-brand-brown">{BRAND_CONFIG.defaultBrandName}</span>.
+          Welcome to <span className="font-semibold text-brand-brown">{settings.brandName}</span>.
           Discover handcrafted everlasting crochet & pipe cleaner bouquets and charming accessories, alongside fine hand-drawn graphite portraits, sketches, and traditional Lippan mirror art.
         </p>
 

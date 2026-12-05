@@ -1,23 +1,96 @@
+import { unstable_cache } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
+import { BRAND_CONFIG } from "@/lib/config/brand";
 import { SiteSettings, FAQItem, DepartmentType } from "@/types";
 
+export interface ResolvedStoreSettings {
+  brandName: string;
+  tagline: string;
+  whatsappNumber: string;
+  instagramUrl: string;
+  instagramHandle: string;
+  emailAddress: string | null;
+  announcementText: string;
+  isAnnouncementActive: boolean;
+  isAcceptingCommissions: boolean;
+}
+
 /**
- * Fetches dynamic site settings from Supabase, or returns fallback brand settings
+ * Extracts a clean @handle from any Instagram profile or share URL.
+ */
+export function extractInstagramHandle(
+  url?: string | null,
+  fallbackHandle: string = BRAND_CONFIG.instagramHandle
+): string {
+  if (!url) return fallbackHandle;
+  try {
+    const parsed = new URL(url);
+    const segment = parsed.pathname.split("/").filter(Boolean)[0];
+    if (segment && !["p", "reel", "stories", "explore"].includes(segment)) {
+      return `@${segment.replace(/^@/, "")}`;
+    }
+  } catch {
+    // Ignore malformed URLs and fall back cleanly
+  }
+  return fallbackHandle;
+}
+
+const fetchCachedSiteSettings = unstable_cache(
+  async (): Promise<SiteSettings | null> => {
+    try {
+      const supabase = createPublicClient();
+      const { data, error } = await supabase
+        .from("site_settings")
+        .select("*")
+        .limit(1)
+        .single();
+
+      if (error || !data) {
+        return null;
+      }
+
+      return data;
+    } catch {
+      return null;
+    }
+  },
+  ["site-settings"],
+  {
+    revalidate: 3600,
+    tags: ["site-settings"],
+  }
+);
+
+/**
+ * Fetches cached dynamic site settings from Supabase (refreshed hourly or instantly on admin save).
  */
 export async function getSiteSettings(): Promise<SiteSettings | null> {
-  const supabase = await createClient();
+  return fetchCachedSiteSettings();
+}
 
-  const { data, error } = await supabase
-    .from("site_settings")
-    .select("*")
-    .limit(1)
-    .single();
+/**
+ * Returns normalized storefront settings with BRAND_CONFIG defaults cleanly merged.
+ */
+export async function getResolvedStoreSettings(): Promise<ResolvedStoreSettings> {
+  const settings = await getSiteSettings();
+  const instagramUrl = settings?.instagram_url?.trim() || BRAND_CONFIG.instagramUrl;
+  const cleanWhatsapp =
+    settings?.whatsapp_number?.replace(/\D/g, "") || BRAND_CONFIG.whatsappNumber;
 
-  if (error || !data) {
-    return null;
-  }
-
-  return data;
+  return {
+    brandName: settings?.brand_name?.trim() || BRAND_CONFIG.defaultBrandName,
+    tagline: settings?.tagline?.trim() || BRAND_CONFIG.tagline,
+    whatsappNumber: cleanWhatsapp,
+    instagramUrl,
+    instagramHandle: extractInstagramHandle(instagramUrl, BRAND_CONFIG.instagramHandle),
+    emailAddress: settings?.email_address || "contact@dorangstudio.com",
+    announcementText:
+      settings?.announcement_text?.trim() ||
+      "Two makers, one little world of creativity • Custom orders welcomed",
+    isAnnouncementActive: settings?.is_announcement_active ?? true,
+    isAcceptingCommissions: settings?.is_accepting_commissions ?? true,
+  };
 }
 
 /**

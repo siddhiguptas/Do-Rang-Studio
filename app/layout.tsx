@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { BRAND_CONFIG } from "@/lib/config/brand";
+import { getResolvedStoreSettings } from "@/features/settings/queries";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -28,19 +29,21 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const settings = await getResolvedStoreSettings();
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    name: BRAND_CONFIG.defaultBrandName,
+    name: settings.brandName,
     description:
       "A mother-daughter creative studio celebrating handmade artistry. Hand-stitched crochet bouquets, whimsical phone bags, fine charcoal portraits, pencil sketches, and sacred mandala art.",
     url: "https://dorangstudio.in",
-    telephone: `+${BRAND_CONFIG.whatsappNumber}`,
+    telephone: `+${settings.whatsappNumber}`,
     priceRange: "₹₹",
     founder: [
       { "@type": "Person", name: "Mother (Knitting & Crochet Artisan)" },

@@ -3,9 +3,10 @@
 import React, { useState } from "react";
 import { submitEnquiry } from "@/features/enquiries/actions";
 import { Send, CheckCircle2, AlertCircle, Loader2, MessageCircle } from "lucide-react";
-import { BRAND_CONFIG } from "@/lib/config/brand";
+import { useSiteSettings } from "@/components/providers/site-settings-provider";
 
 export function ContactForm() {
+  const { whatsappNumber } = useSiteSettings();
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
@@ -158,7 +159,7 @@ export function ContactForm() {
 
       <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3">
         <a
-          href={`https://wa.me/${BRAND_CONFIG.whatsappNumber}`}
+          href={`https://wa.me/${whatsappNumber}`}
           target="_blank"
           rel="noopener noreferrer"
           className="text-xs text-[#136C3D] hover:text-[#0C4728] font-semibold flex items-center gap-1.5 hover:underline"

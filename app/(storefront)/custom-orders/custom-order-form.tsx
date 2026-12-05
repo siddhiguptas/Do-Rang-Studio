@@ -18,7 +18,7 @@ import {
   ShieldCheck,
   Flower2,
 } from "lucide-react";
-import { BRAND_CONFIG } from "@/lib/config/brand";
+import { useSiteSettings } from "@/components/providers/site-settings-provider";
 
 interface ReferenceImage {
   id: string;
@@ -27,6 +27,7 @@ interface ReferenceImage {
 }
 
 export function CustomOrderForm() {
+  const { whatsappNumber } = useSiteSettings();
   const [department, setDepartment] = useState<"crochet" | "pipecleaner" | "art">("crochet");
   const [creationType, setCreationType] = useState<string>("");
   const [name, setName] = useState<string>("");
@@ -160,7 +161,7 @@ export function CustomOrderForm() {
           `Looking forward to collaborating with you!`
         );
         setSubmittedResult({
-          whatsappUrl: `https://wa.me/${BRAND_CONFIG.whatsappNumber}?text=${fallbackMsg}`,
+          whatsappUrl: `https://wa.me/${whatsappNumber}?text=${fallbackMsg}`,
         });
       }
     } catch (err) {

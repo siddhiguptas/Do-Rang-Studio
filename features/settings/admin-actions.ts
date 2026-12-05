@@ -1,7 +1,7 @@
 "use server";
 
 import { createClient } from "@/lib/supabase/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 
 export type SiteSettingsPayload = {
   brand_name: string;
@@ -72,6 +72,7 @@ export async function updateSiteSettings(payload: SiteSettingsPayload) {
     return { success: false, error: error.message };
   }
 
+  revalidateTag("site-settings");
   revalidatePath("/", "layout");
   revalidatePath("/admin/settings");
 

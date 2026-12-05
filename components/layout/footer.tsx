@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BRAND_CONFIG } from "@/lib/config/brand";
+import type { ResolvedStoreSettings } from "@/features/settings/queries";
 import { BrandLogo } from "@/components/ui/brand-logo";
 import {
   Heart,
@@ -12,7 +13,12 @@ import {
   ShoppingBag,
 } from "lucide-react";
 
-export function Footer() {
+export function Footer({ settings }: { settings?: ResolvedStoreSettings }) {
+  const brandName = settings?.brandName || BRAND_CONFIG.defaultBrandName;
+  const tagline = settings?.tagline || BRAND_CONFIG.tagline;
+  const instagramUrl = settings?.instagramUrl || BRAND_CONFIG.instagramUrl;
+  const whatsappNumber = settings?.whatsappNumber || BRAND_CONFIG.whatsappNumber;
+
   return (
     <footer className="bg-[#EFE8DA] border-t border-brand-border mt-24">
       {/* Brand Trust Strip */}
@@ -65,7 +71,7 @@ export function Footer() {
               <BrandLogo size="lg" showText={true} />
             </Link>
             <p className="font-accent text-lg text-brand-terracotta mt-1">
-              {BRAND_CONFIG.tagline}
+              {tagline}
             </p>
             <p className="text-xs text-brand-muted mt-3 leading-relaxed">
               A mother-daughter creative sanctuary. Everlasting crochet & pipe cleaner crafts handcrafted by Mummy;
@@ -73,7 +79,7 @@ export function Footer() {
             </p>
             <div className="mt-5 flex items-center gap-3">
               <a
-                href={BRAND_CONFIG.instagramUrl}
+                href={instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-8 h-8 rounded-full bg-brand-cream flex items-center justify-center text-brand-brown hover:bg-brand-brown hover:text-white transition-colors"
@@ -83,7 +89,7 @@ export function Footer() {
                 <Instagram className="w-4 h-4" />
               </a>
               <a
-                href={`https://wa.me/${BRAND_CONFIG.whatsappNumber}`}
+                href={`https://wa.me/${whatsappNumber}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-8 h-8 rounded-full bg-brand-cream flex items-center justify-center text-[#25D366] hover:bg-[#25D366] hover:text-white transition-colors"
@@ -188,7 +194,7 @@ export function Footer() {
             </p>
             <div className="mt-4">
               <a
-                href={`https://wa.me/${BRAND_CONFIG.whatsappNumber}?text=${encodeURIComponent(
+                href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
                   "Hello Do Rang Studio! I have an inquiry about your handmade creations."
                 )}`}
                 target="_blank"
@@ -208,7 +214,7 @@ export function Footer() {
         {/* Bottom Copyright */}
         <div className="mt-12 pt-6 border-t border-brand-border/60 flex flex-col sm:flex-row items-center justify-between text-xs text-brand-muted gap-3">
           <p>
-            © {new Date().getFullYear()} {BRAND_CONFIG.defaultBrandName}. Handcrafted with love by Mother & Daughter in India.
+            © {new Date().getFullYear()} {brandName}. Handcrafted with love by Mother & Daughter in India.
           </p>
           <div className="flex items-center gap-4 text-xs">
             <span>₹0 Platform Cost • Pure Family Artistry</span>

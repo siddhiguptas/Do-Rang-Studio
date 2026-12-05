@@ -4,10 +4,12 @@ import { Instagram, ArrowUpRight } from "lucide-react";
 
 export interface InstagramShowcaseProps {
   instagramUrl?: string;
+  instagramHandle?: string;
 }
 
 export function InstagramShowcase({
   instagramUrl = BRAND_CONFIG.instagramUrl,
+  instagramHandle = BRAND_CONFIG.instagramHandle,
 }: InstagramShowcaseProps) {
   const showcasePosts = [
     {
@@ -37,7 +39,7 @@ export function InstagramShowcase({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="Follow Our Daily Journey"
-          title={`Moments from ${BRAND_CONFIG.instagramHandle}`}
+          title={`Moments from ${instagramHandle}`}
           subtitle="Behind-the-scenes sketches, yarn dyeing notes, and packaging timelapses shared with our little community on Instagram."
           action={
             <a

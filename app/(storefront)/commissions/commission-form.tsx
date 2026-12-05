@@ -3,9 +3,10 @@
 import React, { useState } from "react";
 import { submitCommissionRequest } from "@/features/commissions/actions";
 import { Sparkles, MessageCircle, Upload, CheckCircle2, AlertCircle, X, Loader2, Flower2, Palette } from "lucide-react";
-import { BRAND_CONFIG } from "@/lib/config/brand";
+import { useSiteSettings } from "@/components/providers/site-settings-provider";
 
 export function CommissionForm() {
+  const { whatsappNumber } = useSiteSettings();
   const [department, setDepartment] = useState<"crochet" | "art">("crochet");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -91,7 +92,7 @@ export function CommissionForm() {
           `\nDetails: "${description}"\n\nLooking forward to speaking with you!`
         );
         setSuccessResult({
-          whatsappUrl: `https://wa.me/${BRAND_CONFIG.whatsappNumber}?text=${fallbackText}`,
+          whatsappUrl: `https://wa.me/${whatsappNumber}?text=${fallbackText}`,
         });
       }
     } catch (err) {

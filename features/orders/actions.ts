@@ -209,7 +209,7 @@ export async function placeOrderOnWhatsApp(
     .single();
 
   const businessPhone =
-    settings?.whatsapp_number || BRAND_CONFIG.whatsappNumber || "919876543210";
+    settings?.whatsapp_number || BRAND_CONFIG.whatsappNumber;
 
   // 8. Generate WhatsApp formatted message
   const rawMessage = formatWhatsAppOrderMessage({
